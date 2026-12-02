@@ -786,8 +786,8 @@ body{padding-left:232px!important}
   <article id="pv-topic-intro" class="pv-topic-intro" aria-live="polite" hidden>
     <span class="pv-intro-kicker">📘 FØR DU BEGYNNER</span>
     <h3 id="pv-intro-title">Dette skal du lære</h3>
-    <p id="pv-intro-meaning" class="pv-intro-meaning"></p>
-    <section class="pv-intro-goal"><strong>Dette skal du øve på</strong><p id="pv-intro-goal"></p></section>
+    <p id="pv-intro-meaning" class="pv-intro-meaning" hidden></p>
+    <section class="pv-intro-goal" hidden><strong>Dette skal du øve på</strong><p id="pv-intro-goal"></p></section>
     <h4>Se et lite kodeeksempel</h4>
     <pre id="pv-intro-example"></pre>
     <p class="pv-intro-experiment"><strong>Prøv gjerne:</strong> <span id="pv-intro-try"></span></p>
@@ -796,15 +796,15 @@ body{padding-left:232px!important}
       <button id="pv-intro-start" type="button">Start første oppgave →</button>
     </div>
     <p id="pv-intro-feedback" role="status" class="pv-intro-feedback"></p>
-    <p class="pv-intro-note">Du trenger ikke kunne alt før du starter. Koden din blir ikke slettet når du går videre.</p>
+    <p class="pv-intro-note" hidden>Du trenger ikke kunne alt før du starter. Koden din blir ikke slettet når du går videre.</p>
   </article>
   <article id="pv-learn-step" class="pv-learn-step" aria-live="polite" hidden>
     <span class="pv-intro-kicker">📗 LÆR FØRST</span>
     <h3 id="pv-learn-title">Dette trenger du i neste oppgave</h3>
-    <p id="pv-learn-context"></p>
-    <div class="pv-learn-explanation"><strong>Kort forklart</strong><p id="pv-learn-before"></p></div>
-    <div class="pv-learn-practice"><strong>Se et lite eksempel</strong><p id="pv-learn-explain"></p><pre id="pv-learn-code"></pre></div>
-    <p class="pv-learn-suggestion">Prøv gjerne eksempelet i kodefeltet før du går videre. Koden du har skrevet, blir ikke endret når du blar.</p>
+    <p id="pv-learn-context" style="white-space:pre-line"></p>
+    <div class="pv-learn-explanation" hidden><strong>Kort forklart</strong><p id="pv-learn-before"></p></div>
+    <div class="pv-learn-practice"><strong>Se et lite eksempel</strong><p id="pv-learn-explain" hidden></p><pre id="pv-learn-code"></pre></div>
+    <p class="pv-learn-suggestion" hidden>Prøv gjerne eksempelet i kodefeltet før du går videre. Koden du har skrevet, blir ikke endret når du blar.</p>
     <div class="pv-intro-actions">
       <button id="pv-learn-load" class="secondary" type="button">Prøv eksempelet i kodefeltet</button>
       <button id="pv-learn-next" type="button">Gå til oppgaven →</button>
@@ -814,10 +814,13 @@ body{padding-left:232px!important}
   <article id="task-detail" aria-live="polite">
     <div class="pv-task-topline"><span id="pv-task-badge" class="pv-task-badge">OPPDRAG</span><span id="pv-task-done-indicator" hidden>✓ Fullført</span></div>
     <h3 id="task-title">Velg en oppgave</h3>
-    <p id="task-description">Les oppgaven og prøv å skrive koden selv.</p>
-    <button class="secondary pv-back-to-learn" type="button" id="pv-task-review">← Se forklaring og eksempel</button>
+    <p><strong>🎯 Oppgaven</strong></p>
+    <p id="task-description" style="white-space:pre-line">Les oppgaven og prøv å skrive koden selv.</p>
+    <div id="pv-expected" class="pv-expected" style="white-space:pre-wrap" hidden></div>
+    <section id="pv-task-example-panel"><strong>📘 Kodeeksempel</strong><pre id="pv-task-example-code"></pre>
+      <button class="secondary pv-back-to-learn" type="button" id="pv-task-review">Prøv kodeeksempelet</button>
+    </section>
     <details id="pv-task-steps-drawer" class="pv-help-inner"><summary>Se fremgangsmåte (valgfritt)</summary><div id="pv-task-steps" class="pv-task-instructions" hidden></div></details>
-    <div id="pv-expected" class="pv-expected" hidden></div>
     <details id="pv-extra-challenge" class="pv-extra-challenge"><summary>⭐ Ekstra utfordring (frivillig)</summary><p id="pv-extra-challenge-text"></p></details>
     <div class="pv-task-action-row">
       <button id="mark-done" type="button">✓ Marker som ferdig</button>
@@ -832,7 +835,7 @@ body{padding-left:232px!important}
       <button id="load-task" class="secondary pv-start-code" type="button">Hent startkode (valgfritt)</button>
       <details class="pv-help-inner" id="pv-theory-detail">
         <summary>Se kort forklaring og kodeeksempel</summary>
-        <p id="pv-lesson-intro"></p>
+        <p id="pv-lesson-intro" hidden></p>
         <pre id="pv-lesson-example"></pre>
         <p id="pv-lesson-try"></p>
         <button id="pv-load-lesson-example" class="secondary" type="button">Prøv kodeeksempelet</button>
@@ -863,7 +866,7 @@ body{padding-left:232px!important}
   {
     "topic": "Kom i gang",
     "title": "A. Si hei til datamaskinen",
-    "description": "Skriv et program som viser teksten Hei! Bruk print() og anførselstegn.",
+    "description": "1. Skriv ut teksten Hei! med print().",
     "start": "",
     "hint": "Skriv print(\"Hei!\") med parenteser og anførselstegn.",
     "solution": "print(\"Hei!\")",
@@ -876,14 +879,14 @@ body{padding-left:232px!important}
     "before": "print() betyr «skriv ut». Tekst skrives mellom anførselstegn, for eksempel \"Hei\". Parentesene () forteller Python hva den skal skrive ut.",
     "mini": {
       "explain": "Et ord kan skrives ut med print(). Teksten skal stå mellom anførselstegn.",
-      "code": "print(\"God morgen!\")"
+      "code": "# print() viser tekst. Bruk anførselstegn rundt tekst.\nprint(\"God morgen!\")"
     },
     "extra": "Bytt ut Hei! med ditt eget navn."
   },
   {
     "topic": "Kom i gang",
     "title": "B. Regn med Python",
-    "description": "Få datamaskinen til å regne ut 7 + 5 og vise svaret.",
+    "description": "1. Regn ut 7 + 5 med Python.\n2. Skriv ut svaret.",
     "start": "",
     "hint": "Sett regnestykket inne i print(). Tall trenger ikke anførselstegn.",
     "solution": "print(7 + 5)",
@@ -896,18 +899,18 @@ body{padding-left:232px!important}
     "before": "Når du regner med tall i Python, skal tallene ikke ha anførselstegn. print(7 + 5) viser svaret, ikke selve regnestykket.",
     "mini": {
       "explain": "Tall skrives uten anførselstegn. Python regner før svaret vises.",
-      "code": "print(4 + 3)"
+      "code": "# Uten anførselstegn regner Python ut svaret.\nprint(4 + 3)"
     },
     "extra": "Skriv også ut 7 * 5."
   },
   {
     "topic": "Kom i gang",
     "title": "C. Lag din første variabel",
-    "description": "Lagre navnet ditt i en variabel og skriv det ut.",
+    "description": "1. Lagre ditt eget navn i variabelen navn.\n2. Skriv ut variabelen.",
     "start": "",
     "hint": "Bruk for eksempel navn = \"Ada\" og print(navn).",
     "solution": "navn = \"Ada\"\nprint(navn)",
-    "expected": "Ada",
+    "expected": "Ada (hvis navnet er Ada)",
     "steps": [
       "Velg variabelnavnet navn.",
       "Bruk = til å lagre ditt eget navn som tekst.",
@@ -916,18 +919,18 @@ body{padding-left:232px!important}
     "before": "En variabel er et navn på en verdi. Med navn = \"Ada\" lagrer du teksten Ada. Med print(navn) henter du fram verdien.",
     "mini": {
       "explain": "En variabel kan holde på tekst. Skriv variabelnavnet uten anførselstegn når du vil bruke verdien.",
-      "code": "farge = \"blå\"\nprint(farge)"
+      "code": "# = lagrer verdien i variabelen.\nfarge = \"blå\"\n# Uten anførselstegn hentes verdien fra variabelen.\nprint(farge)"
     },
     "extra": "Lag en ny variabel med din favorittfarge og skriv den ut."
   },
   {
     "topic": "Kom i gang",
     "title": "D. Endre og eksperimenter",
-    "description": "Skriv ut tre forskjellige meldinger. Endre én av dem og kjør på nytt.",
+    "description": "1. Skriv ut tre forskjellige meldinger på hver sin linje.\n2. Endre den midterste meldingen og kjør igjen.",
     "start": "",
     "hint": "Du kan bruke print() på tre separate linjer.",
     "solution": "print(\"Hei!\")\nprint(\"Jeg lærer Python\")\nprint(\"Dette er gøy!\")",
-    "expected": "Tre linjer med dine egne meldinger",
+    "expected": "Tre linjer med dine egne meldinger.",
     "steps": [
       "Lag først én print()-linje med valgfri tekst.",
       "Lag to til under.",
@@ -936,14 +939,14 @@ body{padding-left:232px!important}
     "before": "Hver print()-kommando kan skrive ut en egen linje. Tekst skal stå mellom \" \", også når teksten inneholder mellomrom.",
     "mini": {
       "explain": "Flere print()-linjer gir flere linjer i resultatet.",
-      "code": "print(\"Første melding\")\nprint(\"Andre melding\")"
+      "code": "# Hvert print()-kall skriver ut en ny linje.\nprint(\"Første melding\")\nprint(\"Andre melding\")"
     },
     "extra": "La en av meldingene inneholde et tall."
   },
   {
     "topic": "Variabler",
     "title": "1. Si hei!",
-    "description": "Spør brukeren om navnet og skriv en personlig hilsen.",
+    "description": "1. Spør brukeren om navnet med input().\n2. Skriv ut en hilsen med navnet.",
     "start": "name = input(\"Hva heter du? \")\n# Skriv en hilsen med navnet her",
     "hint": "Lagre svaret fra input() i en variabel. Bruk print() til å skrive ut navnet.",
     "solution": "name = input(\"Hva heter du? \")\nprint(\"Hei,\", name)",
@@ -955,14 +958,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "input() stiller et spørsmål. Du kan sette svaret inn i en hilsen. Komma i print() skiller tekst og variabel.",
-      "code": "mat = input(\"Favorittmat? \")\nprint(\"Du liker\", mat)"
+      "code": "# input() stiller et spørsmål og gir svaret som tekst.\nmat = input(\"Favorittmat? \")\n# Komma skiller tekst og variabel i utskriften.\nprint(\"Du liker\", mat)"
     },
-    "extra": "Lag en hilsen som også spør etter favorittfarge."
+    "extra": "Lag en hilsen som også spør etter favorittfarge.",
+    "expected": "Hei, Ada (hvis brukeren svarer Ada)"
   },
   {
     "topic": "Variabler",
     "title": "2. Alder neste år",
-    "description": "Spør om alder, gjør svaret om til et heltall med int(), og skriv ut alderen neste år.",
+    "description": "1. Spør brukeren om alderen. Bruk int().\n2. Legg til 1 og skriv ut alderen neste år.",
     "start": "age = int(input(\"Hvor gammel er du? \"))\n# Skriv koden din under",
     "hint": "Gjør svaret om til et heltall med int(), og legg til 1.",
     "solution": "age = int(input(\"Hvor gammel er du? \"))\nnext_age = age + 1\nprint(\"Neste år er du\", next_age)",
@@ -974,14 +978,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "input() gir tekst. int() gjør for eksempel \"8\" om til tallet 8, slik at vi kan regne.",
-      "code": "antall = int(input(\"Hvor mange epler? \"))\nprint(antall + 2)"
+      "code": "# int() gjør svaret fra input() om til et heltall.\nantall = int(input(\"Hvor mange epler? \"))\n# Legg til 2 i eksempelet før svaret vises.\nprint(antall + 2)"
     },
-    "extra": "Skriv ut alderen om fem år."
+    "extra": "Skriv ut alderen om fem år.",
+    "expected": "Neste år er du 15 (hvis alderen er 14)"
   },
   {
     "topic": "Variabler",
     "title": "3. Butikkalkulator",
-    "description": "Spør om pris (kan ha desimaler) og antall varer (heltall). Regn ut og skriv ut totalprisen.",
+    "description": "1. Spør om pris per vare med float().\n2. Spør om antall varer med int().\n3. Gang pris med antall og skriv ut totalprisen.",
     "start": "price = float(input(\"Pris per vare: \"))\nquantity = int(input(\"Antall varer: \"))\n# Regn ut og skriv ut totalprisen",
     "hint": "Totalpris er pris per vare ganget med antall varer.",
     "solution": "price = float(input(\"Pris per vare: \"))\nquantity = int(input(\"Antall varer: \"))\ntotal = price * quantity\nprint(\"Totalpris:\", total)",
@@ -993,14 +998,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Bruk float() på desimaltall, int() på antall og * for gange.",
-      "code": "meter = float(\"2.5\")\npris = 3\nprint(meter * pris)"
+      "code": "# float() gjør tekst om til et desimaltall. Bruk punktum.\nmeter = float(\"2.5\")\npris = 3\n# * betyr gange.\nprint(meter * pris)"
     },
-    "extra": "Prøv med en pris som har desimaler og flere varer."
+    "extra": "Prøv med en pris som har desimaler og flere varer.",
+    "expected": "Totalpris: 37.5 (pris 12.5, antall 3)"
   },
   {
     "topic": "Variabler",
     "title": "4. Poengtavle",
-    "description": "Spør om hvor mange poeng spilleren har. Bruk int() på svaret og skriv ut poengsummen.",
+    "description": "1. Spør hvor mange poeng spilleren har.\n2. Gjør svaret om til heltall med int() og skriv ut poengene.",
     "start": "score = int(input(\"Hvor mange poeng har du? \"))\n# Skriv ut en melding med poengsummen",
     "hint": "Variabelen score inneholder tallet brukeren skrev inn.",
     "solution": "score = int(input(\"Hvor mange poeng har du? \"))\nprint(\"Du har\", score, \"poeng!\")",
@@ -1012,14 +1018,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Du kan skrive både tekst og en variabel med print() ved å sette komma mellom dem.",
-      "code": "liv = 3\nprint(\"Liv:\", liv)"
+      "code": "# En variabel kan lagre et heltall.\nliv = 3\n# print() kan vise både tekst og en verdi.\nprint(\"Liv:\", liv)"
     },
-    "extra": "Skriv også ut hvor mange poeng spilleren mangler til 10."
+    "extra": "Skriv også ut hvor mange poeng spilleren mangler til 10.",
+    "expected": "Du har 7 poeng! (hvis svaret er 7)"
   },
   {
     "topic": "Vilkår",
     "title": "5. Er du gammel nok?",
-    "description": "Hvis brukeren er 13 år eller eldre, skriv «Du kan bli med!». Ellers skriv «Du må vente litt til».",
+    "description": "1. Spør om brukerens alder.\n2. Skriv Du kan bli med! hvis alderen er minst 13.\n3. Skriv Du må vente litt til ellers.",
     "start": "age = int(input(\"Hvor gammel er du? \"))\n\n# Skriv if og else her",
     "hint": "Sammenlign age med 13. Husk kolon og innrykk under if og else.",
     "solution": "age = int(input(\"Hvor gammel er du? \"))\nif age >= 13:\n    print(\"Du kan bli med!\")\nelse:\n    print(\"Du må vente litt til\")",
@@ -1031,14 +1038,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "if velger én handling. else velger alternativet når testen er usann.",
-      "code": "temperatur = 5\nif temperatur < 0:\n    print(\"Frost\")\nelse:\n    print(\"Ikke frost\")"
+      "code": "temperatur = 5\n# if tester et vilkår. < betyr mindre enn.\nif temperatur < 0:\n    # Innrykk: denne linjen kjøres bare hvis vilkåret er sant.\n    print(\"Frost\")\n# else kjøres når vilkåret ikke er sant.\nelse:\n    print(\"Ikke frost\")"
     },
-    "extra": "La programmet også skille mellom 13 år og 18 år."
+    "extra": "La programmet også skille mellom 13 år og 18 år.",
+    "expected": "13 → Du kan bli med!; 12 → Du må vente litt til"
   },
   {
     "topic": "Vilkår",
     "title": "6. Positivt eller negativt?",
-    "description": "Spør etter et tall, og fortell om det er positivt, negativt eller null.",
+    "description": "1. Spør etter et heltall.\n2. Skriv Positivt hvis det er større enn 0, Negativt hvis det er mindre enn 0, ellers Null.",
     "start": "number = int(input(\"Skriv et tall: \"))\n# Sjekk tallet",
     "hint": "Bruk if number > 0, elif number < 0 og else.",
     "solution": "number = int(input(\"Skriv et tall: \"))\nif number > 0:\n    print(\"Positivt\")\nelif number < 0:\n    print(\"Negativt\")\nelse:\n    print(\"Null\")",
@@ -1050,14 +1058,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "elif betyr «ellers hvis». Python undersøker neste betingelse hvis den første ikke passer.",
-      "code": "tall = 0\nif tall > 0:\n    print(\"Pluss\")\nelif tall == 0:\n    print(\"Null\")\nelse:\n    print(\"Minus\")"
+      "code": "tall = 0\n# > betyr større enn.\nif tall > 0:\n    print(\"Pluss\")\n# elif tester et nytt vilkår. == sammenligner verdier.\nelif tall == 0:\n    print(\"Null\")\n# else brukes når ingen vilkår stemmer.\nelse:\n    print(\"Minus\")"
     },
-    "extra": "Prøv med flere ulike tall og forklar hvorfor 0 får egen melding."
+    "extra": "Prøv med flere ulike tall og forklar hvorfor 0 får egen melding.",
+    "expected": "5 → Positivt; -3 → Negativt; 0 → Null"
   },
   {
     "topic": "Vilkår",
     "title": "7. Poeng og premie",
-    "description": "Hvis spilleren har minst 10 poeng, gi en premie. Ellers oppmuntre spilleren til å prøve igjen.",
+    "description": "1. Spør om poengsummen.\n2. Gi premie ved minst 10 poeng.\n3. Skriv Prøv igjen! ellers.",
     "start": "score = int(input(\"Poeng: \"))\n# Lag en if/else-test",
     "hint": "Sjekk om score er større enn eller lik 10.",
     "solution": "score = int(input(\"Poeng: \"))\nif score >= 10:\n    print(\"Du får en premie!\")\nelse:\n    print(\"Prøv igjen!\")",
@@ -1069,14 +1078,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": ">= betyr «større enn eller lik». Bruk det når en grense skal være med.",
-      "code": "mynter = 4\nif mynter >= 3:\n    print(\"Du kan kjøpe\")\nelse:\n    print(\"Spar mer\")"
+      "code": "mynter = 4\n# >= betyr større enn eller lik.\nif mynter >= 3:\n    print(\"Du kan kjøpe\")\n# else dekker alle andre verdier.\nelse:\n    print(\"Spar mer\")"
     },
-    "extra": "Gi en ekstra premie når spilleren har minst 20 poeng."
+    "extra": "Gi en ekstra premie når spilleren har minst 20 poeng.",
+    "expected": "10 → Du får en premie!; 9 → Prøv igjen!"
   },
   {
     "topic": "Vilkår",
     "title": "8. Par eller oddetall",
-    "description": "Finn ut om tallet er partall eller oddetall. Bruk resten etter deling (%).",
+    "description": "1. Spør etter et heltall.\n2. Bruk % og if/else til å avgjøre om tallet er partall eller oddetall.\n3. Skriv ut resultatet.",
     "start": "number = int(input(\"Skriv et heltall: \"))\n# Bruk modulo (%)",
     "hint": "Et partall gir resten 0 når du deler på 2: number % 2 == 0.",
     "solution": "number = int(input(\"Skriv et heltall: \"))\nif number % 2 == 0:\n    print(\"Partall\")\nelse:\n    print(\"Oddetall\")",
@@ -1088,14 +1098,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Prosenttegnet % betyr resten etter deling, ikke prosent her.",
-      "code": "print(11 % 2)  # 1 til overs\nprint(12 % 2)  # 0 til overs"
+      "code": "# % gir resten etter deling. Partall har rest 0 ved deling på 2.\nprint(11 % 2)  # 1 til overs\nprint(12 % 2)  # 0 til overs"
     },
-    "extra": "Test også 15 % 3 og forklar hva resten betyr."
+    "extra": "Test også 15 % 3 og forklar hva resten betyr.",
+    "expected": "8 → Partall; 7 → Oddetall"
   },
   {
     "topic": "For-løkker",
     "title": "9. Tell til ti",
-    "description": "Skriv ut tallene fra 1 til og med 10 ved hjelp av en for-løkke.",
+    "description": "1. Bruk en for-løkke til å skrive ut tallene 1 til 10, ett på hver linje.",
     "start": "# Skriv en for-løkke som teller til 10",
     "hint": "range(1, 11) gir tallene 1 til 10.",
     "solution": "for number in range(1, 11):\n    print(number)",
@@ -1108,14 +1119,15 @@ body{padding-left:232px!important}
     "legacyTopic": "Løkker",
     "mini": {
       "explain": "Det siste tallet i range() er ikke med. Dette eksempelet skriver 1, 2 og 3.",
-      "code": "for tall in range(1, 4):\n    print(tall)"
+      "code": "# range(1, 4) gir 1, 2, 3. Sluttverdien er ikke med.\nfor tall in range(1, 4):\n    # Fire mellomrom viser hva som gjentas.\n    print(tall)"
     },
-    "extra": "Tell fra 5 til 15 i stedet."
+    "extra": "Tell fra 5 til 15 i stedet.",
+    "expected": "1, 2, 3, …, 10 (på hver sin linje)"
   },
   {
     "topic": "For-løkker",
     "title": "10. Gangetabellen",
-    "description": "Spør etter et tall. Skriv ut de ti svarene i gangetabellen, ett på hver linje.",
+    "description": "1. Spør etter et heltall.\n2. Bruk en for-løkke til å skrive ut gangetabellen fra 1 til 10 for tallet.",
     "start": "number = int(input(\"Hvilken gangetabell? \"))\n# Bruk en løkke",
     "hint": "Bruk range(1, 11) og skriv ut bare number * i først.",
     "solution": "number = int(input(\"Hvilken gangetabell? \"))\nfor i in range(1, 11):\n    print(number * i)",
@@ -1128,14 +1140,15 @@ body{padding-left:232px!important}
     "legacyTopic": "Løkker",
     "mini": {
       "explain": "i er tallet løkken teller med. print() kan vise tekst, i og resultatet av et regnestykke, atskilt med komma.",
-      "code": "for i in range(1, 4):\n    print(\"Dobbel:\", i * 2)"
+      "code": "# i får en ny verdi for hver runde.\nfor i in range(1, 4):\n    # Her ganges i med 2.\n    print(\"Dobbel:\", i * 2)"
     },
-    "extra": "Skriv en merkelapp som «4 x 3 = 12» ved å kombinere tekst og variabler med komma."
+    "extra": "Skriv en merkelapp som «4 x 3 = 12» ved å kombinere tekst og variabler med komma.",
+    "expected": "Hvis tallet er 3: 3, 6, 9, …, 30 (én per linje)"
   },
   {
     "topic": "For-løkker",
     "title": "11. Samle fem mynter",
-    "description": "Bruk en løkke til å skrive «Mynt samlet!» fem ganger.",
+    "description": "1. Bruk en for-løkke til å skrive Mynt samlet! fem ganger.",
     "start": "# Gjenta en melding fem ganger",
     "hint": "En for-løkke med range(5) kjører fem ganger.",
     "solution": "for i in range(5):\n    print(\"Mynt samlet!\")",
@@ -1148,14 +1161,15 @@ body{padding-left:232px!important}
     "legacyTopic": "Løkker",
     "mini": {
       "explain": "range(3) betyr tre gjentakelser. Du trenger ikke bruke i hvis du bare vil gjenta en beskjed.",
-      "code": "for i in range(3):\n    print(\"Hurra!\")"
+      "code": "# range(3) gir tre gjentakelser.\nfor i in range(3):\n    # Den innrykkede linjen gjentas.\n    print(\"Hurra!\")"
     },
-    "extra": "Skriv ut hvor mange mynter som er samlet, ved å bruke i + 1."
+    "extra": "Skriv ut hvor mange mynter som er samlet, ved å bruke i + 1.",
+    "expected": "Mynt samlet! på fem linjer."
   },
   {
     "topic": "While-løkker",
     "title": "Øv 1. Tell opp til fem",
-    "description": "Skriv ut 1, 2, 3, 4, 5 med while. Endre telleren hver gang.",
+    "description": "1. Bruk while til å telle fra 1 til 5.\n2. Skriv ut telleren og øk den med 1 hver runde.",
     "start": "teller = 1\n# Lag while-løkken her",
     "hint": "Sjekk at teller <= 5. Øk telleren med teller += 1 inni løkken.",
     "solution": "teller = 1\nwhile teller <= 5:\n    print(teller)\n    teller += 1",
@@ -1165,17 +1179,17 @@ body{padding-left:232px!important}
       "Gjenta mens teller <= 5.",
       "Skriv ut teller og ØK teller inne i løkken."
     ],
-    "expected": "1, 2, 3, 4, 5 på hver sin linje.",
+    "expected": "1, 2, 3, 4, 5 (én per linje)",
     "mini": {
       "explain": "En while-løkke må endre noe, ellers kan den fortsette for alltid.",
-      "code": "n = 1\nwhile n <= 3:\n    print(n)\n    n += 1"
+      "code": "n = 1\n# while gjentar så lenge vilkåret er sant.\nwhile n <= 3:\n    print(n)\n    # += 1 øker telleren, slik at løkken stopper.\n    n += 1"
     },
     "extra": "La telleren øke med 2 i stedet for 1."
   },
   {
     "topic": "While-løkker",
     "title": "Øv 2. Tell ned til start",
-    "description": "Skriv ut 3, 2, 1 og deretter «Start!».",
+    "description": "1. Bruk while til å telle ned fra 3 til 1.\n2. Skriv Start! etter løkken.",
     "start": "nedtelling = 3",
     "hint": "Bruk while nedtelling > 0: og trekk fra 1 hver gang.",
     "solution": "nedtelling = 3\nwhile nedtelling > 0:\n    print(nedtelling)\n    nedtelling -= 1\nprint(\"Start!\")",
@@ -1185,17 +1199,17 @@ body{padding-left:232px!important}
       "Gjenta mens tallet er større enn 0.",
       "Skriv ut tallet og trekk fra 1 inni løkken. Skriv Start! etterpå."
     ],
-    "expected": "3, 2, 1 og Start!",
+    "expected": "3, 2, 1, Start! (én per linje)",
     "mini": {
       "explain": "Vi kan telle ned ved å trekke fra 1 hver runde.",
-      "code": "sekunder = 2\nwhile sekunder > 0:\n    print(sekunder)\n    sekunder -= 1\nprint(\"Nå!\")"
+      "code": "sekunder = 2\n# Fortsett så lenge tallet er større enn 0.\nwhile sekunder > 0:\n    print(sekunder)\n    # -= 1 trekker fra én.\n    sekunder -= 1\n# Uten innrykk kjøres linjen etter løkken.\nprint(\"Nå!\")"
     },
     "extra": "Start fra 5 og tell ned til 1."
   },
   {
     "topic": "While-løkker",
     "title": "12. Gjett passordet",
-    "description": "La programmet spørre etter passord til det er riktig. Brukeren må få prøve flere ganger. Skriv en melding når riktig passord er oppgitt.",
+    "description": "1. Be om et passord.\n2. Gjenta spørsmålet med while til brukeren skriver python123.\n3. Skriv en melding når passordet er riktig.",
     "start": "password = \"\"\n# Bruk while til passordet er riktig",
     "hint": "Bruk while password != 'python123':. Inne i løkken må du både gi beskjed om feil passord OG bruke input() på nytt slik at password får en ny verdi.",
     "solution": "password = input(\"Passord: \")\nwhile password != \"python123\":\n    print(\"Feil passord, prøv igjen.\")\n    password = input(\"Passord: \")\nprint(\"Riktig passord!\")",
@@ -1209,14 +1223,15 @@ body{padding-left:232px!important}
     "legacyTopic": "Løkker",
     "mini": {
       "explain": "!= betyr «ikke lik». Spør på nytt INNE i løkken, ellers endres aldri svaret.",
-      "code": "svar = input(\"Skriv ja: \")\nwhile svar != \"ja\":\n    svar = input(\"Prøv igjen: \")\nprint(\"Takk!\")"
+      "code": "svar = input(\"Skriv ja: \")\n# != betyr ikke lik. Løkken fortsetter ved feil svar.\nwhile svar != \"ja\":\n    # Spør på nytt, ellers kan løkken aldri stoppe.\n    svar = input(\"Prøv igjen: \")\nprint(\"Takk!\")"
     },
-    "extra": "Tell hvor mange feil forsøk brukeren gjør før riktig passord."
+    "extra": "Tell hvor mange feil forsøk brukeren gjør før riktig passord.",
+    "expected": "Riktig passord! (etter python123)"
   },
   {
     "topic": "While-løkker",
     "title": "Øv 4. Poeng til ti",
-    "description": "Start med 0 poeng. Øk 2 poeng om gangen til poengene er minst 10.",
+    "description": "1. Start med 0 poeng.\n2. Bruk while til å legge til 2 poeng hver runde til du når 10.\n3. Skriv ut poengene og en sluttmelding.",
     "start": "poeng = 0",
     "hint": "Bruk while poeng < 10: og legg til 2 inni løkken.",
     "solution": "poeng = 0\nwhile poeng < 10:\n    poeng += 2\n    print(\"Poeng:\", poeng)\nprint(\"Målet er nådd!\")",
@@ -1226,17 +1241,17 @@ body{padding-left:232px!important}
       "Lag while poeng < 10:.",
       "Legg til 2 i poeng inne i løkken; skriv ut poengsummen og kontroller at det stopper."
     ],
-    "expected": "2, 4, 6, 8 og 10 poeng; deretter Målet er nådd!",
+    "expected": "Poeng: 2, 4, 6, 8, 10; Målet er nådd!",
     "mini": {
       "explain": "+= 3 betyr «legg 3 til verdien som allerede er lagret».",
-      "code": "poeng = 0\nwhile poeng < 6:\n    poeng += 3\n    print(poeng)"
+      "code": "poeng = 0\n# Løkken fortsetter mens poeng er mindre enn 6.\nwhile poeng < 6:\n    # += 3 legger til tre poeng per runde.\n    poeng += 3\n    print(poeng)"
     },
     "extra": "Øk med 3 poeng i stedet for 2, og sjekk når løkken stopper."
   },
   {
     "topic": "Tilfeldighet",
     "title": "21. Kast en terning",
-    "description": "Skriv ut et tilfeldig tall mellom 1 og 6.",
+    "description": "1. Importer random.\n2. Trekk et tilfeldig heltall fra 1 til 6 og skriv det ut.",
     "start": "import random\n# Kast terningen",
     "hint": "Bruk random.randint(1, 6).",
     "solution": "import random\nprint(random.randint(1, 6))",
@@ -1248,14 +1263,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "import random må komme før randint(). Begge grensene er med i randint().",
-      "code": "import random\ntall = random.randint(1, 3)\nprint(tall)"
+      "code": "# import random gir tilgang til tilfeldige valg.\nimport random\n# randint(1, 3) trekker 1, 2 eller 3. Begge grenser er med.\ntall = random.randint(1, 3)\nprint(tall)"
     },
-    "extra": "Lag en terning med 12 sider."
+    "extra": "Lag en terning med 12 sider.",
+    "expected": "Et heltall fra 1 til 6, for eksempel 4."
   },
   {
     "topic": "Tilfeldighet",
     "title": "22. Trekk en premie",
-    "description": "Velg tilfeldig en premie fra en liste.",
+    "description": "1. Lag en liste med tre premier.\n2. Velg én tilfeldig premie med random.choice() og skriv den ut.",
     "start": "import random\npremier = ['stjerne', 'mynt', 'hjerte']",
     "hint": "Bruk random.choice().",
     "solution": "import random\npremier = ['stjerne', 'mynt', 'hjerte']\nprint(random.choice(premier))",
@@ -1267,14 +1283,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "random.choice() velger ETT element fra en liste.",
-      "code": "import random\nfarger = [\"gul\", \"grønn\", \"blå\"]\nprint(random.choice(farger))"
+      "code": "import random\n# Hakeparenteser lager en liste med alternativer.\nfarger = [\"gul\", \"grønn\", \"blå\"]\n# choice() velger ett element fra listen.\nprint(random.choice(farger))"
     },
-    "extra": "Legg til to nye premier i listen."
+    "extra": "Legg til to nye premier i listen.",
+    "expected": "For eksempel mynt (valget kan variere)."
   },
   {
     "topic": "Tilfeldighet",
     "title": "23. Fem tilfeldige x-posisjoner",
-    "description": "Lag fem tilfeldige x-posisjoner mellom −100 og 100. Skriv ut én linje per posisjon, merket x1, x2, x3, x4 og x5.",
+    "description": "1. Lag fem tilfeldige x-posisjoner fra -100 til 100 med en løkke.\n2. Merk utskriftene x1 til x5.",
     "start": "import random\n# Lag en for-løkke som velger og skriver ut fem x-posisjoner.",
     "hint": "Bruk print(f\"x{i + 1} = {x}\") inne i løkken. Her betyr {i + 1} nummeret på posisjonen og {x} tallet du nettopp trakk.",
     "solution": "import random\n\nfor i in range(5):\n    x = random.randint(-100, 100)\n    print(f\"x{i + 1} = {x}\")",
@@ -1287,15 +1304,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Først: Se hvordan en løkke nummererer tre ting. f foran anførselstegnet gjør at {nummer} blir satt inn i teksten. I selve oppgaven legger du også til en tilfeldig x-verdi.",
-      "code": "for i in range(3):\n    print(f\"Tall {i + 1}\")"
+      "code": "# range(3) gir i verdiene 0, 1 og 2.\nfor i in range(3):\n    # f foran teksten lar deg sette inn verdier med { }. i + 1\n    # starter nummereringen på 1.\n    print(f\"Tall {i + 1}\")"
     },
     "extra": "Utvid med y-posisjoner også. Kan du skrive ut x1 og y1 for hver av de fem boblene?",
-    "expected": "Eksempel (tallene varierer):\nx1 = 42\nx2 = -17\nx3 = 5\nx4 = 90\nx5 = -61"
+    "expected": "Eksempel: x1 = 42, x2 = -17, x3 = 5, x4 = 90, x5 = -61 (én per linje)"
   },
   {
     "topic": "Tilfeldighet",
     "title": "24. Unngå en tilfeldig hindring",
-    "description": "Trekk en tilfeldig posisjon og sjekk om den er nær spilleren.",
+    "description": "1. Sett spillerens x-posisjon til 0.\n2. Trekk en tilfeldig hinderposisjon fra -50 til 50.\n3. Skriv Pass opp! hvis avstanden er under 20, ellers Trygt!.",
     "start": "import random\nspiller_x = 0",
     "hint": "Bruk abs(spiller_x - hinder_x) < 20.",
     "solution": "import random\nspiller_x = 0\nhinder_x = random.randint(-50, 50)\nprint('Hinder:', hinder_x)\nif abs(spiller_x - hinder_x) < 20:\n    print('Pass opp!')\nelse:\n    print('Trygt!')",
@@ -1307,14 +1324,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "abs() gjør negative forskjeller positive. Dermed kan vi måle avstanden mellom to x-posisjoner.",
-      "code": "spiller_x = 0\nhinder_x = 12\navstand = abs(spiller_x - hinder_x)\nprint(avstand)"
+      "code": "spiller_x = 0\nhinder_x = 12\n# abs() gir avstanden uten fortegn, også hvis differansen er\n# negativ.\navstand = abs(spiller_x - hinder_x)\nprint(avstand)"
     },
-    "extra": "Endre avstanden for hva som regnes som «nær»."
+    "extra": "Endre avstanden for hva som regnes som «nær».",
+    "expected": "Hinder 12 → Pass opp!; hinder 30 → Trygt!"
   },
   {
     "topic": "Lister",
     "title": "13. Favorittmat",
-    "description": "Lag en liste med tre matretter og skriv ut hele listen.",
+    "description": "1. Lag en liste med tre matretter.\n2. Skriv ut hele listen.",
     "start": "# Lag en liste med tre favorittretter",
     "hint": "Lister skrives med hakeparenteser, og tekstverdier må stå i anførselstegn.",
     "solution": "foods = [\"pizza\", \"taco\", \"sushi\"]\nprint(foods)",
@@ -1326,14 +1344,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "En liste skrives med [ ] og elementene skilles med komma.",
-      "code": "dyr = [\"katt\", \"hund\", \"fugl\"]\nprint(dyr)"
+      "code": "# En liste skrives med [ ] og komma mellom verdiene.\ndyr = [\"katt\", \"hund\", \"fugl\"]\n# print() kan vise hele listen.\nprint(dyr)"
     },
-    "extra": "Legg inn én ekstra matrett med append()."
+    "extra": "Legg inn én ekstra matrett med append().",
+    "expected": "For eksempel ['pizza', 'taco', 'sushi']"
   },
   {
     "topic": "Lister",
     "title": "14. Handlelisten",
-    "description": "Lag en handleliste og legg til en ny vare med append().",
+    "description": "1. Lag en handleliste med brød og melk.\n2. Spør etter en ny vare og legg den til med append().\n3. Skriv ut listen.",
     "start": "shopping = [\"brød\", \"melk\"]\nnew_item = input(\"Hvilken vare vil du legge til? \")\n# Legg varen til i listen",
     "hint": "Bruk shopping.append(new_item).",
     "solution": "shopping = [\"brød\", \"melk\"]\nnew_item = input(\"Hvilken vare vil du legge til? \")\nshopping.append(new_item)\nprint(shopping)",
@@ -1345,14 +1364,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "append() betyr «legg til på slutten». new_item er ikke en egen Python-kommando; det er et variabelnavn.",
-      "code": "farger = [\"rød\", \"blå\"]\nny_farge = \"gul\"\nfarger.append(ny_farge)\nprint(farger)"
+      "code": "farger = [\"rød\", \"blå\"]\nny_farge = \"gul\"\n# append() legger den nye verdien sist i listen.\nfarger.append(ny_farge)\nprint(farger)"
     },
-    "extra": "La brukeren skrive inn to nye varer, og legg begge til listen."
+    "extra": "La brukeren skrive inn to nye varer, og legg begge til listen.",
+    "expected": "['brød', 'melk', 'ost'] (hvis svaret er ost)"
   },
   {
     "topic": "Lister",
     "title": "15. Høyeste poengsum",
-    "description": "Finn både høyeste og laveste poengsum i listen med max() og min().",
+    "description": "1. Bruk poenglisten [4, 12, 7, 9, 15].\n2. Finn og skriv ut høyeste og laveste poeng med max() og min().",
     "start": "scores = [4, 12, 7, 9, 15]\n# Finn og skriv ut høyeste poengsum",
     "hint": "Bruk max(scores) for det høyeste og min(scores) for det laveste tallet.",
     "solution": "scores = [4, 12, 7, 9, 15]\nprint(\"Høyeste:\", max(scores))\nprint(\"Laveste:\", min(scores))",
@@ -1362,17 +1382,17 @@ body{padding-left:232px!important}
       "Bruk max(scores) for det høyeste.",
       "Bruk min(scores) for det laveste og skriv ut begge."
     ],
-    "expected": "Høyeste: 15  ·  Laveste: 4",
+    "expected": "Høyeste: 15; Laveste: 4",
     "mini": {
       "explain": "max() finner det største tallet i en liste. min() finner det minste.",
-      "code": "tall = [6, 2, 9]\nprint(max(tall))\nprint(min(tall))"
+      "code": "tall = [6, 2, 9]\n# max() finner den største verdien.\nprint(max(tall))\n# min() finner den minste verdien.\nprint(min(tall))"
     },
     "extra": "Finn også hvor mange poeng som er i listen ved hjelp av len(scores)."
   },
   {
     "topic": "Lister",
     "title": "Øv. Finn høyeste og laveste",
-    "description": "Lag din egen liste med fire tall. Skriv både største og minste verdi.",
+    "description": "1. Lag en egen liste med fire tall.\n2. Skriv ut største og minste tall.",
     "start": "# Lag en liste med fire tall",
     "hint": "Bruk max(min_liste) og min(min_liste) etter at listen er laget.",
     "solution": "min_liste = [6, 14, 2, 9]\nprint(\"Størst:\", max(min_liste))\nprint(\"Minst:\", min(min_liste))",
@@ -1384,14 +1404,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Du kan selv lage en ny liste og undersøke tallene med max() og min().",
-      "code": "temperaturer = [8, 13, 5]\nprint(max(temperaturer))"
+      "code": "temperaturer = [8, 13, 5]\n# max() finner største verdi. min() finner minste verdi.\nprint(max(temperaturer))"
     },
-    "extra": "Prøv en liste med et negativt tall."
+    "extra": "Prøv en liste med et negativt tall.",
+    "expected": "For [6, 14, 2, 9]: Størst: 14; Minst: 2"
   },
   {
     "topic": "Lister",
     "title": "16. Tilfeldig premie",
-    "description": "Trekk en tilfeldig premie fra en liste.",
+    "description": "1. Lag en liste med premier.\n2. Velg én tilfeldig premie og skriv ut hva brukeren vant.",
     "start": "import random\nprizes = [\"klistremerke\", \"ekstrapoeng\", \"ny figur\"]\n# Trekk en premie",
     "hint": "Bruk random.choice(prizes).",
     "solution": "import random\nprizes = [\"klistremerke\", \"ekstrapoeng\", \"ny figur\"]\nprize = random.choice(prizes)\nprint(\"Du vant:\", prize)",
@@ -1403,14 +1424,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Du har lært både lister og random.choice(). Nå kan de kombineres.",
-      "code": "import random\nfarger = [\"grønn\", \"gul\"]\nvalgt = random.choice(farger)\nprint(valgt)"
+      "code": "import random\nfarger = [\"grønn\", \"gul\"]\n# choice() velger ett element. Vi lagrer valget i valgt.\nvalgt = random.choice(farger)\nprint(valgt)"
     },
-    "extra": "Trekk en premie tre ganger med en løkke."
+    "extra": "Trekk en premie tre ganger med en løkke.",
+    "expected": "For eksempel Du vant: ekstrapoeng"
   },
   {
     "topic": "Funksjoner",
     "title": "17. Min egen hilsen",
-    "description": "Lag en funksjon som skriver en hilsen, og kall funksjonen.",
+    "description": "1. Lag en funksjon som skriver en hilsen.\n2. Kall funksjonen slik at hilsenen vises.",
     "start": "# Lag funksjonen greet og kall den",
     "hint": "Start med def greet(): og skriv funksjonskroppen med innrykk.",
     "solution": "def greet():\n    print(\"Hei og velkommen!\")\n\ngreet()",
@@ -1422,14 +1444,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "def lager din egen kommando. Koden inni funksjonen kjøres først når du kaller den med ().",
-      "code": "def si_hei():\n    print(\"God dag!\")\n\nsi_hei()"
+      "code": "# def lager en funksjon med et navn.\ndef si_hei():\n    # Innrykket viser hva funksjonen skal gjøre.\n    print(\"God dag!\")\n\n# Funksjonen kjøres først når den kalles med ().\nsi_hei()"
     },
-    "extra": "Kall samme funksjon to ganger."
+    "extra": "Kall samme funksjon to ganger.",
+    "expected": "For eksempel Hei og velkommen!"
   },
   {
     "topic": "Funksjoner",
     "title": "18. Dobbelt så mye",
-    "description": "Lag en funksjon som tar imot et tall og returnerer det dobbelte.",
+    "description": "1. Lag funksjonen double med én parameter.\n2. Returner det dobbelte av tallet.\n3. Test funksjonen med 6 og skriv ut svaret.",
     "start": "def double(number):\n    # Returner det dobbelte av number\n    pass\n\nprint(double(6))",
     "hint": "Bruk return number * 2.",
     "solution": "def double(number):\n    return number * 2\n\nprint(double(6))",
@@ -1441,14 +1464,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "return sender verdien TILBAKE fra funksjonen. print() viser verdien på skjermen.",
-      "code": "def trippel(tall):\n    return tall * 3\n\nsvar = trippel(2)\nprint(svar)"
+      "code": "# tall er parameteren, altså verdien funksjonen får inn.\ndef trippel(tall):\n    # return sender en verdi tilbake.\n    return tall * 3\n\n# Her får tall verdien 2. Svaret blir 6.\nsvar = trippel(2)\nprint(svar)"
     },
-    "extra": "Lag en funksjon som tredobler et tall."
+    "extra": "Lag en funksjon som tredobler et tall.",
+    "expected": "12"
   },
   {
     "topic": "Funksjoner",
     "title": "19. Lag en terning",
-    "description": "Lag en funksjon som returnerer et tilfeldig tall fra 1 til 6.",
+    "description": "1. Lag en funksjon som returnerer et tilfeldig heltall fra 1 til 6.\n2. Kall funksjonen og skriv ut resultatet.",
     "start": "import random\n\ndef roll_dice():\n    # Returner et tilfeldig tall fra 1 til 6\n    pass\n\nprint(roll_dice())",
     "hint": "Bruk random.randint(1, 6).",
     "solution": "import random\n\ndef roll_dice():\n    return random.randint(1, 6)\n\nprint(roll_dice())",
@@ -1460,14 +1484,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "En funksjon kan bruke random og returnere resultatet slik at vi kan lagre eller skrive det ut.",
-      "code": "import random\ndef trekk_tall():\n    return random.randint(1, 3)\n\nprint(trekk_tall())"
+      "code": "import random\n# def lager en funksjon. Tomme parenteser betyr ingen parametere.\ndef trekk_tall():\n    # return sender det tilfeldige tallet tilbake.\n    return random.randint(1, 3)\n\n# Kall funksjonen inne i print() for å vise svaret.\nprint(trekk_tall())"
     },
-    "extra": "Lag en funksjon som simulerer to terningkast."
+    "extra": "Lag en funksjon som simulerer to terningkast.",
+    "expected": "Et tilfeldig heltall fra 1 til 6."
   },
   {
     "topic": "Funksjoner",
     "title": "20. Poengfunksjonen",
-    "description": "Lag en funksjon som tar imot nåværende poeng og legger til poeng som er vunnet.",
+    "description": "1. Lag en funksjon med to parametere: nåværende poeng og nye poeng.\n2. Returner summen.\n3. Test med 3 og 2.",
     "start": "def add_points(score, points):\n    # Returner ny poengsum\n    pass\n\nprint(add_points(3, 2))",
     "hint": "Funksjonen skal returnere summen av score og points.",
     "solution": "def add_points(score, points):\n    return score + points\n\nprint(add_points(3, 2))",
@@ -1479,14 +1504,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "En funksjon kan ha to parametere. De får verdier når vi kaller funksjonen.",
-      "code": "def legg_sammen(a, b):\n    return a + b\n\nprint(legg_sammen(2, 4))"
+      "code": "# a og b er to parametere som får hver sin verdi.\ndef legg_sammen(a, b):\n    # return sender summen tilbake.\n    return a + b\n\n# a får 2 og b får 4 i dette kallet.\nprint(legg_sammen(2, 4))"
     },
-    "extra": "La funksjonen trekke fra poeng også."
+    "extra": "La funksjonen trekke fra poeng også.",
+    "expected": "5"
   },
   {
     "topic": "Koordinater",
     "title": "25. Flytt til høyre",
-    "description": "Start med x=0 og flytt figuren 15 plasser mot høyre.",
+    "description": "1. Sett x til 0.\n2. Øk x med 15 og skriv ut x.",
     "start": "x = 0",
     "hint": "Legg 15 til x.",
     "solution": "x = 0\nx += 15\nprint(x)",
@@ -1498,14 +1524,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "På en tallinje øker x mot høyre. += betyr «legg til».",
-      "code": "x = 2\nx += 3\nprint(x)"
+      "code": "x = 2\n# x += 3 betyr x = x + 3. Positiv x-endring går mot høyre.\nx += 3\nprint(x)"
     },
-    "extra": "Flytt også figuren 5 til venstre."
+    "extra": "Flytt også figuren 5 til venstre.",
+    "expected": "15"
   },
   {
     "topic": "Koordinater",
     "title": "26. Finn posisjonen",
-    "description": "Start på (10, 20), flytt 5 til venstre og 10 opp.",
+    "description": "1. Start på (10, 20).\n2. Flytt 5 til venstre og 10 opp ved å endre x og y.\n3. Skriv ut begge koordinatene.",
     "start": "x, y = 10, 20",
     "hint": "Venstre betyr minus på x; opp betyr pluss på y.",
     "solution": "x, y = 10, 20\nx -= 5\ny += 10\nprint(x, y)",
@@ -1517,14 +1544,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "x går mot høyre og venstre. y går opp og ned. Du kan skrive begge posisjonene.",
-      "code": "x = 3\ny = 4\nx -= 2\ny += 1\nprint(x, y)"
+      "code": "x = 3\ny = 4\n# x -= 2 flytter to enheter til venstre.\nx -= 2\n# y += 1 flytter én enhet opp.\ny += 1\nprint(x, y)"
     },
-    "extra": "Flytt både opp og til høyre i to omganger."
+    "extra": "Flytt både opp og til høyre i to omganger.",
+    "expected": "5 30"
   },
   {
     "topic": "Koordinater",
     "title": "27. Hold figuren innenfor banen",
-    "description": "Begrens x slik at den alltid er mellom -100 og 100.",
+    "description": "1. Sett x til 135.\n2. Begrens x til intervallet -100 til 100 med vilkår.\n3. Test også x = -135 og x = 50.",
     "start": "x = 135",
     "hint": "Bruk if og sett x=100 når den er for stor.",
     "solution": "x = 135\nif x > 100:\n    x = 100\nif x < -100:\n    x = -100\nprint(x)",
@@ -1536,14 +1564,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Du kan rette en posisjon som er utenfor grensen ved å gi den grenseverdien.",
-      "code": "x = 15\nif x > 10:\n    x = 10\nprint(x)"
+      "code": "x = 15\n# Hvis x er større enn grensen, sett x til grensen.\nif x > 10:\n    x = 10\nprint(x)"
     },
-    "extra": "Test både 250 og -250 som startverdi."
+    "extra": "Test både 250 og -250 som startverdi.",
+    "expected": "135 → 100; -135 → -100; 50 → 50"
   },
   {
     "topic": "Koordinater",
     "title": "28. Tilfeldige koordinater",
-    "description": "Lag fem tilfeldige (x,y)-posisjoner.",
+    "description": "1. Bruk en løkke til å lage fem punkter.\n2. Trekk både x og y fra -100 til 100 for hvert punkt.\n3. Skriv ut hvert punkt.",
     "start": "import random",
     "hint": "Trekk x og y hver for seg i en løkke.",
     "solution": "import random\nfor i in range(5):\n    x = random.randint(-100, 100)\n    y = random.randint(-100, 100)\n    print(x, y)",
@@ -1555,14 +1584,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "To randint()-kall kan velge én x- og én y-verdi.",
-      "code": "import random\nx = random.randint(0, 5)\ny = random.randint(0, 5)\nprint(x, y)"
+      "code": "import random\n# Trekk en tilfeldig x-koordinat.\nx = random.randint(0, 5)\n# Trekk en egen tilfeldig y-koordinat.\ny = random.randint(0, 5)\nprint(x, y)"
     },
-    "extra": "Vis posisjonene som tekst: «x:» og «y:»."
+    "extra": "Vis posisjonene som tekst: «x:» og «y:».",
+    "expected": "Fem koordinatpar, for eksempel 12 -35."
   },
   {
     "topic": "Bevegelse",
     "title": "29. Svøm oppover",
-    "description": "Øk y-posisjonen med 10 tre ganger.",
+    "description": "1. Start med y = 0.\n2. Øk y med 10 tre ganger med en løkke.\n3. Skriv ut y etter hvert steg.",
     "start": "y = 0",
     "hint": "Bruk for-løkke og y += 10.",
     "solution": "y = 0\nfor i in range(3):\n    y += 10\n    print(y)",
@@ -1574,14 +1604,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Endre y flere ganger i en for-løkke for å simulere bevegelse oppover.",
-      "code": "y = 0\nfor steg in range(2):\n    y += 5\n    print(y)"
+      "code": "y = 0\n# Løkken gjentar bevegelsen to ganger i eksempelet.\nfor steg in range(2):\n    # Når y øker, går figuren opp.\n    y += 5\n    print(y)"
     },
-    "extra": "Endre farten fra 10 til 20."
+    "extra": "Endre farten fra 10 til 20.",
+    "expected": "10, 20, 30 (én per linje)"
   },
   {
     "topic": "Bevegelse",
     "title": "30. Fire retninger",
-    "description": "Bruk if/elif til å endre x eller y ut fra retningen.",
+    "description": "1. Start med x = 0 og y = 0.\n2. Bruk if/elif til å flytte 10 enheter opp, ned, venstre eller høyre etter retning.\n3. Test retning = venstre.",
     "start": "x, y = 0, 0\nretning = 'venstre'",
     "hint": "Venstre: x -= 10; høyre: x += 10; opp: y += 10; ned: y -= 10.",
     "solution": "x, y = 0, 0\nretning = 'venstre'\nif retning == 'opp':\n    y += 10\nelif retning == 'ned':\n    y -= 10\nelif retning == 'venstre':\n    x -= 10\nelif retning == 'høyre':\n    x += 10\nprint(x, y)",
@@ -1593,14 +1624,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "En retning er vanlig tekst. Vi sammenligner den med ==, ikke =.",
-      "code": "retning = \"høyre\"\nx = 0\nif retning == \"høyre\":\n    x += 5\nprint(x)"
+      "code": "retning = \"høyre\"\nx = 0\n# == sjekker om retning er teksten høyre.\nif retning == \"høyre\":\n    # Endre bare x ved vannrett bevegelse.\n    x += 5\nprint(x)"
     },
-    "extra": "Lag en melding når retningen ikke er kjent."
+    "extra": "Lag en melding når retningen ikke er kjent.",
+    "expected": "-10 0"
   },
   {
     "topic": "Bevegelse",
     "title": "31. Bevegelse som funksjon",
-    "description": "Lag en funksjon flytt(x,y,retning) som returnerer ny posisjon.",
+    "description": "1. Lag flytt(x, y, retning).\n2. Endre x eller y med 10 etter retning (opp, ned, venstre, høyre).\n3. Returner begge koordinatene og test flytt(0, 0, 'opp').",
     "start": "# def flytt(x, y, retning):",
     "hint": "Bruk return x, y etter if/elif.",
     "solution": "def flytt(x, y, retning):\n    if retning == 'opp':\n        y += 10\n    elif retning == 'ned':\n        y -= 10\n    elif retning == 'venstre':\n        x -= 10\n    elif retning == 'høyre':\n        x += 10\n    return x, y\nprint(flytt(0, 0, 'opp'))",
@@ -1612,14 +1644,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Funksjoner kan sende tilbake to verdier med return x, y. De kan mottas som x, y = flytt(...).",
-      "code": "def ett_steg(x, y):\n    return x + 1, y\n\nx, y = ett_steg(2, 3)\nprint(x, y)"
+      "code": "# x og y er parametere.\ndef ett_steg(x, y):\n    # return kan sende tilbake to verdier.\n    return x + 1, y\n\n# De to verdiene kan lagres i x og y.\nx, y = ett_steg(2, 3)\nprint(x, y)"
     },
-    "extra": "La funksjonen også støtte diagonalt opp til høyre."
+    "extra": "La funksjonen også støtte diagonalt opp til høyre.",
+    "expected": "(0, 10)"
   },
   {
     "topic": "Bevegelse",
     "title": "32. Tilfeldig svømmetur",
-    "description": "La figuren ta ti tilfeldige steg og skriv ut sluttposisjonen.",
+    "description": "1. Start på (0, 0).\n2. Trekk en tilfeldig retning i hver av ti runder.\n3. Flytt én enhet i valgt retning og skriv ut sluttposisjonen.",
     "start": "import random\nx, y = 0, 0",
     "hint": "Velg retning med random.choice(['opp','ned','venstre','høyre']).",
     "solution": "import random\nx, y = 0, 0\nfor i in range(10):\n    retning = random.choice(['opp', 'ned', 'venstre', 'høyre'])\n    if retning == 'opp': y += 1\n    elif retning == 'ned': y -= 1\n    elif retning == 'venstre': x -= 1\n    else: x += 1\nprint('Sluttposisjon:', x, y)",
@@ -1632,14 +1665,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "random.choice() kan velge en retning. Begynn med å skrive ut retningen før du flytter noe.",
-      "code": "import random\nretning = random.choice([\"opp\", \"ned\"])\nprint(retning)"
+      "code": "import random\n# choice() velger en av retningene. Legg valget i løkken for å\n# trekke på nytt.\nretning = random.choice([\"opp\", \"ned\"])\nprint(retning)"
     },
-    "extra": "Tell hvor mange ganger figuren går opp."
+    "extra": "Tell hvor mange ganger figuren går opp.",
+    "expected": "For eksempel Sluttposisjon: 2 -2 (varierer)."
   },
   {
     "topic": "Figurer",
     "title": "33. Lag en strek",
-    "description": "Skriv ut en strek av åtte stjerner.",
+    "description": "1. Skriv ut én linje med åtte stjerner ved hjelp av tekstgjentakelse.",
     "start": "# Skriv ut åtte stjerner",
     "hint": "Du kan gange en tekst med et tall.",
     "solution": "print('*' * 8)",
@@ -1651,14 +1685,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Tekst kan gjentas med gange.",
-      "code": "print(\"#\" * 4)"
+      "code": "# * etter en tekst gjentar teksten.\nprint(\"#\" * 4)"
     },
-    "extra": "Bytt ut stjernene med et annet symbol."
+    "extra": "Bytt ut stjernene med et annet symbol.",
+    "expected": "********"
   },
   {
     "topic": "Figurer",
     "title": "34. Lag en firkant",
-    "description": "Skriv ut en firkant med fire rader og seks stjerner på hver rad.",
+    "description": "1. Bruk en løkke til å skrive fire rader med seks stjerner i hver.",
     "start": "# Bruk en for-løkke",
     "hint": "Skriv ut '*' * 6 fire ganger.",
     "solution": "for rad in range(4):\n    print('*' * 6)",
@@ -1670,14 +1705,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Bruk en løkke for å gjenta en rad med like mange tegn.",
-      "code": "for rad in range(2):\n    print(\"#\" * 3)"
+      "code": "# range(2) lager to rader.\nfor rad in range(2):\n    # Tekst * 3 lager tre tegn på hver rad.\n    print(\"#\" * 3)"
     },
-    "extra": "Lag en firkant med 8 stjerner på hver rad."
+    "extra": "Lag en firkant med 8 stjerner på hver rad.",
+    "expected": "Fire linjer med ******."
   },
   {
     "topic": "Figurer",
     "title": "35. Lag en trekant",
-    "description": "Lag en trekant med én, to, tre, fire og fem stjerner.",
+    "description": "1. Bruk en løkke til å skrive fem rader med 1, 2, 3, 4 og 5 stjerner.",
     "start": "# Bruk range(1, 6)",
     "hint": "Antall stjerner er radnummeret.",
     "solution": "for rad in range(1, 6):\n    print('*' * rad)",
@@ -1689,14 +1725,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Løkkevariabelen kan bestemme hvor mange stjerner som vises på raden.",
-      "code": "for rad in range(1, 4):\n    print(\"#\" * rad)"
+      "code": "# rad øker for hver gjentakelse.\nfor rad in range(1, 4):\n    # Antall tegn blir lik verdien i rad.\n    print(\"#\" * rad)"
     },
-    "extra": "Lag en trekant som minker i stedet for å vokse."
+    "extra": "Lag en trekant som minker i stedet for å vokse.",
+    "expected": "*\n**\n***\n****\n*****"
   },
   {
     "topic": "Figurer",
     "title": "36. Lag en egen figur",
-    "description": "Lag en diamant av stjerner med to løkker.",
+    "description": "1. Lag en diamant av stjerner.\n2. Bruk én løkke som øker bredden og én som minker den.\n3. Bruk mellomrom for å midtstille radene.",
     "start": "# Lag øvre og nedre halvdel",
     "hint": "Bruk mellomrom og stjerner for å sentrere.",
     "solution": "for i in range(1, 5):\n    print(' ' * (4-i) + '*' * (2*i-1))\nfor i in range(3, 0, -1):\n    print(' ' * (4-i) + '*' * (2*i-1))",
@@ -1707,17 +1744,17 @@ body{padding-left:232px!important}
       "Lag en ny løkke som skriver radene i motsatt rekkefølge.",
       "Ekstra: Endre høyden på diamanten."
     ],
-    "expected": "En diamant av stjerner, bredest på midten.",
+    "expected": "   *\n  ***\n *****\n*******\n *****\n  ***\n   *",
     "mini": {
       "explain": "Prøv en liten pyramide først: mellomrom flytter tegnet til høyre; antall tegn kan vokse.",
-      "code": "print(\"  \" + \"*\")\nprint(\" \" + \"***\")\nprint(\"*****\")"
+      "code": "# Mellomrom før stjernene flytter raden mot høyre.\nprint(\"  \" + \"*\")\n# Færre mellomrom og flere stjerner gjør figuren bredere.\nprint(\" \" + \"***\")\nprint(\"*****\")"
     },
     "extra": "Lag en større eller mindre diamant."
   },
   {
     "topic": "Kollisjon",
     "title": "37. Er det treff?",
-    "description": "Sjekk om to x-posisjoner er nærmere enn 10. Skriv «Treff!» ved treff og «Ingen treff» ellers.",
+    "description": "1. Bruk fisk_x = 20 og boble_x = 26.\n2. Finn avstanden med abs().\n3. Skriv Treff! hvis avstanden er under 10, ellers Ingen treff.",
     "start": "fisk_x = 20\nboble_x = 26",
     "hint": "abs(fisk_x - boble_x) gir avstanden. Bruk if med print(\"Treff!\") og else med print(\"Ingen treff\").",
     "solution": "fisk_x = 20\nboble_x = 26\nif abs(fisk_x - boble_x) < 10:\n    print('Treff!')\nelse:\n    print('Ingen treff')",
@@ -1727,17 +1764,17 @@ body{padding-left:232px!important}
       "Bruk abs() for å få positiv avstand.",
       "Skriv Treff! hvis avstanden er under 10, ellers Ingen treff. Test begge tilfeller."
     ],
-    "expected": "Med startverdiene: Treff!  Endre boble_x til 40: Ingen treff.",
+    "expected": "Treff!; med boble_x = 40: Ingen treff",
     "mini": {
       "explain": "En forskjell kan være negativ. abs() gjør den positiv, slik at vi kan sammenligne avstand.",
-      "code": "fisk_x = 3\nboble_x = 8\nprint(abs(fisk_x - boble_x))"
+      "code": "fisk_x = 3\nboble_x = 8\n# abs() gjør differansen til en positiv avstand.\nprint(abs(fisk_x - boble_x))"
     },
     "extra": "Sjekk også en boble som er langt unna."
   },
   {
     "topic": "Kollisjon",
     "title": "38. Hvite gir poeng",
-    "description": "Legg til ett poeng hvis fisken er nær den hvite boblen.",
+    "description": "1. Start med score = 0, fisk_x = 5 og boble_x = 8.\n2. Legg til ett poeng hvis avstanden er under 5.\n3. Skriv ut poengene.",
     "start": "score = 0\nfisk_x, boble_x = 5, 8",
     "hint": "Først trenger du score = 0. Inni if-testen bruker du score += 1. Skriv ut score etter testen.",
     "solution": "score = 0\nfisk_x, boble_x = 5, 8\nif abs(fisk_x - boble_x) < 5:\n    score += 1\nprint('Poeng:', score)",
@@ -1747,17 +1784,17 @@ body{padding-left:232px!important}
       "Sjekk om boblen er nær fisken med abs().",
       "Øk score med 1 ved treff, og skriv ut score etter testen."
     ],
-    "expected": "Med startverdiene: Poeng: 1",
+    "expected": "Poeng: 1",
     "mini": {
       "explain": "Husk å lage score før du kan øke den. += 1 betyr «legg til ett poeng».",
-      "code": "score = 0\nscore += 1\nprint(score)"
+      "code": "score = 0\n# score er et variabelnavn for poeng. += 1 legger til ett poeng.\nscore += 1\nprint(score)"
     },
     "extra": "Skriv en melding når det ikke blir poeng."
   },
   {
     "topic": "Kollisjon",
     "title": "39. Røde trekker fra",
-    "description": "Trekk fra ett poeng ved treff på en rød ball. Poeng skal aldri bli negativt.",
+    "description": "1. Start med score = 2, fisk_x = 5 og rod_x = 8.\n2. Trekk fra ett poeng hvis avstanden er under 5.\n3. Bruk max() slik at poengene ikke blir negative.",
     "start": "score = 2\nfisk_x, rod_x = 5, 8",
     "hint": "rod_x er den røde ballens x-verdi. Bruk abs(fisk_x - rod_x) og max(0, score - 1).",
     "solution": "score = 2\nfisk_x, rod_x = 5, 8\nif abs(fisk_x - rod_x) < 5:\n    score = max(0, score - 1)\nprint('Poeng:', score)",
@@ -1767,17 +1804,17 @@ body{padding-left:232px!important}
       "Bruk abs() til å sjekke avstand.",
       "Ved treff: bruk max(0, score - 1), slik at poengene ikke går under 0."
     ],
-    "expected": "Med startverdiene: Poeng: 1",
+    "expected": "Poeng: 1; med score = 0: Poeng: 0",
     "mini": {
       "explain": "max(0, nytt_tall) velger den høyeste av 0 og den nye verdien. Det hindrer minuspoeng.",
-      "code": "poeng = 0\npoeng = max(0, poeng - 1)\nprint(poeng)"
+      "code": "poeng = 0\n# max(0, poeng - 1) velger den største av 0 og den nye poengsummen.\npoeng = max(0, poeng - 1)\nprint(poeng)"
     },
     "extra": "Prøv med score = 0 og sjekk at poeng ikke blir negative."
   },
   {
     "topic": "Kollisjon",
     "title": "40. Kollisjon i to dimensjoner",
-    "description": "Finn ut om boblen er nær fisken både vannrett og loddrett. Skriv «Boble fanget!» hvis forskjellen er under 10 i BEGGE retninger, ellers «Ingen treff».",
+    "description": "1. Bruk fiskens posisjon (10, 10) og boblens (13, 14).\n2. Finn dx og dy som forskjellen mellom koordinatene.\n3. Skriv Boble fanget! hvis begge avstandene er under 10, ellers Ingen treff.",
     "start": "fisk_x, fisk_y = 10, 10\nboble_x, boble_y = 13, 14",
     "hint": "Finn først dx og dy. Test deretter if abs(dx) < 10 and abs(dy) < 10: og bruk else for ingen treff.",
     "solution": "fisk_x, fisk_y = 10, 10\nboble_x, boble_y = 13, 14\ndx = fisk_x - boble_x\ndy = fisk_y - boble_y\nif abs(dx) < 10 and abs(dy) < 10:\n    print(\"Boble fanget!\")\nelse:\n    print(\"Ingen treff\")",
@@ -1788,17 +1825,17 @@ body{padding-left:232px!important}
       "Test abs(dx) < 10 og abs(dy) < 10 med and.",
       "Skriv en melding for treff og en annen for ikke treff."
     ],
-    "expected": "Med startverdiene: Boble fanget! Endre boble_x til 100: Ingen treff.",
+    "expected": "Boble fanget!; med boble_x = 100: Ingen treff",
     "mini": {
       "explain": "dx er avstanden vannrett, dy loddrett. and betyr at BEGGE testene må være sanne.",
-      "code": "dx = 3\ndy = 4\nif abs(dx) < 5 and abs(dy) < 5:\n    print(\"Nær begge veier\")"
+      "code": "# dx er forskjell i x-retning, dy i y-retning. Vi lager variablene\n# selv.\ndx = 3\ndy = 4\n# and betyr at begge vilkårene må være sanne. abs() fjerner\n# fortegnet.\nif abs(dx) < 5 and abs(dy) < 5:\n    print(\"Nær begge veier\")"
     },
     "extra": "Endre grensen fra 10 til 5 og sammenlign resultatet."
   },
   {
     "topic": "Spilløkker",
     "title": "41. Tre runder",
-    "description": "Lag en løkke med tre runder. Øk poengsummen med 1 per runde og skriv ut poengene: 1, 2, 3.",
+    "description": "1. Start med 0 poeng.\n2. Bruk en for-løkke med tre runder.\n3. Legg til ett poeng og skriv ut poengene hver runde.",
     "start": "poeng = 0",
     "hint": "Start med poeng = 0. Bruk for runde in range(3): og poeng += 1 inni løkken.",
     "solution": "poeng = 0\nfor runde in range(3):\n    poeng += 1\n    print(poeng)",
@@ -1810,14 +1847,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "Når range(3) starter på 0, kan du skrive runde + 1 hvis du vil vise rundene som 1, 2 og 3.",
-      "code": "for runde in range(3):\n    print(\"Runde\", runde + 1)"
+      "code": "# runde får verdiene 0, 1 og 2.\nfor runde in range(3):\n    # Legg til 1 for å vise rundenummer fra 1.\n    print(\"Runde\", runde + 1)"
     },
-    "extra": "Vis «Runde 1», «Runde 2» og «Runde 3» med runde + 1."
+    "extra": "Vis «Runde 1», «Runde 2» og «Runde 3» med runde + 1.",
+    "expected": "1, 2, 3 (én per linje)"
   },
   {
     "topic": "Spilløkker",
     "title": "42. Spill til fem poeng",
-    "description": "Bruk while for å spille til poengsummen er fem.",
+    "description": "1. Start med 0 poeng.\n2. Bruk while og øk poengene med 1 til du når 5.\n3. Skriv ut poengene underveis og Du vant! til slutt.",
     "start": "poeng = 0",
     "hint": "while poeng < 5: og øk poeng.",
     "solution": "poeng = 0\nwhile poeng < 5:\n    poeng += 1\n    print('Poeng:', poeng)\nprint('Du vant!')",
@@ -1829,14 +1867,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "while kan fortsette til poengmålet er nådd. Endre poeng inni løkken så den stopper.",
-      "code": "poeng = 0\nwhile poeng < 3:\n    poeng += 1\nprint(\"Ferdig\")"
+      "code": "poeng = 0\n# Løkken fortsetter så lenge målet ikke er nådd.\nwhile poeng < 3:\n    # Øk poeng slik at løkken stopper.\n    poeng += 1\nprint(\"Ferdig\")"
     },
-    "extra": "Øk med 2 poeng per runde i stedet for 1."
+    "extra": "Øk med 2 poeng per runde i stedet for 1.",
+    "expected": "Poeng: 1, 2, 3, 4, 5; Du vant!"
   },
   {
     "topic": "Spilløkker",
     "title": "43. Fang eller unngå",
-    "description": "Lag fem tilfeldige hendelser der hvit gir +1 og rød gir -1.",
+    "description": "1. Start med 0 poeng.\n2. Trekk hvit eller rød i fem runder.\n3. Hvit gir +1, rød gir -1 (aldri under 0). Skriv ut poengene hver runde.",
     "start": "import random\npoeng = 0",
     "hint": "Bruk random.choice og max(0, poeng-1).",
     "solution": "import random\npoeng = 0\nfor runde in range(5):\n    ball = random.choice(['hvit', 'rød'])\n    if ball == 'hvit':\n        poeng += 1\n    else:\n        poeng = max(0, poeng - 1)\n    print(ball, 'poeng:', poeng)",
@@ -1849,14 +1888,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "random.choice() velger hendelsen. if/else bestemmer hvordan poengene endres.",
-      "code": "import random\nball = random.choice([\"hvit\", \"rød\"])\nif ball == \"hvit\":\n    print(\"Bonus\")\nelse:\n    print(\"Hindring\")"
+      "code": "import random\n# choice() velger en farge tilfeldig.\nball = random.choice([\"hvit\", \"rød\"])\n# if lar programmet reagere på hvilken farge som ble valgt.\nif ball == \"hvit\":\n    print(\"Bonus\")\nelse:\n    print(\"Hindring\")"
     },
-    "extra": "Gi også poeng når en gullball velges."
+    "extra": "Gi også poeng når en gullball velges.",
+    "expected": "Fem linjer med ballfarge og poeng (varierer)."
   },
   {
     "topic": "Spilløkker",
     "title": "44. Lag et lite tekstspill",
-    "description": "La brukeren velge mellom å fange boble eller unngå hindring i tre runder.",
+    "description": "1. Lag et tekstspill med tre runder.\n2. Be om fang eller unngå hver runde. Fang gir 1 poeng, unngå gir 0.\n3. Skriv ut poengsummen til slutt.",
     "start": "poeng = 0\n# Tre runder med input()",
     "hint": "Sjekk valget med if/elif. .lower() gjør store bokstaver til små før sammenligningen.",
     "solution": "poeng = 0\nfor runde in range(3):\n    valg = input('Skriv fang eller unngå: ').lower()\n    if valg == 'fang':\n        poeng += 1\n        print('Boble fanget!')\n    elif valg == 'unngå':\n        print('Du unngikk hindringen!')\n    else:\n        print('Ukjent valg')\nprint('Poeng:', poeng)",
@@ -1869,14 +1909,15 @@ body{padding-left:232px!important}
     ],
     "mini": {
       "explain": "input() tar imot tekst. lower() gjør Store Bokstaver om til små, og elif sjekker et nytt valg.",
-      "code": "valg = input(\"Ja eller nei? \").lower()\nif valg == \"ja\":\n    print(\"Du valgte ja\")\nelse:\n    print(\"Du valgte noe annet\")"
+      "code": "# .lower() gjør svaret om til små bokstaver.\nvalg = input(\"Ja eller nei? \").lower()\n# if sjekker hvilket svar brukeren ga.\nif valg == \"ja\":\n    print(\"Du valgte ja\")\nelse:\n    print(\"Du valgte noe annet\")"
     },
-    "extra": "Legg inn et tredje valg, for eksempel hopp."
+    "extra": "Legg inn et tredje valg, for eksempel hopp.",
+    "expected": "Hvis svarene er fang, unngå, fang: Poeng: 2"
   },
   {
     "topic": "Matte: tall og røtter",
     "title": "Øv 1. Regn med Python",
-    "description": "Skriv ut resultatet av 18 + 7, 6 * 4 og 17 / 2.",
+    "description": "1. Regn ut 18 + 7, 6 * 4 og 17\n2. 2 med Python.\n3. Skriv ut hvert svar.",
     "start": "",
     "hint": "Skriv ett regnestykke inni hver print(). Bruk / for deling og * for gange.",
     "solution": "print(18 + 7)\nprint(6 * 4)\nprint(17 / 2)",
@@ -1886,17 +1927,17 @@ body{padding-left:232px!important}
       "Skriv ett regnestykke inni hver print().",
       "Kjør og sjekk de tre svarene."
     ],
-    "expected": "25, 24 og 8.5",
+    "expected": "25, 24, 8.5 (én per linje)",
     "mini": {
       "explain": "Python bruker * for gange og / for deling. print() kan vise svaret på et regnestykke.",
-      "code": "print(9 + 2)\nprint(3 * 4)\nprint(8 / 2)"
+      "code": "# + legger sammen.\nprint(9 + 2)\n# * ganger.\nprint(3 * 4)\n# / deler.\nprint(8 / 2)"
     },
     "extra": "Finn resten ved deling med %."
   },
   {
     "topic": "Matte: tall og røtter",
     "title": "Øv 2. Opphøyd i to",
-    "description": "Regn ut 3², 5² og 10² med Python.",
+    "description": "1. Regn ut 3², 5² og 10² med **.\n2. Skriv ut svarene.",
     "start": "",
     "hint": "Bruk **2, for eksempel 3 ** 2.",
     "solution": "print(3 ** 2)\nprint(5 ** 2)\nprint(10 ** 2)",
@@ -1906,17 +1947,17 @@ body{padding-left:232px!important}
       "Skriv print(3 ** 2) og tilsvarende for de andre tallene.",
       "Sjekk om svaret er tallet ganget med seg selv."
     ],
-    "expected": "9, 25 og 100",
+    "expected": "9, 25, 100",
     "mini": {
       "explain": "** betyr opphøyd i. **2 betyr «gange tallet med seg selv».",
-      "code": "print(4 ** 2)"
+      "code": "# ** 2 betyr opphøyd i to, altså tallet ganget med seg selv.\nprint(4 ** 2)"
     },
     "extra": "Finn 2 ** 5 og forklar hva det betyr."
   },
   {
     "topic": "Matte: tall og røtter",
     "title": "45. Regn med math",
-    "description": "Importer math. Skriv ut kvadratroten av 81 med math.sqrt(), og prøv et annet tall.",
+    "description": "1. Importer math.\n2. Regn ut kvadratroten av 81 med math.sqrt() og skriv ut svaret.\n3. Prøv også et annet tall.",
     "start": "import math\n\n# Finn kvadratroten av 81",
     "hint": "Bruk math.sqrt(81). Husk import math øverst.",
     "solution": "import math\n\nprint(math.sqrt(81))",
@@ -1929,14 +1970,15 @@ body{padding-left:232px!important}
     "legacyTopic": "Matematikk",
     "mini": {
       "explain": "math.sqrt() finner kvadratroten. math må importeres først.",
-      "code": "import math\nprint(math.sqrt(25))"
+      "code": "# import math gir tilgang til matematikkfunksjoner.\nimport math\n# sqrt() finner kvadratroten. Her er 5 * 5 = 25.\nprint(math.sqrt(25))"
     },
-    "extra": "Prøv math.sqrt(144)."
+    "extra": "Prøv math.sqrt(144).",
+    "expected": "9.0 for 81"
   },
   {
     "topic": "Matte: avrunding",
     "title": "Øv 1. Rund av til desimaler",
-    "description": "Rund tallet 3.14159 av til to desimaler.",
+    "description": "1. Bruk round() til å avrunde 3.14159 til to desimaler.\n2. Skriv ut svaret.",
     "start": "pi_tall = 3.14159",
     "hint": "Bruk round(pi_tall, 2).",
     "solution": "pi_tall = 3.14159\nprint(round(pi_tall, 2))",
@@ -1949,14 +1991,14 @@ body{padding-left:232px!important}
     "expected": "3.14",
     "mini": {
       "explain": "round(tall, 2) viser et tall avrundet til to desimaler.",
-      "code": "tall = 2.71828\nprint(round(tall, 2))"
+      "code": "tall = 2.71828\n# round(tall, 2) runder av til to desimaler.\nprint(round(tall, 2))"
     },
     "extra": "Avrund et annet desimaltall til én desimal."
   },
   {
     "topic": "Matte: avrunding",
     "title": "46. Rund opp antall lag",
-    "description": "Det er 23 elever. Det kan være maks 4 elever på hvert lag. Finn antall lag med math.ceil().",
+    "description": "1. Fordel 23 elever på lag med maks 4 elever.\n2. Del antall elever på 4 og rund opp med math.ceil().\n3. Skriv ut antall lag.",
     "start": "import math\nelever = 23\nmaks_per_lag = 4\n\n# Hvor mange lag trengs?",
     "hint": "Del elever på maks_per_lag og rund opp med math.ceil().",
     "solution": "import math\nelever = 23\nmaks_per_lag = 4\nlag = math.ceil(elever / maks_per_lag)\nprint(\"Vi trenger\", lag, \"lag\")",
@@ -1969,14 +2011,15 @@ body{padding-left:232px!important}
     "legacyTopic": "Matematikk",
     "mini": {
       "explain": "math.ceil() runder OPP til et heltall. Det er nyttig når alle skal få plass.",
-      "code": "import math\nprint(math.ceil(7 / 3))"
+      "code": "import math\n# ceil() runder opp til nærmeste heltall, så alle får plass.\nprint(math.ceil(7 / 3))"
     },
-    "extra": "Hvor mange lag trengs hvis det er 25 elever?"
+    "extra": "Hvor mange lag trengs hvis det er 25 elever?",
+    "expected": "Vi trenger 6 lag"
   },
   {
     "topic": "Matte: avrunding",
     "title": "Øv 3. Rund ned",
-    "description": "Det er 23 mynter og du trenger 4 til hver premie. Hvor mange HELE premier kan du kjøpe?",
+    "description": "1. Du har 23 mynter. Hver premie koster 4.\n2. Del 23 på 4 og rund ned med math.floor().\n3. Skriv ut antall hele premier.",
     "start": "import math\nmynter = 23\npris = 4",
     "hint": "Bruk math.floor(mynter / pris) for å runde ned.",
     "solution": "import math\nmynter = 23\npris = 4\npremier = math.floor(mynter / pris)\nprint(\"Du kan kjøpe\", premier, \"premier\")",
@@ -1989,14 +2032,14 @@ body{padding-left:232px!important}
     "expected": "Du kan kjøpe 5 premier",
     "mini": {
       "explain": "math.floor() runder NED. Du kan ikke kjøpe en del av en hel premie.",
-      "code": "import math\nprint(math.floor(11 / 4))"
+      "code": "import math\n# floor() runder ned til nærmeste heltall.\nprint(math.floor(11 / 4))"
     },
     "extra": "Hvor mange premier kan du kjøpe med 31 mynter?"
   },
   {
     "topic": "Matte: sirkel",
     "title": "Øv 1. Diameter",
-    "description": "En sirkel har radius 6. Finn diameteren.",
+    "description": "1. Sett radius til 6.\n2. Regn ut diameteren og skriv ut svaret.",
     "start": "radius = 6",
     "hint": "Diameter er 2 * radius.",
     "solution": "radius = 6\ndiameter = 2 * radius\nprint(\"Diameter:\", diameter)",
@@ -2009,14 +2052,14 @@ body{padding-left:232px!important}
     "expected": "Diameter: 12",
     "mini": {
       "explain": "Diameter er hele bredden gjennom midten og er to ganger radius.",
-      "code": "radius = 2\nprint(2 * radius)"
+      "code": "radius = 2\n# Diameteren er to ganger radius.\nprint(2 * radius)"
     },
     "extra": "Finn radius når du kjenner diameteren."
   },
   {
     "topic": "Matte: sirkel",
     "title": "47. Sirkelens omkrets",
-    "description": "Spør etter radiusen og regn ut sirkelens omkrets med math.pi. Avrund svaret til to desimaler.",
+    "description": "1. Spør brukeren om radius med float().\n2. Regn ut omkretsen med 2 * math.pi * radius.\n3. Rund av til to desimaler og skriv ut.",
     "start": "import math\nradius = float(input(\"Radius: \"))\n\n# Finn og skriv ut omkretsen",
     "hint": "Omkretsen er 2 * math.pi * radius. Bruk round(verdi, 2) når du skriver ut.",
     "solution": "import math\nradius = float(input(\"Radius: \"))\nomkrets = 2 * math.pi * radius\nprint(\"Omkrets:\", round(omkrets, 2))",
@@ -2029,14 +2072,15 @@ body{padding-left:232px!important}
     "legacyTopic": "Matematikk",
     "mini": {
       "explain": "math.pi er Pythons tilnærming til π. Bruk 2 * math.pi * radius for omkrets.",
-      "code": "import math\nradius = 2\nprint(2 * math.pi * radius)"
+      "code": "# math.pi er tallet pi (omtrent 3,14).\nimport math\nradius = 2\n# Omkretsen er 2 ganger pi ganger radius.\nprint(2 * math.pi * radius)"
     },
-    "extra": "Sammenlign omkretsen når radius dobles."
+    "extra": "Sammenlign omkretsen når radius dobles.",
+    "expected": "Omkrets: 31.42 (radius 5)"
   },
   {
     "topic": "Matte: sirkel",
     "title": "Øv 3. Areal av en sirkel",
-    "description": "Regn ut arealet av en sirkel med radius 5. Avrund til to desimaler.",
+    "description": "1. Sett radius til 5.\n2. Regn ut arealet med math.pi * radius ** 2.\n3. Rund av til to desimaler og skriv ut.",
     "start": "import math\nradius = 5",
     "hint": "Bruk math.pi * radius ** 2 og round(areal, 2).",
     "solution": "import math\nradius = 5\nareal = math.pi * radius ** 2\nprint(\"Areal:\", round(areal, 2))",
@@ -2049,14 +2093,14 @@ body{padding-left:232px!important}
     "expected": "Areal: 78.54",
     "mini": {
       "explain": "Arealet til en sirkel er pi ganger radius opphøyd i to.",
-      "code": "import math\nradius = 2\nprint(math.pi * radius ** 2)"
+      "code": "import math\nradius = 2\n# Arealet er pi ganger radius opphøyd i to.\nprint(math.pi * radius ** 2)"
     },
     "extra": "Sammenlign arealet når radius dobles."
   },
   {
     "topic": "Matte: avstand",
     "title": "Øv 1. Forskjell mellom koordinater",
-    "description": "Punkt A er (2, 3) og B er (8, 11). Finn dx og dy.",
+    "description": "1. Bruk A = (2, 3) og B = (8, 11).\n2. Regn ut dx = x2 - x1 og dy = y2 - y1.\n3. Skriv ut begge forskjellene.",
     "start": "x1, y1 = 2, 3\nx2, y2 = 8, 11",
     "hint": "Regn x2 - x1 og y2 - y1.",
     "solution": "x1, y1 = 2, 3\nx2, y2 = 8, 11\ndx = x2 - x1\ndy = y2 - y1\nprint(\"dx:\", dx, \"dy:\", dy)",
@@ -2069,14 +2113,14 @@ body{padding-left:232px!important}
     "expected": "dx: 6 dy: 8",
     "mini": {
       "explain": "dx er forskjellen i x, dy er forskjellen i y. Finn dem hver for seg.",
-      "code": "x1 = 1\nx2 = 4\ndx = x2 - x1\nprint(dx)"
+      "code": "x1 = 1\nx2 = 4\n# dx er forskjellen i x-retning. dy lages på samme måte for y.\ndx = x2 - x1\nprint(dx)"
     },
     "extra": "Bytt punktene og se hvordan dx og dy endrer fortegn."
   },
   {
     "topic": "Matte: avstand",
     "title": "48. Avstand mellom to spillfigurer",
-    "description": "To figurer står i (2, 3) og (8, 11). Finn avstanden mellom dem med math.sqrt().",
+    "description": "1. Bruk punktene (2, 3) og (8, 11).\n2. Finn dx og dy.\n3. Regn ut avstanden med math.sqrt(dx ** 2 + dy ** 2) og skriv den ut.",
     "start": "import math\nx1, y1 = 2, 3\nx2, y2 = 8, 11\n\n# Finn avstanden",
     "hint": "Finn forskjellen i x og y. Bruk math.sqrt(dx ** 2 + dy ** 2).",
     "solution": "import math\nx1, y1 = 2, 3\nx2, y2 = 8, 11\ndx = x2 - x1\ndy = y2 - y1\navstand = math.sqrt(dx ** 2 + dy ** 2)\nprint(\"Avstand:\", avstand)",
@@ -2089,14 +2133,15 @@ body{padding-left:232px!important}
     "legacyTopic": "Matematikk",
     "mini": {
       "explain": "Tenk Pytagoras: avstand = kvadratroten av dx² + dy². Bruk math.sqrt().",
-      "code": "import math\ndx = 3\ndy = 4\nprint(math.sqrt(dx ** 2 + dy ** 2))"
+      "code": "import math\n# dx er vannrett forskjell, dy loddrett forskjell.\ndx = 3\ndy = 4\n# Pytagoras: kvadratroten av summen av kvadratene gir avstanden.\nprint(math.sqrt(dx ** 2 + dy ** 2))"
     },
-    "extra": "Bytt koordinatene og se hvordan avstanden endres."
+    "extra": "Bytt koordinatene og se hvordan avstanden endres.",
+    "expected": "Avstand: 10.0"
   },
   {
     "topic": "Matte: avstand",
     "title": "Øv 3. Er spillerne nær hverandre?",
-    "description": "Finn avstanden mellom spillerne (0, 0) og (3, 4). Skriv «Nær» hvis avstanden er 5 eller mindre, ellers «Langt unna».",
+    "description": "1. Bruk punktene (0, 0) og (3, 4).\n2. Regn ut avstanden med Pytagoras.\n3. Skriv Nær hvis avstanden er maks 5, ellers Langt unna.",
     "start": "import math\nx1, y1 = 0, 0\nx2, y2 = 3, 4",
     "hint": "Finn dx og dy. Bruk math.sqrt(dx**2 + dy**2) og if avstand <= 5:.",
     "solution": "import math\nx1, y1 = 0, 0\nx2, y2 = 3, 4\ndx = x2 - x1\ndy = y2 - y1\navstand = math.sqrt(dx ** 2 + dy ** 2)\nif avstand <= 5:\n    print(\"Nær\")\nelse:\n    print(\"Langt unna\")",
@@ -2109,7 +2154,7 @@ body{padding-left:232px!important}
     "expected": "Nær",
     "mini": {
       "explain": "Når du har regnet ut avstanden, kan if/else velge mellom to meldinger.",
-      "code": "avstand = 4\nif avstand <= 5:\n    print(\"Nær\")\nelse:\n    print(\"Langt unna\")"
+      "code": "avstand = 4\n# <= betyr mindre enn eller lik.\nif avstand <= 5:\n    print(\"Nær\")\n# else brukes når avstanden er større enn grensen.\nelse:\n    print(\"Langt unna\")"
     },
     "extra": "Prøv punkter som er lenger fra hverandre enn 5."
   }
@@ -2144,119 +2189,119 @@ body{padding-left:232px!important}
     "topic": "Kom i gang",
     "title": "Start her – print() og tekst",
     "intro": "print() betyr «vis på skjermen». Tekst må stå mellom anførselstegn, for eksempel \"Hei!\". Tall trenger ikke anførselstegn. Parentesene sier hva som skal skrives ut.",
-    "example": "print(\"Hei!\")\nprint(\"Jeg lærer Python\")\nprint(2 + 3)",
+    "example": "# print() viser det som står inni parentesene. Tekst trenger\n# anførselstegn.\nprint(\"Hei!\")\nprint(\"Jeg lærer Python\")\n# Tall uten anførselstegn kan regnes med.\nprint(2 + 3)",
     "tryText": "Bytt ut teksten mellom anførselstegnene. Hva skjer hvis du skriver print(2 + 3) uten anførselstegn?"
   },
   {
     "topic": "Variabler",
     "title": "Variabler, input() og talltyper",
     "intro": "En variabel lagrer informasjon under et navn. input() spør brukeren, men svaret kommer alltid som tekst. int() gjør tekst til HELTALL, og float() gjør tekst til DESIMALTALL. Det er nødvendig før du kan regne med brukerens svar.",
-    "example": "navn = input(\"Hva heter du? \")\nalder = int(input(\"Hvor gammel er du? \"))\npris = float(\"19.50\")\nprint(\"Hei\", navn)\nprint(\"Neste år:\", alder + 1)\nprint(\"Pris:\", pris)",
+    "example": "# input() spør brukeren og gir alltid tekst.\nnavn = input(\"Hva heter du? \")\n# int() gjør teksten om til et heltall.\nalder = int(input(\"Hvor gammel er du? \"))\n# float() gjør teksten om til desimaltall. Bruk punktum.\npris = float(\"19.50\")\n# Komma lar print() vise tekst og variabel sammen.\nprint(\"Hei\", navn)\nprint(\"Neste år:\", alder + 1)\nprint(\"Pris:\", pris)",
     "tryText": "Skriv inn alderen din. Hva skjer om du prøver int(\"hei\")?"
   },
   {
     "topic": "Vilkår",
     "title": "Vilkår – if, elif, else og %",
     "intro": "Vilkår gjør at programmet kan velge. if betyr «hvis», elif betyr «ellers hvis», og else betyr «ellers». == sjekker om to verdier er like, != betyr «ikke lik», og % gir RESTEN ved deling. Eksempel: 7 % 2 er 1, mens 8 % 2 er 0.",
-    "example": "tall = 8\nif tall % 2 == 0:\n    print(\"Partall\")\nelse:\n    print(\"Oddetall\")",
+    "example": "tall = 8\n# % gir resten ved deling. == sjekker om to verdier er like.\nif tall % 2 == 0:\n    # if betyr hvis. Koden med innrykk kjøres når vilkåret er sant.\n    print(\"Partall\")\n# else betyr ellers.\nelse:\n    print(\"Oddetall\")\n\n# elif betyr ellers hvis. != betyr ikke lik.\nif tall > 0:\n    print(\"Positivt\")\nelif tall == 0:\n    print(\"Null\")\nelse:\n    print(\"Negativt\")",
     "tryText": "Endre 8 til 7. Hva skjer?"
   },
   {
     "topic": "For-løkker",
     "title": "For-løkker – gjenta et bestemt antall ganger",
     "intro": "Bruk for når du vet hvor mange ganger noe skal skje. range(5) gir 0, 1, 2, 3 og 4. range(1, 6) gir 1, 2, 3, 4 og 5. Derfor kan i + 1 gjøre løkkenummer til 1, 2, 3, 4, 5. print() kan vise både tekst og nummer ved hjelp av komma. Etter kolon : kommer innrykk på fire mellomrom.",
-    "example": "for tall in range(1, 6):\n    print(tall)",
+    "example": "# range(1, 6) gir 1, 2, 3, 4, 5. 6 er ikke med.\nfor tall in range(1, 6):\n    # Fire mellomrom viser hva som gjentas.\n    print(tall)\n\n# range(3) starter på 0. i + 1 viser 1, 2, 3.\nfor i in range(3):\n    print(\"Runde\", i + 1)",
     "tryText": "Endre 6 til 11 for å telle til 10."
   },
   {
     "topic": "While-løkker",
     "title": "While-løkker – gjenta så lenge noe er sant",
     "intro": "Bruk while når noe skal gjentas til et mål er nådd. while teller < 5: gjentar så lenge teller er under 5. Du MÅ endre telleren inne i løkken. != betyr «ikke lik» og brukes for eksempel når et passord ikke er riktig.",
-    "example": "teller = 1\nwhile teller <= 3:\n    print(teller)\n    teller += 1\nprint(\"Ferdig!\")",
+    "example": "teller = 1\n# while gjentar så lenge vilkåret er sant. <= betyr mindre enn eller\n# lik.\nwhile teller <= 3:\n    print(teller)\n    # += 1 øker telleren. Uten endring kan løkken fortsette for\n    # alltid.\n    teller += 1\n# Uten innrykk kjøres koden etter løkken.\nprint(\"Ferdig!\")\n\n# != betyr ikke lik, for eksempel ved passordsjekk.",
     "tryText": "Endre 3 til 5. Se at programmet stopper når telleren blir større."
   },
   {
     "topic": "Tilfeldighet",
     "title": "Tilfeldighet – random.randint() og random.choice()",
     "intro": "import random gir tilgang til tilfeldige valg. random.randint(1, 6) velger et heltall mellom 1 og 6. random.choice([\"rød\", \"blå\"]) velger ett av ordene. Hakeparenteser [ ] betyr her at vi gir Python en liste med alternativer. abs() gjør negative tall positive, og brukes til å måle avstand.",
-    "example": "import random\nprint(\"Terning:\", random.randint(1, 6))\nprint(\"Farge:\", random.choice([\"rød\", \"blå\"]))",
+    "example": "# Importer random for å bruke tilfeldige valg.\nimport random\n# randint(1, 6) velger et heltall fra 1 til 6, inkludert begge.\nprint(\"Terning:\", random.randint(1, 6))\n# choice() velger ett element fra listen i [ ].\nprint(\"Farge:\", random.choice([\"rød\", \"blå\"]))\n\n# abs() gir avstanden uten fortegn.\nprint(abs(5 - 8))",
     "tryText": "Kjør flere ganger. Bytt ut fargene i choice()-listen."
   },
   {
     "topic": "Lister",
     "title": "Lister – [ ], append(), max() og min()",
     "intro": "En liste inneholder flere verdier, for eksempel [2, 5, 9]. append() betyr «legg til på slutten». Et navn som new_item er bare en variabel for en ny vare. max() gir største tall og min() gir minste tall i en liste.",
-    "example": "poeng = [4, 8, 2]\npoeng.append(10)\nprint(\"Størst:\", max(poeng))\nprint(\"Minst:\", min(poeng))",
+    "example": "# [ ] lager en liste. Verdiene skilles med komma.\npoeng = [4, 8, 2]\n# append() legger til et element sist.\npoeng.append(10)\n# max() finner største verdi.\nprint(\"Størst:\", max(poeng))\n# min() finner minste verdi.\nprint(\"Minst:\", min(poeng))\n\n# ny_vare er et vanlig variabelnavn for en ny verdi.",
     "tryText": "Prøv poeng.append(1). Hvilket tall er nå minst?"
   },
   {
     "topic": "Funksjoner",
     "title": "Funksjoner – egne kommandoer og return",
     "intro": "En funksjon er kode du gir et navn og kan bruke mange ganger. def lager funksjonen. Verdier i parentesene kalles parametere. return sender et resultat TILBAKE til koden som ba om det, mens print() bare viser resultatet på skjermen.",
-    "example": "def dobbelt(tall):\n    return tall * 2\n\nresultat = dobbelt(4)\nprint(resultat)",
+    "example": "# def lager funksjonen. tall er parameteren som får en verdi ved\n# kall.\ndef dobbelt(tall):\n    # return sender svaret tilbake, men skriver det ikke ut.\n    return tall * 2\n\n# Her får tall verdien 4. Funksjonen sender tilbake 8.\nresultat = dobbelt(4)\n# print() viser svaret.\nprint(resultat)",
     "tryText": "Endre tallet 4 til 7. Hva blir return-verdien?"
   },
   {
     "topic": "Koordinater",
     "title": "Koordinater – x og y",
     "intro": "I et spill har figurer posisjoner: x går vannrett (høyre/venstre), og y går loddrett (opp/ned). x += 10 betyr det samme som x = x + 10.",
-    "example": "x = 0\ny = 0\nx += 10\ny += 5\nprint(\"Posisjon:\", x, y)",
+    "example": "# x er vannrett posisjon. y er loddrett posisjon.\nx = 0\ny = 0\n# x += 10 betyr x = x + 10 (høyre).\nx += 10\n# Positiv y-endring går opp i Turtle-koordinater.\ny += 5\nprint(\"Posisjon:\", x, y)",
     "tryText": "Prøv x -= 4. Hvor havner figuren nå?"
   },
   {
     "topic": "Bevegelse",
     "title": "Bevegelse – flytt figuren med kode",
     "intro": "Bevegelse betyr å endre koordinater. x += 10 flytter høyre, x -= 10 venstre, y += 10 opp og y -= 10 ned. Med if kan programmet velge retning.",
-    "example": "x = 0\ny = 0\nretning = \"opp\"\nif retning == \"opp\":\n    y += 10\nprint(x, y)",
+    "example": "# Start i origo (0, 0).\nx = 0\ny = 0\nretning = \"opp\"\n# == sammenligner teksten i retning med opp.\nif retning == \"opp\":\n    # Øk y for å flytte opp. x er uendret.\n    y += 10\nprint(x, y)\n\n# Høyre: x += 10. Venstre: x -= 10.\n# Opp: y += 10. Ned: y -= 10.",
     "tryText": "Endre retning til «høyre» og lag en egen test."
   },
   {
     "topic": "Figurer",
     "title": "Lag figurer med kode – tekstmønstre",
     "intro": "I denne delen lager du figurer av stjerner på skjermen. \"*\" * 3 gir ***. Med en for-løkke kan du lage mange rader. For en trekant øker du antall stjerner rad for rad. En diamant kan tegnes med to løkker: en som vokser, og en som krymper.",
-    "example": "for rad in range(1, 5):\n    print(\"*\" * rad)",
+    "example": "# rad får en ny verdi fra 1 til 4 for hver runde.\nfor rad in range(1, 5):\n    # Tekst * rad gjentar stjernen rad ganger.\n    print(\"*\" * rad)\n\n# For en diamant: øk antall stjerner, så mink det.\n# Mellomrom først på raden flytter stjernene mot høyre.",
     "tryText": "Prøv å bytte ut stjernen med #. Hvordan lager du færre stjerner for hver rad?"
   },
   {
     "topic": "Kollisjon",
     "title": "Kollisjon og poeng – treff eller ikke treff",
     "intro": "Kollisjon betyr at figurer er nær hverandre. Variabelen fisk_x er fiskens x-posisjon, rod_x er den røde ballens x-posisjon. abs() gir positiv avstand: abs(5 - 8) = 3. score er poengsum. dx og dy betyr forskjell i x- og y-retning. Husk else hvis du vil vise «Ingen treff» når det ikke er treff.",
-    "example": "fisk_x = 20\nboble_x = 40\nif abs(fisk_x - boble_x) < 10:\n    print(\"Treff!\")\nelse:\n    print(\"Ingen treff\")",
+    "example": "# fisk_x og boble_x er variabler med figurenes x-posisjoner.\nfisk_x = 20\nboble_x = 40\n# abs() gir avstanden uten fortegn. < betyr mindre enn.\nif abs(fisk_x - boble_x) < 10:\n    print(\"Treff!\")\n# else brukes når avstanden er 10 eller mer.\nelse:\n    print(\"Ingen treff\")\n\n# score betyr poengsum. rod_x kan være en rød balls x-posisjon.\n# dx og dy er forskjeller i x- og y-retning.",
     "tryText": "Prøv å endre boble_x til 23. Hvorfor blir det treff nå?"
   },
   {
     "topic": "Spilløkker",
     "title": "Spilløkker – runder, poeng og regler",
     "intro": "Et lite spill kombinerer det du har lært: for eller while gjentar runder, if velger hva som skjer, og score/poeng holder oversikt. random.choice() kan velge hendelser. .lower() gjør teksten fra input() om til små bokstaver.",
-    "example": "import random\npoeng = 0\nfor runde in range(3):\n    ball = random.choice([\"hvit\", \"rød\"])\n    if ball == \"hvit\":\n        poeng += 1\n    print(\"Runde:\", runde + 1, \"Poeng:\", poeng)",
+    "example": "import random\n# poeng lagrer poengsummen.\npoeng = 0\n# Tre runder i spillet.\nfor runde in range(3):\n    # choice() velger en tilfeldig ball i hver runde.\n    ball = random.choice([\"hvit\", \"rød\"])\n    # if sjekker ballens farge.\n    if ball == \"hvit\":\n        # Gi ett poeng for hvit ball.\n        poeng += 1\n    # runde starter på 0, derfor viser vi runde + 1.\n    print(\"Runde:\", runde + 1, \"Poeng:\", poeng)\n\n# input() spør brukeren. .lower() gjør svaret til små bokstaver.",
     "tryText": "La rød ball trekke fra ett poeng, men ikke la poengene gå under null."
   },
   {
     "topic": "Matte: tall og røtter",
     "title": "Matematikk 1 – regning og kvadratrot",
     "intro": "Python kan regne med +, -, * og /. **2 betyr opphøyd i to: 3 ** 2 blir 9. import math gir deg math.sqrt(), som finner kvadratrot. math.sqrt(81) blir 9 fordi 9 × 9 = 81.",
-    "example": "import math\nprint(6 * 4)\nprint(3 ** 2)\nprint(math.sqrt(81))",
+    "example": "# import math gir tilgang til matematikkfunksjoner.\nimport math\n# * betyr gange.\nprint(6 * 4)\n# ** 2 betyr opphøyd i to.\nprint(3 ** 2)\n# sqrt() finner kvadratroten.\nprint(math.sqrt(81))",
     "tryText": "Prøv math.sqrt(49). Hva blir svaret?"
   },
   {
     "topic": "Matte: avrunding",
     "title": "Matematikk 2 – round(), ceil() og floor()",
     "intro": "round(tall, 2) runder til to desimaler. math.ceil() runder OPP til heltall, og math.floor() runder NED. For math.ceil og math.floor må du først skrive import math.",
-    "example": "import math\nprint(round(3.14159, 2))\nprint(math.ceil(5.2))\nprint(math.floor(5.8))",
+    "example": "# Importer math for ceil() og floor().\nimport math\n# round(tall, 2) runder av til to desimaler.\nprint(round(3.14159, 2))\n# ceil() runder opp til nærmeste heltall.\nprint(math.ceil(5.2))\n# floor() runder ned til nærmeste heltall.\nprint(math.floor(5.8))",
     "tryText": "Hvorfor kan det være nyttig å runde opp antall grupper i en klasse?"
   },
   {
     "topic": "Matte: sirkel",
     "title": "Matematikk 3 – diameter, omkrets og areal",
     "intro": "En sirkel har radius fra midten til kanten. Diameter = 2 × radius. Omkrets = 2 × π × radius. Areal = π × radius². I Python skriver vi π som math.pi, og **2 betyr opphøyd i to.",
-    "example": "import math\nradius = 3\nprint(\"Diameter:\", 2 * radius)\nprint(\"Omkrets:\", round(2 * math.pi * radius, 2))",
+    "example": "# math.pi er tallet pi.\nimport math\n# Radius er avstanden fra sentrum til kanten.\nradius = 3\n# Diameter = 2 * radius.\nprint(\"Diameter:\", 2 * radius)\n# Omkrets = 2 * pi * radius. round() avrunder.\nprint(\"Omkrets:\", round(2 * math.pi * radius, 2))\n\n# Areal = pi * radius opphøyd i to.\nprint(\"Areal:\", round(math.pi * radius ** 2, 2))",
     "tryText": "Prøv radius = 5. Hva endrer seg?"
   },
   {
     "topic": "Matte: avstand",
     "title": "Matematikk 4 – avstand mellom figurer",
     "intro": "I spill må vi finne hvor langt det er mellom to punkter. Først finner vi dx = x2 - x1 og dy = y2 - y1. Deretter regner vi math.sqrt(dx**2 + dy**2). Det er Pytagoras brukt på koordinater.",
-    "example": "import math\ndx = 3\ndy = 4\navstand = math.sqrt(dx**2 + dy**2)\nprint(\"Avstand:\", avstand)",
+    "example": "# Importer math for å bruke sqrt().\nimport math\n# dx er forskjellen i x-retning (x2 - x1).\ndx = 3\n# dy er forskjellen i y-retning (y2 - y1).\ndy = 4\n# Pytagoras gir avstanden mellom punktene.\navstand = math.sqrt(dx**2 + dy**2)\nprint(\"Avstand:\", avstand)",
     "tryText": "Bytt dx og dy til 6 og 8. Hva blir avstanden?"
   }
 ];
@@ -2378,7 +2423,7 @@ body{padding-left:232px!important}
       level.textContent = "Nivå " + task.level;
       button.append(number, name, level);
       button.addEventListener("click", () => {
-        openPrep(i);
+        openTask(i);
         document.getElementById("pv-task-list-drawer").open = false;
       });
       topicsContainer.append(button);
@@ -2400,7 +2445,7 @@ body{padding-left:232px!important}
     document.getElementById("pv-help-drawer").hidden = true;
     const taskName = task.title.replace(/^(?:\d+\.|[A-D]\.)\s*/, "");
     document.getElementById("pv-learn-title").textContent = "Før oppgave " + (prepIndex + 1) + ": " + taskName;
-    document.getElementById("pv-learn-context").textContent = "Her lærer du akkurat det du trenger før du prøver oppgaven selv.";
+    document.getElementById("pv-learn-context").textContent = task.description;
     document.getElementById("pv-learn-before").textContent = task.before || "Se eksempelet og undersøk hva hver linje gjør.";
     document.getElementById("pv-learn-explain").textContent = task.mini ? task.mini.explain : "Se hvordan kommandoene brukes i en enklere situasjon.";
     document.getElementById("pv-learn-code").textContent = task.mini ? task.mini.code : "";
@@ -2431,6 +2476,7 @@ body{padding-left:232px!important}
     const name = task.title.replace(/^(?:\d+\.|[A-D]\.)\s*/, "");
     title.textContent = name;
     description.textContent = task.description;
+    document.getElementById("pv-task-example-code").textContent = task.mini ? task.mini.code : "";
     document.getElementById("pv-task-badge").textContent = "OPPDRAG " + (selectedIndex + 1);
     document.getElementById("pv-task-position").textContent = "Oppgave " + (selectedIndex + 1) + " av " + list.length;
     document.getElementById("pv-task-level").textContent = "Nivå " + task.level + (task.level === 1 ? " · Kom i gang" : task.level === 2 ? " · Øv videre" : " · Utfordring");
@@ -2440,7 +2486,7 @@ body{padding-left:232px!important}
     previousButton.disabled = false; // Fra første oppgave kan eleven gå tilbake til temaintroduksjonen.
     nextButton.disabled = atVeryEnd;
     nextAction.disabled = atVeryEnd;
-    nextAction.textContent = atVeryEnd ? "Alle oppgaver gjennomgått" : selectedIndex === list.length - 1 ? "Neste tema →" : "Lær først →";
+    nextAction.textContent = atVeryEnd ? "Alle oppgaver gjennomgått" : selectedIndex === list.length - 1 ? "Neste tema →" : "Neste oppgave →";
     previousButton.title = selectedIndex === 0 ? "Til introduksjonen" : "Forrige oppgave";
     nextButton.title = selectedIndex === list.length - 1 ? "Neste tema" : "Neste oppgave";
     const expectedBox = document.getElementById("pv-expected");
@@ -2448,7 +2494,7 @@ body{padding-left:232px!important}
     expectedBox.hidden = !task.expected;
     if (task.expected) {
       const strong = document.createElement("strong");
-      strong.textContent = "Når koden virker:";
+      strong.textContent = "Forventet resultat:";
       const result = document.createElement("span");
       result.textContent = task.expected;
       expectedBox.append(strong, result);
@@ -2488,7 +2534,7 @@ body{padding-left:232px!important}
     const list = currentTasks();
     const themeIndex = lessons.findIndex(lesson => lesson.topic === topicSelect.value);
     if (selectedIndex === -1) {
-      if (step > 0) openPrep(0);
+      if (step > 0) openTask(0);
       else if (themeIndex > 0) {
         topicSelect.value = lessons[themeIndex - 1].topic;
         persistTopic();
@@ -2502,8 +2548,8 @@ body{padding-left:232px!important}
       else openIntro();
       return;
     }
-    if (step < 0) { openPrep(selectedIndex); return; }
-    if (selectedIndex + 1 < list.length) { openPrep(selectedIndex + 1); return; }
+    if (step < 0) { if (selectedIndex > 0) openTask(selectedIndex - 1); else openIntro(); return; }
+    if (selectedIndex + 1 < list.length) { openTask(selectedIndex + 1); return; }
     if (themeIndex + 1 >= lessons.length) return;
     topicSelect.value = lessons[themeIndex + 1].topic;
     persistTopic();
@@ -2517,9 +2563,17 @@ body{padding-left:232px!important}
     persistTopic();
     openIntro();
   });
-  document.getElementById("pv-intro-start").addEventListener("click", () => openPrep(0));
+  document.getElementById("pv-intro-start").addEventListener("click", () => openTask(0));
   document.getElementById("pv-learn-next").addEventListener("click", () => openTask(prepIndex));
-  document.getElementById("pv-task-review").addEventListener("click", () => openPrep(selectedIndex));
+  document.getElementById("pv-task-review").addEventListener("click", () => {
+    if (!selectedTask || !selectedTask.mini) return;
+    const editor = document.getElementById("python-code");
+    if (editor.value.trim() && !confirm("Vil du erstatte koden din med kodeeksempelet?")) return;
+    editor.value = selectedTask.mini.code;
+    editor.dispatchEvent(new Event("input", {bubbles:true}));
+    editor.focus({preventScroll:true});
+    loadStatus.textContent = "Kodeeksempelet er lagt i kodefeltet.";
+  });
   document.getElementById("pv-learn-load").addEventListener("click", () => {
     if (prepIndex < 0) return;
     const task = currentTasks()[prepIndex];
