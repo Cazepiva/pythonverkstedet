@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oppdater Lær Python</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 Arial,sans-serif;background:#f3f6ff;color:#24324a;margin:0;padding:24px}main{max-width:640px;margin:32px auto;background:white;border:1px solid #dce3f2;border-radius:16px;padding:28px}h1{font-size:25px;color:#254a93;margin:0 0 8px}p{margin:8px 0 16px}label{display:block;font-weight:bold;margin-bottom:8px}input{max-width:100%;font:inherit;padding:12px;background:#f3f6ff;border:1px solid #cbd5e5;border-radius:8px}button{font:inherit;font-weight:bold;background:#177451;color:white;border:0;border-radius:9px;padding:12px 20px;cursor:pointer;margin-top:18px}button:disabled{opacity:.45;cursor:not-allowed}#status{white-space:pre-line;margin-top:14px}small{display:block;color:#53627b}</style>
+</head>
+<body><main>
+<h1>🐍 Oppdater Lær Python</h1>
+<p>Kortere oppgaver og forklaringer med # i kodeeksemplene. Bruker den eksisterende HTML-filen din. Ingen endringer på GitHub eller i originalfilen.</p>
+<label for="source">Velg den eksisterende laer-python.html</label>
+<input id="source" type="file" accept=".html,.htm,.txt,text/html,text/plain">
+<div id="status" role="status"></div>
+<button id="download" disabled>Last ned oppdatert laer-python.html</button>
+<p><small>Alt skjer lokalt i nettleseren. Den nye filen beholder oppgaver, løsningsforslag, lagring, menyer og Python-motor.</small></p>
+</main>
+<script>
+function updateCourse(source) {
+  const marker = '/* PV_KORTE_OPPGAVER_2026 */';
+  if (source.includes(marker)) throw Error('Denne filen er allerede oppdatert. Velg originalfilen.');
+  function array(name) {
+    const re = new RegExp('const '+name+' = (\\[[\\s\\S]*?\\n\\]);');
+    const m = re.exec(source);
+    if (!m) throw Error('Fant ikke '+name+' i originalfilen. Ingen fil er endret.');
+    return {raw:m[0], data:JSON.parse(m[1])};
+  }
+  const t = array('tasks'), l = array('lessons');
+  if(l.data.length!==17 || t.data.length<48 || t.data.some(x=>!x.mini || !x.mini.code || !x.solution)) throw Error('Filen har en annen kursstruktur enn den kontrollerte GitHub-versjonen. Ingen endringer er gjort.');
+  const instructions = {
+    A:['Skriv ut teksten «Hei!» med print().'], B:['Regn ut 7 + 5.','Skriv ut svaret med print().'], C:['Lagre ditt eget navn i variabelen navn.','Skriv ut navnet.'], D:['Skriv ut tre forskjellige meldinger.','Endre én melding og kjør på nytt.'],
+    1:['Spør brukeren hva de heter.','Lagre svaret og skriv ut en hilsen med navnet.'], 2:['Spør brukeren om alder.','Gjør svaret om til heltall med int().','Legg til 1 og skriv ut alderen neste år.'], 3:['Spør om pris per vare og antall varer.','Bruk float() for pris og int() for antall.','Gang pris med antall og skriv ut totalprisen.'], 4:['Spør brukeren om poeng.','Lagre poengene som et heltall i score.','Skriv ut poengsummen i en melding.'],
+    5:['Spør brukeren om alder.','Ved 13 år eller mer: skriv «Du kan bli med!».','Ellers: skriv «Du må vente litt til».'], 6:['Spør brukeren om et heltall.','Skriv «Positivt», «Negativt» eller «Null», avhengig av tallet.'], 7:['Spør om spillerens poeng.','Ved minst 10 poeng: skriv «Du får en premie!».','Ellers: skriv «Prøv igjen!».'], 8:['Spør om et heltall.','Bruk % til å avgjøre om tallet er partall eller oddetall.','Skriv ut «Partall» eller «Oddetall».'], 9:['Bruk en for-løkke til å skrive ut tallene 1–10.','Skriv ett tall per linje.'], 10:['Spør hvilken gangetabell brukeren vil ha.','Bruk en løkke til å regne ut de ti første svarene.','Skriv ett svar per linje.'], 11:['Bruk en for-løkke til å skrive «Mynt samlet!» fem ganger.'], 12:['Bruk python123 som riktig passord.','Spør etter passordet. Ved feil: skriv en feilmelding og spør på nytt med while.','Skriv «Riktig passord!» når brukeren svarer riktig.'],
+    13:['Lag en liste med tre favorittretter.','Skriv ut listen.'], 14:['Start med brød og melk i en handleliste.','Spør om en ny vare og legg den til med append().','Skriv ut den nye listen.'], 15:['Bruk listen med poengsummene 4, 12, 7, 9 og 15.','Finn høyeste og laveste verdi med max() og min().','Skriv ut begge.'], 16:['Lag en liste med tre premier.','Trekk én tilfeldig premie og skriv ut hva brukeren vant.'], 17:['Lag funksjonen greet().','La funksjonen skrive en hilsen.','Kall funksjonen.'], 18:['Lag funksjonen double(number).','Returner det dobbelte av tallet.','Test med 6 og skriv ut svaret.'], 19:['Lag funksjonen roll_dice().','Returner et tilfeldig heltall fra 1 til 6.','Kall funksjonen og skriv ut tallet.'], 20:['Lag funksjonen add_points(score, points).','Returner summen av gammel poengsum og nye poeng.','Test med 3 og 2 og skriv ut svaret.'], 21:['Trekk et tilfeldig heltall fra 1 til 6.','Skriv ut tallet.'], 22:['Lag en liste med premier.','Trekk én tilfeldig premie og skriv den ut.'], 23:['Lag fem tilfeldige x-posisjoner mellom −100 og 100.','Skriv én linje per posisjon, merket x1 til x5.'], 24:['Start med spilleren på x = 0.','Trekk hindringens x-posisjon mellom −50 og 50.','Skriv ut hindringens posisjon. Ved avstand under 20: skriv «Pass opp!». Ellers: «Trygt!».'],
+    25:['Start med x = 0.','Flytt figuren 15 mot høyre.','Skriv ut ny x-posisjon.'], 26:['Start på (10, 20).','Flytt 5 mot venstre og 10 opp.','Skriv ut x og y.'], 27:['Start med x = 135.','Begrens x til området −100 til 100 med vilkår.','Skriv ut x. Test også x = −135.'], 28:['Lag fem tilfeldige koordinatpar.','Velg både x og y mellom −100 og 100.','Skriv ut hvert par.'], 29:['Start med y = 0.','Flytt 10 opp tre ganger med en løkke.','Skriv ut y etter hvert steg.'], 30:['Start på (0, 0) med en retning.','Lag regler for opp, ned, venstre og høyre: 10 steg.','Skriv ut ny posisjon. Test minst to retninger.'], 31:['Lag funksjonen flytt(x, y, retning).','Endre posisjonen med 10 i valgt retning.','Returner x og y. Test funksjonen med (0, 0, "opp").'], 32:['Start på (0, 0).','Ta ti steg på 1 i tilfeldig retning.','Skriv ut sluttposisjonen.'], 33:['Skriv ut åtte stjerner på én linje.'], 34:['Bruk en løkke til å skrive ut fire rader.','Hver rad skal ha seks stjerner.'], 35:['Tegn en trekant av stjerner med fem rader.','Øk antall stjerner fra 1 til 5.'], 36:['Lag en diamant av stjerner med to for-løkker.','Skriv radene med 1, 3, 5, 7, 5, 3 og 1 stjerner.','Bruk mellomrom for å midtstille radene.'], 37:['Start med fisk_x = 20 og boble_x = 26.','Skriv «Treff!» når avstanden er under 10.','Skriv «Ingen treff» ellers. Test begge tilfeller.'], 38:['Start med score = 0, fisk_x = 5 og boble_x = 8.','Gi ett poeng hvis avstanden er under 5.','Skriv ut poengsummen.'], 39:['Start med score = 2, fisk_x = 5 og rod_x = 8.','Trekk ett poeng hvis avstanden er under 5.','Pass på at poeng aldri blir negativt. Skriv ut poengsummen.'], 40:['Start med fisken på (10, 10) og boblen på (13, 14).','Finn forskjellen i x og y.','Skriv «Boble fanget!» hvis begge forskjellene i absoluttverdi er under 10. Ellers: «Ingen treff».'], 41:['Start med 0 poeng.','Gjenta tre runder og legg til ett poeng per runde.','Skriv ut poengene etter hver runde.'], 42:['Start med 0 poeng.','Bruk while til å øke poengene med 1 frem til 5.','Skriv ut poengene underveis og «Du vant!» til slutt.'], 43:['Start med 0 poeng.','Trekk hvit eller rød ball tilfeldig i fem runder.','Hvit gir +1, rød gir −1. Poengene skal aldri bli negative.','Skriv ut ball og poeng etter hver runde.'], 44:['Lag et spill med tre runder.','Spør om valget «fang» eller «unngå» i hver runde.','Gi ett poeng ved fangst, og skriv melding for hvert valg.','Skriv ut totalpoengene til slutt.'], 45:['Importer math.','Skriv ut kvadratroten av 81 med math.sqrt().','Test med et annet tall.'], 46:['Fordel 23 elever på lag med maks 4 elever.','Rund opp med math.ceil().','Skriv ut antall lag.'], 47:['Spør om sirkelens radius.','Regn ut omkretsen med math.pi.','Skriv ut omkretsen avrundet til to desimaler.'], 48:['Bruk punktene (2, 3) og (8, 11).','Finn avstanden mellom dem med math.sqrt().','Skriv ut avstanden.']
+  };
+  const practice = {
+    'While-løkker':{1:['Start telleren på 1.','Bruk while til å skrive ut tallene 1–5.','Øk telleren for hver runde.'],2:['Start på 3.','Bruk while til å skrive ut 3, 2 og 1.','Skriv «Start!» etter løkken.'],4:['Start med 0 poeng.','Bruk while til å øke med 2 til poengsummen er minst 10.','Skriv ut poengene underveis og en melding når målet er nådd.']},
+    'Lister':{'*':['Lag en liste med fire tall.','Skriv ut høyeste og laveste verdi.']},
+    'Matte: tall og røtter':{1:['Regn ut 18 + 7, 6 × 4 og 17 ÷ 2.','Skriv ut hvert svar.'],2:['Regn ut 3², 5² og 10² med **.','Skriv ut hvert svar.']},
+    'Matte: avrunding':{1:['Start med tallet 3.14159.','Rund av til to desimaler og skriv ut svaret.'],3:['Du har 23 mynter. Én premie koster 4 mynter.','Bruk math.floor() til å finne antall hele premier.','Skriv ut svaret.']},
+    'Matte: sirkel':{1:['Start med radius = 6.','Regn ut diameteren og skriv den ut.'],3:['Start med radius = 5.','Regn ut sirkelens areal.','Skriv ut svaret avrundet til to desimaler.']},
+    'Matte: avstand':{1:['Bruk punktene A = (2, 3) og B = (8, 11).','Finn endringen i x og endringen i y.','Skriv ut dx og dy.'],3:['Bruk punktene (0, 0) og (3, 4).','Finn avstanden mellom dem.','Skriv «Nær» ved avstand 5 eller mindre. Ellers: «Langt unna».']}
+  };
+  const results = {A:'Hei!',B:'12',C:'Eksempel: Ada',D:'Tre meldinger på hver sin linje.',1:'Eksempel: Hei, Ada',2:'Med alder 14: Neste år er du 15',3:'Med pris 19.50 og antall 2: Totalpris: 39.0',4:'Med 5 poeng: Du har 5 poeng!',5:'12 år: Du må vente litt til\n13 år: Du kan bli med!',6:'−3 → Negativt; 0 → Null; 4 → Positivt',7:'10 → Du får en premie!\n9 → Prøv igjen!',8:'8 → Partall; 7 → Oddetall',9:'1, 2, 3, …, 10 på hver sin linje.',10:'Med 3: 3, 6, 9, …, 30 (én per linje).',11:'Mynt samlet! (fem linjer)',12:'Programmet spør til riktig passord er skrevet.',13:'En liste med tre matretter.',14:'Med egg: [\'brød\', \'melk\', \'egg\']',15:'Høyeste: 15\nLaveste: 4',16:'En tilfeldig premie.',17:'Hei og velkommen!',18:'12',19:'Et heltall fra 1 til 6.',20:'5',21:'Et heltall fra 1 til 6.',22:'En tilfeldig premie.',23:'Fem linjer med navn x1 til x5.',24:'En melding om hindringen er nær eller ikke.',25:'15',26:'5 30',27:'100 (med x = 135)',28:'Fem koordinatpar.',29:'10\n20\n30',30:'Med venstre: -10 0',31:'(0, 10)',32:'Et koordinatpar; verdiene varierer.',33:'********',34:'******\n******\n******\n******',35:'*\n**\n***\n****\n*****',36:'En midtstilt diamant.',37:'Treff! (med startverdiene)',38:'Poeng: 1',39:'Poeng: 1',40:'Boble fanget! (med startverdiene)',41:'1\n2\n3',42:'Poeng fra 1 til 5, deretter Du vant!',43:'Fem linjer med ballfarge og poeng.',44:'Tre runder, deretter samlet poengsum.',45:'9.0 (for 81)',46:'Vi trenger 6 lag',47:'Med radius 2: Omkrets: 12.57',48:'Avstand: 10.0'};
+  function annotate(code, topic) {
+    const used=new Set();
+    const lines=code.split('\n');
+    function explain(s) {
+      if(/^import random\b/.test(s))return 'random gir tilfeldige valg.';
+      if(/^import math\b/.test(s))return 'math gir matematiske funksjoner.';
+      if(/^def\s/.test(s)){const p=s.match(/\(([^)]*)\)/);return p&&p[1].trim()?'def lager en funksjon. Parameterne får verdier ved kall.':'def lager en funksjon. Den kjøres først når den kalles.';}
+      if(/^return\b/.test(s))return /,/.test(s)&&!s.includes('(')?'return sender begge verdiene tilbake.':'return sender svaret tilbake til den som kalte funksjonen.';
+      if(/^for\b/.test(s))return /range\(/.test(s)?'for gjentar koden. Siste tall i range() er ikke med.':'for går gjennom verdiene én om gangen.';
+      if(/^while\b/.test(s))return s.includes('!=')?'while gjentar så lenge vilkåret er sant. != betyr ikke lik.':'while gjentar så lenge vilkåret er sant.';
+      if(/^elif\b/.test(s))return 'elif tester en ny mulighet hvis forrige test var usann.';
+      if(/^else\s*:/.test(s))return 'else kjøres hvis ingen av testene over passer.';
+      if(/\bif\b/.test(s)&&/%/.test(s))return '% gir resten ved deling. == betyr er lik.';
+      if(/\bif\b/.test(s)&&/\band\b/.test(s))return 'and betyr at begge testene må være sanne.';
+      if(/\bif\b/.test(s)&&/abs\(/.test(s))return 'abs() gir avstand uten fortegn. if sjekker grensen.';
+      if(/^if\b/.test(s))return 'if sjekker et vilkår. Innrykket kode kjøres hvis det er sant.';
+      if(/\bint\(input\(/.test(s))return 'input() gir tekst. int() gjør svaret til et heltall.';
+      if(/\bfloat\(input\(/.test(s))return 'float() gjør svaret til et desimaltall. Bruk punktum.';
+      if(/\.lower\(/.test(s))return 'lower() gjør store bokstaver til små.';
+      if(/\binput\(/.test(s))return /^\s+/.test(s)?'input() spør på nytt.':'input() spør brukeren og gir svaret som tekst.';
+      if(/\bfloat\(/.test(s))return 'float() gjør om til desimaltall.';
+      if(/\bint\(/.test(s))return 'int() gjør om til heltall.';
+      if(/random\.randint\(/.test(s))return 'randint() trekker et heltall; begge grensene er med.';
+      if(/random\.choice\(/.test(s))return 'choice() velger ett tilfeldig element fra en liste.';
+      if(/\.append\(/.test(s))return 'append() legger en verdi sist i listen.';
+      if(/\bmax\(0,/.test(s))return 'max(0, ...) hindrer at svaret blir mindre enn 0.';
+      if(/\bmax\(/.test(s))return 'max() finner den største verdien.';
+      if(/\bmin\(/.test(s))return 'min() finner den minste verdien.';
+      if(/\blen\(/.test(s))return 'len() teller antall elementer.';
+      if(/math\.sqrt\(/.test(s))return 'sqrt() finner kvadratroten.';
+      if(/math\.ceil\(/.test(s))return 'ceil() runder opp til nærmeste heltall.';
+      if(/math\.floor\(/.test(s))return 'floor() runder ned til nærmeste heltall.';
+      if(/math\.pi/.test(s))return 'math.pi er tallet pi, omtrent 3,14.';
+      if(/\bround\(/.test(s))return 'round(tall, 2) runder av til to desimaler.';
+      if(/\babs\(/.test(s))return 'abs() gir absoluttverdien, altså størrelsen uten fortegn.';
+      if(/\*\*/.test(s))return '** betyr opphøyd i.';
+      if(/\bprint\(f["']/.test(s))return 'f-streng: verdiene i { } settes inn i teksten.';
+      if(/^dx\s*=/.test(s))return 'dx er endringen eller forskjellen i x-retning.';
+      if(/^dy\s*=/.test(s))return 'dy er endringen eller forskjellen i y-retning.';
+      if(/^x\s*\+=/.test(s))return 'Øker x: bevegelse mot høyre.';
+      if(/^x\s*-=/.test(s))return 'Minker x: bevegelse mot venstre.';
+      if(/^y\s*\+=/.test(s))return 'Øker y: bevegelse opp.';
+      if(/^y\s*-=/.test(s))return 'Minker y: bevegelse ned.';
+      if(/\+=/.test(s))return '+= legger til og lagrer den nye verdien.';
+      if(/-=/.test(s))return '-= trekker fra og lagrer den nye verdien.';
+      if(/^x\s*=/.test(s))return 'x er den vannrette posisjonen.';
+      if(/^y\s*=/.test(s))return 'y er den loddrette posisjonen.';
+      if(/^\w+\s*=\s*\[/.test(s))return 'En liste har hakeparenteser og verdier atskilt med komma.';
+      if(/^print\(/.test(s)&&topic==='Figurer')return 'Tekst kan gjentas med * eller settes sammen med +.';
+      if(/^print\(/.test(s)&&/%/.test(s))return '% gir resten etter deling.';
+      if(/^print\(/.test(s)&&/^print\(["']/.test(s)&&topic==='Kom i gang')return 'print() viser tekst. Bruk anførselstegn rundt teksten.';
+      if(/^print\(/.test(s))return 'print() viser resultatet på skjermen.';
+      if(/^[\wæøå]+\s*=\s*[\wæøå]+\(/i.test(s))return 'Kaller funksjonen og lagrer svaret i en variabel.';
+      if(/^[\wæøå]+\s*\([^)]*\)\s*$/i.test(s))return 'Kaller funksjonen slik at koden kjøres.';
+      if(/^[\wæøå]+\s*=/i.test(s))return 'Lagrer en verdi i en variabel.';
+      return '';
+    }
+    return lines.map(line=>{
+      const s=line.trim();
+      if(!s||s.startsWith('#')) return line;
+      const note=explain(s);
+      if(!note||used.has(note))return line;
+      used.add(note);
+      return (line.match(/^\s*/)[0])+'# '+note+'\n'+line;
+    }).join('\n');
+  }
+  // Håndskrevne, korte introduksjoner. Behold eksempelkoden; legg kommentarer ved relevante linjer.
+  const lessonCode = {
+    'Kom i gang':'# print() viser noe på skjermen\n# Tekst må ha anførselstegn\nprint("Hei!")\nprint("Jeg lærer Python")\n\n# Tall uten anførselstegn kan regnes med\nprint(2 + 3)',
+    'Variabler':'# input() spør brukeren og gir svaret som tekst\nnavn = input("Hva heter du? ")\n\n# int() gjør svaret om til heltall\nalder = int(input("Hvor gammel er du? "))\n\n# float() gir desimaltall. Bruk punktum\npris = float("19.50")\n\n# print() viser resultatet\nprint("Hei", navn)\nprint("Neste år:", alder + 1)\nprint("Pris:", pris)',
+    'Vilkår':'tall = 8\n# % gir resten ved deling\n# == sjekker om verdiene er like\nif tall % 2 == 0:\n    print("Partall")\n# else betyr ellers\nelse:\n    print("Oddetall")',
+    'For-løkker':'# range(1, 6) gir 1, 2, 3, 4, 5\n# Det siste tallet (6) er ikke med\nfor tall in range(1, 6):\n    # Fire mellomrom: denne linjen gjentas\n    print(tall)',
+    'While-løkker':'teller = 1\n# Gjenta så lenge teller er 3 eller mindre\nwhile teller <= 3:\n    print(teller)\n    # Telleren må endres for at løkken skal stoppe\n    teller += 1\n# Uten innrykk: kjøres etter løkken\nprint("Ferdig!")',
+    'Tilfeldighet':'# random gir tilfeldige valg\nimport random\n# randint() trekker et heltall; 1 og 6 er med\nprint("Terning:", random.randint(1, 6))\n# choice() velger én verdi fra en liste\nprint("Farge:", random.choice(["rød", "blå"]))',
+    'Lister':'# En liste lagrer flere verdier\npoeng = [4, 8, 2]\n# append() legger til sist\npoeng.append(10)\n# max() finner størst, min() finner minst\nprint("Størst:", max(poeng))\nprint("Minst:", min(poeng))',
+    'Funksjoner':'# def lager en funksjon. tall er en parameter\ndef dobbelt(tall):\n    # return sender resultatet tilbake\n    return tall * 2\n\n# Ved dobbelt(4) får tall verdien 4\nresultat = dobbelt(4)\n# print() viser svaret på skjermen\nprint(resultat)',
+    'Koordinater':'# x er vannrett. y er loddrett\nx = 0\ny = 0\n# Positiv x-endring: høyre\nx += 10\n# Positiv y-endring: opp\ny += 5\nprint("Posisjon:", x, y)',
+    'Bevegelse':'x = 0\ny = 0\nretning = "opp"\n# == sjekker om retningen er "opp"\nif retning == "opp":\n    # Øker y med 10. x er uendret\n    y += 10\nprint(x, y)',
+    'Figurer':'# rad får verdiene 1, 2, 3 og 4\nfor rad in range(1, 5):\n    # * gjentar teksten rad ganger\n    print("*" * rad)',
+    'Kollisjon':'# x-posisjonene til fisken og boblen\nfisk_x = 20\nboble_x = 40\n# abs() gir avstanden uten minustegn\nif abs(fisk_x - boble_x) < 10:\n    print("Treff!")\nelse:\n    print("Ingen treff")',
+    'Spilløkker':'import random\npoeng = 0\n# Gjenta tre runder\nfor runde in range(3):\n    # Velg en tilfeldig ball\n    ball = random.choice(["hvit", "rød"])\n    if ball == "hvit":\n        # Legg til ett poeng\n        poeng += 1\n    # runde starter på 0, derfor + 1\n    print("Runde:", runde + 1, "Poeng:", poeng)',
+    'Matte: tall og røtter':'import math\n# * betyr gange\nprint(6 * 4)\n# **2 betyr opphøyd i to\nprint(3 ** 2)\n# sqrt() finner kvadratroten\nprint(math.sqrt(81))',
+    'Matte: avrunding':'import math\n# Rund av til to desimaler\nprint(round(3.14159, 2))\n# ceil() runder opp\nprint(math.ceil(5.2))\n# floor() runder ned\nprint(math.floor(5.8))',
+    'Matte: sirkel':'import math\n# Radius går fra midten til kanten\nradius = 3\n# Diameter = 2 ganger radius\nprint("Diameter:", 2 * radius)\n# Omkrets = 2 ganger pi ganger radius\nprint("Omkrets:", round(2 * math.pi * radius, 2))\n# Areal = pi ganger radius i andre\nprint("Areal:", round(math.pi * radius ** 2, 2))',
+    'Matte: avstand':'import math\n# dx: forskjell i x. dy: forskjell i y\ndx = 3\ndy = 4\n# Pytagoras: kvadratrot av dx² + dy²\navstand = math.sqrt(dx**2 + dy**2)\nprint("Avstand:", avstand)'
+  };
+  let custom=0;
+  t.data.forEach(task=>{
+    const id=(task.title.match(/^([A-D]|\d+)\./)||[])[1];
+    const p=(task.title.match(/^Øv\s*(\d+)\./)||[])[1];
+    const group=practice[task.topic]||{};
+    const lines=id?instructions[id]:(group[p]||group['*']);
+    // Behold krav som bare finnes i originalteksten, også ved nye eller ukjente oppgaver.
+    const rewritten=lines||task.description.split(/(?<=[.!?])\s+(?=[A-ZÆØÅ])/).filter(Boolean);
+    if(lines)custom++;
+    task.description=rewritten.length===1?rewritten[0]:rewritten.map((s,i)=>(i+1)+'. '+s).join('\n');
+    if(!task.expected&&id&&results[id])task.expected=results[id];
+    // Original forklaring beholdes i data; eksempelet får korte kommentarer i koden.
+    task.mini.code=annotate(task.mini.code,task.topic);
+    // Forklar også begrepet som eventuelt ikke forekommer i minieksempelet.
+    if(id==='12')task.mini.code='# Svaret må oppdateres inne i while-løkken for at den skal kunne stoppe.\n'+task.mini.code;
+    if(id==='20')task.mini.code='# To parametere: a får første tall, b får andre tall.\n'+task.mini.code;
+    if(id==='31')task.mini.code='# return x, y gir to verdier. Begge kan lagres ved funksjonskallet.\n'+task.mini.code;
+    if(id==='40')task.mini.code='# dx og dy er variabelnavn: forskjell i x og y.\n'+task.mini.code;
+    if(id==='39')task.mini.code='# score er poengsummen. rod_x er x-posisjonen til den røde ballen.\n'+task.mini.code;
+    if(id==='23')task.mini.code='# f foran teksten setter uttrykk i { } inn i teksten.\n'+task.mini.code;
+  });
+  for(const lesson of l.data)lesson.example=lessonCode[lesson.topic]||annotate(lesson.example,lesson.topic);
+  const stringify=x=>JSON.stringify(x,null,2).replace(/<\/script/gi,'<\\/script');
+  let output=source.replace(t.raw,()=> 'const tasks = '+stringify(t.data)+';').replace(l.raw,()=> 'const lessons = '+stringify(l.data)+';');
+  function replaceOnce(old,next){const n=output.split(old).length-1;if(n!==1)throw Error('Fant ikke forventet læringsfelt. Ingen endringer er gjort.');output=output.replace(old,()=>next);}
+  replaceOnce('description.textContent = task.description;', 'description.textContent = task.description;\n    description.style.whiteSpace = "pre-line";\n    const taskExample = document.getElementById("pv-short-task-example");\n    taskExample.textContent = task.mini ? task.mini.code : "";');
+  replaceOnce('<p id="task-description">Les oppgaven og prøv å skrive koden selv.</p>', '<h4 style="margin:8px 0 4px;color:#254a93">🎯 Oppgaven</h4>\n    <p id="task-description">Les oppgaven og prøv å skrive koden selv.</p>');
+  replaceOnce('<div id="pv-expected" class="pv-expected" hidden></div>', '<div id="pv-expected" class="pv-expected" hidden></div>\n    <h4 style="margin:12px 0 6px;color:#254a93">📘 Kodeeksempel</h4>\n    <pre id="pv-short-task-example" style="white-space:pre-wrap;background:#182235;color:#dce8ff;border-radius:9px;padding:12px;overflow:auto;font:14px/1.5 monospace;margin:0 0 12px"></pre>');
+  replaceOnce('strong.textContent = "Når koden virker:";', 'strong.textContent = "Forventet resultat:";');
+  replaceOnce('result.textContent = task.expected;', 'result.textContent = task.expected;\n      result.style.whiteSpace = "pre-wrap";');
+  replaceOnce('document.getElementById("pv-learn-context").textContent = "Her lærer du akkurat det du trenger før du prøver oppgaven selv.";', 'document.getElementById("pv-learn-context").textContent = "🎯 Oppgaven\\n" + task.description;\n    document.getElementById("pv-learn-context").style.whiteSpace = "pre-line";');
+  replaceOnce('<p id="pv-intro-meaning" class="pv-intro-meaning"></p>', '<p id="pv-intro-meaning" class="pv-intro-meaning" hidden></p>');
+  replaceOnce('<section class="pv-intro-goal">', '<section class="pv-intro-goal" hidden>');
+  replaceOnce('<div class="pv-learn-explanation">', '<div class="pv-learn-explanation" hidden>');
+  replaceOnce('<p id="pv-learn-explain"></p>', '<p id="pv-learn-explain" hidden></p>');
+  replaceOnce('<p id="pv-lesson-intro"></p>', '<p id="pv-lesson-intro" hidden></p>');
+  replaceOnce('<p class="pv-learn-suggestion">Prøv gjerne eksempelet i kodefeltet før du går videre. Koden du har skrevet, blir ikke endret når du blar.</p>', '');
+  // CSS only for the learning panel; editor/navigation/runtime untouched.
+  replaceOnce('</head>', '<style>\n'+marker+'\n#pv-intro-meaning[hidden], .pv-intro-goal[hidden], .pv-learn-explanation[hidden], #pv-learn-explain[hidden], #pv-lesson-intro[hidden]{display:none!important}\n#pv-learn-context{font-weight:600;line-height:1.55}\n</style>\n</head>');
+  return {output, tasks:t.data.length, lessons:l.data.length, custom};
+}
+
+const input=document.getElementById('source'),button=document.getElementById('download'),status=document.getElementById('status');
+let updated=null;
+input.addEventListener('change',async()=>{
+  updated=null;button.disabled=true;
+  const file=input.files[0];if(!file)return;
+  try {
+    const result=updateCourse(await file.text());
+    updated=result.output;
+    status.textContent=`Klar: ${result.tasks} oppgaver og ${result.lessons} introduksjoner. ${result.custom} oppgaver har egne omskrevne instrukser. Originalfilen er urørt.`;
+    button.disabled=false;
+  } catch(e){status.textContent='Kunne ikke oppdatere filen: '+e.message;}
+});
+button.addEventListener('click',()=>{
+  if(!updated)return;
+  const url=URL.createObjectURL(new Blob([updated],{type:'text/html;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='laer-python.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+</script></body></html>
