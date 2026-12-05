@@ -409,6 +409,13 @@ body{padding-left:232px!important}
 </style>
 <style id="pv-home-python-highlighting">
 /* Fargelagt Python-kode på forsiden. Textarea beholder tastatur, utvalg og lagring. */
+/* Kun kodefeltet bestemmer høyden. Linjenumrene kan ikke utvide grid-raden. */
+.python-editor-wrap { position:relative; }
+.python-editor-wrap > .line-numbers {
+  position:absolute; top:0; bottom:0; left:0; width:3.2rem;
+  min-height:0; overflow:hidden;
+}
+.python-editor-wrap .pv-code-area { grid-column:2; }
 .python-editor-wrap .pv-code-area { position:relative; min-width:0; height:340px; min-height:230px; resize:vertical; overflow:hidden; background:#fff; }
 .python-editor-wrap .pv-code-colors,
 .python-editor-wrap #python-code {
@@ -558,6 +565,15 @@ body{padding-left:232px!important}
     return result + (code.endsWith("\n") ? " " : "");
   }
   function syncCodeScroll() {
+    // Samme synlige flate som textarea, også når rullefeltene tar plass.
+    const width = codeBox.clientWidth;
+    const height = codeBox.clientHeight;
+    if (width && height) {
+      colorLayer.style.width = width + "px";
+      colorLayer.style.height = height + "px";
+      // Behold hele bakgrunnen i nummerfeltet, men gi plass til vannrett rullefelt.
+      lineNumbers.style.paddingBottom = (12 + Math.max(0, lineNumbers.clientHeight - height)) + "px";
+    }
     lineNumbers.scrollTop = codeBox.scrollTop;
     colorLayer.scrollTop = codeBox.scrollTop;
     colorLayer.scrollLeft = codeBox.scrollLeft;
@@ -571,6 +587,12 @@ body{padding-left:232px!important}
 
   codeBox.addEventListener("input", updateLineNumbers);
   codeBox.addEventListener("scroll", syncCodeScroll);
+  // Håndter manuell endring av høyden, vindusstørrelse og zoom.
+  if (typeof ResizeObserver !== "undefined") {
+    const editorResize = new ResizeObserver(syncCodeScroll);
+    editorResize.observe(codeBox);
+  }
+  window.addEventListener("resize", syncCodeScroll);
 
   // Tab inserts four spaces; Enter repeats the current line's indentation.
   codeBox.addEventListener("keydown", (event) => {
