@@ -154,7 +154,12 @@ body{padding-left:232px!important}
     return details;
   }
   window.PVErrors={show:show,clear:clear,explain:explain};
-})();</script></head><body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html">🏠 Forside</a><a href="laer-python.html">📘 Lær Python</a><a href="turtle.html">🐢 Lær Turtle</a><a href="turtle-eventyr.html">🗺️ Turtle på eventyr</a><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html">1 · 🐱 Kattespill</a><a href="skilpaddelop.html" aria-current="page">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav><header class="intro"><h1>🐢 Lag Skilpaddeløpet</h1><p>Bygg et løp der to skilpadder konkurrerer! Du lærer variabler, tilfeldige tall, løkker og vilkår. Små 🐢-emojier viser hvem som leder.</p></header><main class="layout"><div><section class="panel"><h2>💻 Din Python-kode</h2><p class="muted">Skriv koden selv. <strong>Trinnbytte endrer ikke koden.</strong> Enter rykker inn etter kolon. Enter på en tom, innrykket linje går tilbake. Kodefeltet ruller automatisk slik at skrivemarkøren er synlig.</p><div class="code-wrap"><div class="lines" id="lines" aria-hidden="true">1</div><textarea id="editor" class="editor" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off" aria-label="Skriv Python-koden din"></textarea></div><div class="actions"><button id="run" type="button">▶ Kjør Python</button><button id="stop" class="secondary" type="button">■ Stopp</button><button id="download" class="light" type="button">⬇ Lagre .py</button><button id="newCode" class="light" type="button">↺ Tøm kodefeltet</button></div><p class="status" id="status" role="status">Klar.</p><div class="error" id="errors" role="alert" hidden></div><p class="muted">Koden lagres automatisk i denne nettleseren. Last ned en .py-fil hvis du vil ta den med til en annen datamaskin.</p></section><section class="panel"><h2>🏁 Løpsbanen</h2><p class="muted">Banen oppdateres når du skriver ut posisjonene som <code>A: 4 B: 7</code> i Python.</p><div class="gamebox"><div class="lane"><div class="name">Skilpadde A <span class="track-num" id="countA">0 steg</span></div><div class="finish"></div><div class="marker" id="turtleA">🐢</div></div><div class="lane"><div class="name">Skilpadde B <span class="track-num" id="countB">0 steg</span></div><div class="finish"></div><div class="marker" id="turtleB">🐢</div></div><div class="muted">Mål: 20 steg 🏁. Når du kjører et nytt løp, vises rundene etter hverandre.</div></div></section><section class="panel"><h2>🖥️ Utskrift fra Python</h2><div id="output" class="console" aria-live="polite">Her kommer utskriften når du kjører koden.</div></section></div><aside class="panel guide" aria-label="Oppgaver og veiledning"><div class="step-top"><h2>📘 Lær mens du lager spillet</h2><span class="pill" id="stepcount"></span></div><label for="step"><strong>Velg trinn</strong></label><select class="step-select" id="step"></select><h2 id="stepTitle"></h2><div class="help"><strong>Før du starter</strong><div id="learn"></div></div><h3>🎯 Ditt oppdrag</h3><div id="task"></div><h3>🧭 Slik kan du gå frem</h3><ol id="taskSteps" class="tasklist"></ol><div class="example"><strong>Eksempel på resultat</strong><p id="example" class="muted"></p></div><details id="hintDetails"><summary>💡 Trenger du et hint?</summary><p id="hint"></p></details><details id="snippetDetails"><summary>🛟 Se kodebiten til dette trinnet</summary><p class="muted">Her vises bare ny kode. Skriv den inn på riktig sted i ditt eget program. Les kommentarene nøye.</p><pre id="piece" class="solution"></pre><button class="light" type="button" id="insert">Sett kodebiten inn ved markøren (valgfritt)</button></details><details><summary>⭐ Ekstra utfordring</summary><p id="extra"></p></details><details><summary>📄 Se hele eksempelspillet (hvis du trenger det)</summary><p class="muted">Dette er et eksempel til sammenligning, ikke noe du må kopiere. Det settes ikke automatisk inn i kodefeltet.</p><pre id="fullCode" class="solution"></pre></details><div class="actions"><button class="light" id="previous" type="button">← Forrige trinn</button><button class="secondary" id="next" type="button">Neste trinn →</button></div><div class="layout-note"><strong>Husk:</strong> Lagre koden ved å laste ned .py-filen når du vil ta den med deg. Det er helt greit å prøve flere ganger før spillet virker.</div></aside></main><script id="pv-worker-src" type="text/plain">let py=null,mode='race',lineCount=0,drawCount=0,running=false;
+})();</script><style id="pv-race-learning-compact">
+#learn .pv-learn-code {margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 Consolas,monospace;color:#263e5b;}
+#learn .pv-learn-code code {font:inherit;background:transparent;padding:0;}
+#example {white-space:pre-wrap;}
+</style>
+</head><body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html">🏠 Forside</a><a href="laer-python.html">📘 Lær Python</a><a href="turtle.html">🐢 Lær Turtle</a><a href="turtle-eventyr.html">🗺️ Turtle på eventyr</a><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html">1 · 🐱 Kattespill</a><a href="skilpaddelop.html" aria-current="page">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav><header class="intro"><h1>🐢 Lag Skilpaddeløpet</h1><p>Bygg et løp der to skilpadder konkurrerer! Du lærer variabler, tilfeldige tall, løkker og vilkår. Små 🐢-emojier viser hvem som leder.</p></header><main class="layout"><div><section class="panel"><h2>💻 Din Python-kode</h2><p class="muted">Skriv koden selv. <strong>Trinnbytte endrer ikke koden.</strong> Enter rykker inn etter kolon. Enter på en tom, innrykket linje går tilbake. Kodefeltet ruller automatisk slik at skrivemarkøren er synlig.</p><div class="code-wrap"><div class="lines" id="lines" aria-hidden="true">1</div><textarea id="editor" class="editor" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="off" aria-label="Skriv Python-koden din"></textarea></div><div class="actions"><button id="run" type="button">▶ Kjør Python</button><button id="stop" class="secondary" type="button">■ Stopp</button><button id="download" class="light" type="button">⬇ Lagre .py</button><button id="newCode" class="light" type="button">↺ Tøm kodefeltet</button></div><p class="status" id="status" role="status">Klar.</p><div class="error" id="errors" role="alert" hidden></div><p class="muted">Koden lagres automatisk i denne nettleseren. Last ned en .py-fil hvis du vil ta den med til en annen datamaskin.</p></section><section class="panel"><h2>🏁 Løpsbanen</h2><p class="muted">Banen oppdateres når du skriver ut posisjonene som <code>A: 4 B: 7</code> i Python.</p><div class="gamebox"><div class="lane"><div class="name">Skilpadde A <span class="track-num" id="countA">0 steg</span></div><div class="finish"></div><div class="marker" id="turtleA">🐢</div></div><div class="lane"><div class="name">Skilpadde B <span class="track-num" id="countB">0 steg</span></div><div class="finish"></div><div class="marker" id="turtleB">🐢</div></div><div class="muted">Mål: 20 steg 🏁. Når du kjører et nytt løp, vises rundene etter hverandre.</div></div></section><section class="panel"><h2>🖥️ Utskrift fra Python</h2><div id="output" class="console" aria-live="polite">Her kommer utskriften når du kjører koden.</div></section></div><aside class="panel guide" aria-label="Oppgaver og veiledning"><div class="step-top"><h2>📘 Lær mens du lager spillet</h2><span class="pill" id="stepcount"></span></div><label for="step"><strong>Velg trinn</strong></label><select class="step-select" id="step"></select><h2 id="stepTitle"></h2><div class="help"><strong>Før du starter</strong><div id="learn"></div></div><h3>🎯 Ditt oppdrag</h3><div id="task"></div><h3>🧭 Slik kan du gå frem</h3><ol id="taskSteps" class="tasklist"></ol><div class="example"><strong>Eksempel på resultat</strong><p id="example" class="muted"></p></div><details id="snippetDetails"><summary>🛟 Se kodebiten til dette trinnet</summary><p class="muted">Her vises bare ny kode. Skriv den inn på riktig sted i ditt eget program. Les kommentarene nøye.</p><pre id="piece" class="solution"></pre><button class="light" type="button" id="insert">Sett kodebiten inn ved markøren (valgfritt)</button></details><details><summary>⭐ Ekstra utfordring</summary><p id="extra"></p></details><details><summary>📄 Se hele eksempelspillet (hvis du trenger det)</summary><p class="muted">Dette er et eksempel til sammenligning, ikke noe du må kopiere. Det settes ikke automatisk inn i kodefeltet.</p><pre id="fullCode" class="solution"></pre></details><div class="actions"><button class="light" id="previous" type="button">← Forrige trinn</button><button class="secondary" id="next" type="button">Neste trinn →</button></div><div class="layout-note"><strong>Husk:</strong> Lagre koden ved å laste ned .py-filen når du vil ta den med deg. Det er helt greit å prøve flere ganger før spillet virker.</div></aside></main><script id="pv-worker-src" type="text/plain">let py=null,mode='race',lineCount=0,drawCount=0,running=false;
 const send = obj => self.postMessage(JSON.stringify(obj));
 const loader='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 const shim=String.raw`
@@ -247,7 +252,120 @@ self.onmessage=async event=>{
 </script><script>
 'use strict';
 const MODE="race";
-const STEPS=[{"title": "Velkommen til løpet", "learn": "Du kan bruke <code>print()</code> til å vise tekst. Emoji som 🐢 kan stå inne i anførselstegn akkurat som annen tekst.", "task": "Skriv ut en velkomstmelding med en skilpadde-emoji.", "steps": ["Start med <code>import random</code>.", "Bruk <code>print()</code> til å vise en melding.", "Legg 🐢 inne i teksten mellom anførselstegn."], "hint": "Et eksempel fra en annen oppgave er <code>print(\"🎮 Nå spiller vi!\")</code>.", "snippet": "print(\"🐢 Velkommen til Skilpaddeløpet!\")", "example": "🐢 Velkommen til Skilpaddeløpet!", "extra": "Skriv også ut navnet på de to skilpaddene."}, {"title": "To skilpadder på startstreken", "learn": "En <strong>variabel</strong> lagrer et tall. Begge skilpaddene starter på posisjon 0. Vi trenger også en variabel for hvor mange runder som har gått.", "task": "Lag variablene <code>posisjon_a</code>, <code>posisjon_b</code> og <code>runde</code>. Skriv ut startposisjonene.", "steps": ["Skriv <code>posisjon_a = 0</code>.", "Lag <code>posisjon_b</code> og <code>runde</code> på samme måte.", "Skriv ut posisjonene med <code>print(\"A:\", posisjon_a, \"B:\", posisjon_b)</code>."], "hint": "Du kan skrive både tekst og variabler i samme <code>print()</code> ved å skille dem med komma.", "snippet": "posisjon_a = 0\nposisjon_b = 0\nrunde = 0\nprint(\"A:\", posisjon_a, \"B:\", posisjon_b)", "example": "A: 0 B: 0", "extra": "Legg til variabelen <code>maal = 20</code>."}, {"title": "Ta tilfeldige steg", "learn": "<code>random.randint(1, 3)</code> gir et tilfeldig heltall fra 1 til 3. Med <code>+=</code> kan vi legge et tall til en posisjon. <code>posisjon_a += steg_a</code> betyr det samme som <code>posisjon_a = posisjon_a + steg_a</code>.", "task": "Få skilpaddene til å ta ett tilfeldig steg hver.", "steps": ["Lag <code>steg_a</code> med <code>random.randint(1, 3)</code>.", "Lag <code>steg_b</code> med <code>random.randint(1, 4)</code>.", "Legg stegene til posisjonene med <code>+=</code>.", "Skriv ut begge posisjonene igjen."], "hint": "En tilfeldig verdi lagres slik: <code>steg_a = random.randint(1, 3)</code>.", "snippet": "steg_a = random.randint(1, 3)\nsteg_b = random.randint(1, 4)\nposisjon_a += steg_a\nposisjon_b += steg_b\nprint(\"A:\", posisjon_a, \"B:\", posisjon_b)", "example": "A: 2 B: 4 (tallene varierer)", "extra": "Gjør begge skilpaddene like raske ved å bruke 1–3 på begge."}, {"title": "Gjenta fem runder", "learn": "<code>for i in range(5):</code> gjentar innrykket kode fem ganger. <code>runde += 1</code> øker rundetallet med én.", "task": "La de to skilpaddene flytte seg i fem runder.", "steps": ["Skriv en <code>for</code>-løkke rundt de tilfeldige stegene.", "Flytt linjene med steg og posisjon ett innrykksnivå inn.", "Øk <code>runde</code> og skriv ut hver rundes posisjon."], "hint": "Begynn med <code>for i in range(5):</code>. Bruk fire mellomrom foran alt som skal gjentas.", "snippet": "for i in range(5):\n    runde += 1\n    steg_a = random.randint(1, 3)\n    steg_b = random.randint(1, 4)\n    posisjon_a += steg_a\n    posisjon_b += steg_b\n    print(\"A:\", posisjon_a, \"B:\", posisjon_b)", "example": "Fem linjer med A: … B: …", "extra": "Endre fra fem til åtte runder."}, {"title": "Lag målstreken", "learn": "En <code>while</code>-løkke fortsetter så lenge betingelsen er sann. Med <code>and</code> fortsetter vi så lenge <em>begge</em> skilpaddene er før mål. Dermed slutter løpet når minst én kommer frem.", "task": "Bytt ut <code>for</code>-løkken med en <code>while</code>-løkke som stopper når en skilpadde når 20 steg.", "steps": ["Lag variabelen <code>maal = 20</code> før løkken.", "Bruk <code>while posisjon_a &lt; maal and posisjon_b &lt; maal:</code>.", "La de tilfeldige stegene bli inni løkken.", "Kontroller at minst én posisjon øker i hver runde."], "hint": "Hele while-betingelsen er <code>posisjon_a &lt; maal and posisjon_b &lt; maal</code>. Bruk den i stedet for <code>for</code>-linjen.", "snippet": "maal = 20\nwhile posisjon_a < maal and posisjon_b < maal:\n    # Her skal rundetallet og de tilfeldige stegene stå", "example": "Løpet stopper når A eller B når minst 20.", "extra": "Endre målet til 30. Hvor mange runder tar løpet nå?"}, {"title": "Hvem vant?", "learn": "<code>if</code> undersøker en betingelse. <code>elif</code> betyr «ellers hvis», og <code>else</code> fanger opp resten. Husk at begge kan komme i mål i samme runde.", "task": "Skriv en melding som forteller om det ble uavgjort, om A vant eller om B vant.", "steps": ["Sjekk først om <strong>begge</strong> har nådd <code>maal</code>.", "Bruk <code>elif</code> til å sjekke om A nådde målet.", "Bruk <code>else</code> til å melde seier til B.", "Plasser vinnersjekken <strong>etter</strong> while-løkken (uten innrykk)."], "hint": "Begynn med <code>if posisjon_a &gt;= maal and posisjon_b &gt;= maal:</code>. Tegnet <code>&gt;=</code> betyr «større enn eller lik».", "snippet": "if posisjon_a >= maal and posisjon_b >= maal:\n    print(\"🤝 Uavgjort!\")\nelif posisjon_a >= maal:\n    print(\"🎉 Skilpadde A vant!\")\nelse:\n    print(\"🎉 Skilpadde B vant!\")", "example": "🎉 Skilpadde B vant!", "extra": "Skriv også ut hvor mange runder løpet varte."}, {"title": "Lag en skilpaddebane med emoji", "learn": "Tekst kan gjentas med <code>*</code>. For eksempel betyr <code>\"·\" * 3</code> tre prikker: <code>···</code>. Vi kan bruke dette til å vise fremdrift med en emoji.", "task": "Skriv ut en enkel tekstbane med prikker og 🐢 for en av skilpaddene.", "steps": ["Prøv <code>print(\"·\" * 5 + \"🐢\")</code> for å forstå mønsteret.", "Bytt tallet 5 med <code>posisjon_a</code>.", "Prøv også for skilpadde B."], "hint": "Bruk <code>\"·\" * posisjon_a + \"🐢\"</code> inne i <code>print()</code>. Det er en ekstra utskrift, ikke en erstatning for A/B-tallene.", "snippet": "print(\"A:\", \"·\" * posisjon_a + \"🐢\")\nprint(\"B:\", \"·\" * posisjon_b + \"🐢\")", "example": "A: ·····🐢", "extra": "Sett inn en mål-emoji 🏁 til slutt."}, {"title": "Mesteroppdrag: Gjør løpet rettferdig", "learn": "Hvis A får 1–3 steg og B får 1–4, har B en fordel. Små endringer i tilfeldige verdier påvirker hvem som oftest vinner.", "task": "Gjør spillet ditt personlig, og test om løpet er rettferdig.", "steps": ["Velg om skilpaddene skal få like eller ulike steg.", "Legg inn en ny velkomstmelding og flere emoji.", "Test minst tre ganger.", "Sjekk at spillet både stopper og skriver ut en vinner."], "hint": "Vil du ha like muligheter, kan du bruke <code>random.randint(1, 3)</code> for både A og B.", "snippet": "steg_a = random.randint(1, 3)\nsteg_b = random.randint(1, 3)", "example": "Spillet viser runder, skilpadder og en vinner.", "extra": "Lag tre skilpadder i stedet for to – A, B og C."}];
+const STEPS=[
+  {
+    "title": "Velkommen til løpet",
+    "learn": "<pre class=\"pv-learn-code\"><code># import random gir tilgang til tilfeldige tall\nimport random\n# print() viser tekst og emojier på skjermen\nprint(\"🎮 Nå spiller vi!\")</code></pre>",
+    "task": "Lag en velkomstmelding til Skilpaddeløpet.",
+    "steps": [
+      "Behold <code>import random</code> øverst i programmet.",
+      "Skriv en velkomstmelding med <code>print()</code>.",
+      "Legg en 🐢-emoji i teksten, og kjør koden."
+    ],
+    "snippet": "print(\"🐢 Velkommen til Skilpaddeløpet!\")",
+    "example": "🐢 Velkommen til Skilpaddeløpet!",
+    "extra": "Skriv også ut navnet på de to skilpaddene."
+  },
+  {
+    "title": "To skilpadder på startstreken",
+    "learn": "<pre class=\"pv-learn-code\"><code># En variabel lagrer en verdi\npoeng = 0\n# Komma skiller tekst og variabler i print()\nprint(\"Poeng:\", poeng)</code></pre>",
+    "task": "Gi begge skilpaddene startposisjon 0, og lag en rundeteller.",
+    "steps": [
+      "Lag variablene <code>posisjon_a</code>, <code>posisjon_b</code> og <code>runde</code>. Alle skal starte på 0.",
+      "Skriv ut begge posisjonene på samme linje. Bruk teksten <code>\"A:\"</code> og <code>\"B:\"</code> foran hver verdi.",
+      "Kjør koden. Begge skilpaddene skal stå på startstreken."
+    ],
+    "snippet": "posisjon_a = 0\nposisjon_b = 0\nrunde = 0\nprint(\"A:\", posisjon_a, \"B:\", posisjon_b)",
+    "example": "A: 0 B: 0",
+    "extra": "Legg til variabelen <code>maal = 20</code>."
+  },
+  {
+    "title": "Ta tilfeldige steg",
+    "learn": "<pre class=\"pv-learn-code\"><code># Tilfeldig heltall fra 1 til 6 (begge med)\nkast = random.randint(1, 6)\n# += legger til i verdien som allerede er lagret\npoeng = 10\npoeng += kast</code></pre>",
+    "task": "La hver skilpadde flytte seg én gang med tilfeldig antall steg.",
+    "steps": [
+      "Lag <code>steg_a</code> med et tilfeldig tall fra 1 til 3.",
+      "Lag <code>steg_b</code> med et tilfeldig tall fra 1 til 4.",
+      "Legg hvert stegtall til riktig posisjon med <code>+=</code>.",
+      "Skriv ut begge nye posisjoner på formen <code>A: 2 B: 4</code>. Behold også startutskriften."
+    ],
+    "snippet": "steg_a = random.randint(1, 3)\nsteg_b = random.randint(1, 4)\nposisjon_a += steg_a\nposisjon_b += steg_b\nprint(\"A:\", posisjon_a, \"B:\", posisjon_b)",
+    "example": "A: 0 B: 0\nA: 2 B: 4\n(Tallene i siste linje varierer.)",
+    "extra": "Gjør begge skilpaddene like raske ved å bruke 1–3 på begge."
+  },
+  {
+    "title": "Gjenta fem runder",
+    "learn": "<pre class=\"pv-learn-code\"><code># for gjentar koden med fire mellomrom foran\nfor i in range(3):\n    print(i)\n\n# += 1 øker en variabel med én\n# \\n lager et linjeskift inne i teksten\nprint(\"Hei\\nVelkommen\")\n# \\n først gir en tom linje før neste melding\nprint(\"\\nNeste melding\")</code></pre>",
+    "task": "La skilpaddene konkurrere i fem runder. Vis rundenummer og posisjoner i hver runde.",
+    "steps": [
+      "Erstatt koden for de tilfeldige stegene fra trinn 3 med en <code>for</code>-løkke som gjentas fem ganger. Behold startvariablene utenfor løkken.",
+      "Øk <code>runde</code> med 1 først i hver runde.",
+      "Skriv ut teksten «Runde» og verdien i <code>runde</code> på samme linje. Legg <code>\\n</code> først i teksten for å skille rundene.",
+      "Trekk nye tilfeldige steg, oppdater begge posisjonene og skriv dem ut på formen <code>A: … B: …</code>.",
+      "Bruk fire mellomrom foran alt som skal gjentas. Kjør og sjekk at du får fem rundenumre."
+    ],
+    "snippet": "for i in range(5):\n    runde += 1\n    print(\"\\nRunde\", runde)\n    steg_a = random.randint(1, 3)\n    steg_b = random.randint(1, 4)\n    posisjon_a += steg_a\n    posisjon_b += steg_b\n    print(\"A:\", posisjon_a, \"B:\", posisjon_b)",
+    "example": "Runde 1\nA: 3 B: 2\n\nRunde 2\nA: 5 B: 6\n\nRunde 3\nA: 8 B: 7\n\nRunde 4\nA: 9 B: 11\n\nRunde 5\nA: 12 B: 13",
+    "extra": "Endre fra fem til åtte runder."
+  },
+  {
+    "title": "Lag målstreken",
+    "learn": "<pre class=\"pv-learn-code\"><code># while fortsetter så lenge vilkåret er sant\n# and betyr at begge vilkår må være sanne\nx = 0\ny = 0\nwhile x &lt; 3 and y &lt; 3:\n    x += 1\n    y += 2</code></pre>",
+    "task": "La løpet fortsette til minst én skilpadde når 20 steg.",
+    "steps": [
+      "Lag <code>maal</code> med verdien 20 før løkken (hvis du ikke har gjort det).",
+      "Bytt bare ut <code>for</code>-linjen med en <code>while</code>-løkke. Begge posisjonene må være mindre enn <code>maal</code> for at løpet skal fortsette.",
+      "Behold rundeteller, rundeutskrift, tilfeldige steg og posisjonsutskrift inni løkken.",
+      "Kjør og sjekk at minst én skilpadde har nådd 20 eller mer i siste runde."
+    ],
+    "snippet": "maal = 20\nwhile posisjon_a < maal and posisjon_b < maal:\n    runde += 1\n    print(\"\\nRunde\", runde)\n    steg_a = random.randint(1, 3)\n    steg_b = random.randint(1, 4)\n    posisjon_a += steg_a\n    posisjon_b += steg_b\n    print(\"A:\", posisjon_a, \"B:\", posisjon_b)",
+    "example": "Runde 8\nA: 17 B: 21\n(Eksempel på siste runde.)",
+    "extra": "Endre målet til 30 og undersøk utskriften. Merk at den grafiske banen fortsatt har mål ved 20 steg."
+  },
+  {
+    "title": "Hvem vant?",
+    "learn": "<pre class=\"pv-learn-code\"><code># &gt;= betyr større enn eller lik\n# if sjekker først, elif sjekker videre\n# else brukes hvis ingen vilkår er sanne\npoeng = 7\nif poeng &gt;= 10:\n    print(\"Gull\")\nelif poeng &gt;= 5:\n    print(\"Sølv\")\nelse:\n    print(\"Bronse\")</code></pre>",
+    "task": "Skriv ut hvem som vant etter at løpet er ferdig.",
+    "steps": [
+      "Plasser vinnersjekken etter løkken, uten innrykk på <code>if</code>-linjen.",
+      "Sjekk først om begge posisjonene er større enn eller lik <code>maal</code>. Da er det uavgjort.",
+      "Bruk <code>elif</code> til å sjekke om bare A gjenstår som vinner (A har nådd målet).",
+      "Bruk <code>else</code> for seier til B.",
+      "Test flere ganger og kontroller at bare én vinnermelding skrives ut."
+    ],
+    "snippet": "if posisjon_a >= maal and posisjon_b >= maal:\n    print(\"🤝 Uavgjort!\")\nelif posisjon_a >= maal:\n    print(\"🎉 Skilpadde A vant!\")\nelse:\n    print(\"🎉 Skilpadde B vant!\")",
+    "example": "🎉 Skilpadde B vant!",
+    "extra": "Skriv også ut hvor mange runder løpet varte."
+  },
+  {
+    "title": "Lag en skilpaddebane med emoji",
+    "learn": "<pre class=\"pv-learn-code\"><code># * gjentar en tekst et bestemt antall ganger\n# + setter sammen to tekster\nlengde = 3\nprint(\"-\" * lengde + \"🚗\")</code></pre>",
+    "task": "Vis begge skilpaddene som emoji på en tekstbane i hver runde.",
+    "steps": [
+      "Skriv ut en tekst med prikker og 🐢 etter den vanlige posisjonsutskriften inni løkken.",
+      "Bruk <code>posisjon_a</code> som antall prikker for A.",
+      "Gjør det samme for B med <code>posisjon_b</code>.",
+      "Behold den opprinnelige tallutskriften: den styrer den grafiske løpsbanen."
+    ],
+    "snippet": "    print(\"A:\", \"·\" * posisjon_a + \"🐢\")\n    print(\"B:\", \"·\" * posisjon_b + \"🐢\")",
+    "example": "A: 3 B: 4\nA: ···🐢\nB: ····🐢",
+    "extra": "Sett inn en mål-emoji 🏁 til slutt."
+  },
+  {
+    "title": "Mesteroppdrag: Gjør løpet rettferdig",
+    "learn": "<pre class=\"pv-learn-code\"><code># To like terninger gir samme mulighet for hvert tall\nterning_a = random.randint(1, 6)\nterning_b = random.randint(1, 6)\n# Like intervaller gir like muligheter over tid</code></pre>",
+    "task": "Gjør løpet rettferdig og gi spillet ditt et personlig preg.",
+    "steps": [
+      "Endre de tilfeldige stegene slik at A og B får samme tallintervall.",
+      "Lag din egen velkomstmelding og velg emojier.",
+      "Kjør minst tre løp og noter hvem som vinner eller om det blir uavgjort.",
+      "Sjekk at hvert løp stopper ved mål og viser én vinnermelding. Tre løp er ikke nok til å bevise at spillet er rettferdig."
+    ],
+    "snippet": "steg_a = random.randint(1, 3)\nsteg_b = random.randint(1, 3)",
+    "example": "Runde 9\nA: 20 B: 18\n🎉 Skilpadde A vant!\n(Eksempel på avslutning.)",
+    "extra": "Lag tre skilpadder i stedet for to – A, B og C."
+  }
+];
 const FULL="import random\n\nprint(\"🐢 Velkommen til Skilpaddeløpet!\")\nposisjon_a = 0\nposisjon_b = 0\nrunde = 0\nmaal = 20\n\nwhile posisjon_a < maal and posisjon_b < maal:\n    runde += 1\n    print(\"\\nRunde\", runde)\n    steg_a = random.randint(1, 3)\n    steg_b = random.randint(1, 4)\n    posisjon_a += steg_a\n    posisjon_b += steg_b\n    print(\"A:\", posisjon_a, \"B:\", posisjon_b)\n\nif posisjon_a >= maal and posisjon_b >= maal:\n    print(\"🤝 Uavgjort!\")\nelif posisjon_a >= maal:\n    print(\"🎉 Skilpadde A vant!\")\nelse:\n    print(\"🎉 Skilpadde B vant!\")\nprint(\"Antall runder:\", runde)\n";
 const START="import random\n";
 const $=id=>document.getElementById(id);
@@ -263,9 +381,9 @@ function renderStep(){
  const s=STEPS[current];$('step').value=String(current);$('stepcount').textContent='Trinn '+(current+1)+' av '+STEPS.length;
  $('stepTitle').textContent=s.title;$('learn').innerHTML=s.learn;$('task').innerHTML=s.task;
  $('taskSteps').innerHTML=s.steps.map(x=>'<li>'+x+'</li>').join('');
- $('hint').innerHTML=s.hint;$('piece').textContent=s.snippet;$('example').textContent=s.example;$('extra').innerHTML=s.extra;
+ $('piece').textContent=s.snippet;$('example').textContent=s.example;$('extra').innerHTML=s.extra;
  $('previous').disabled=current===0;$('next').textContent=current===STEPS.length-1?'Fullført ✓':'Neste trinn →';$('next').disabled=current===STEPS.length-1;
- $('hintDetails').open=false;$('snippetDetails').open=false;
+ $('snippetDetails').open=false;
  try{localStorage.setItem('pv-lesson-step-'+MODE,String(current))}catch(e){}
 }
 const sel=$('step');STEPS.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+s.title;sel.append(o)});
