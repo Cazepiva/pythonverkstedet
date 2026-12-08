@@ -295,14 +295,14 @@ const STEPS=[
   },
   {
     "title": "Gjenta fem runder",
-    "learn": "<pre class=\"pv-learn-code\"><code># Gjenta meldingen tre ganger\nfor i in range(3):\n    print(\"Hei!\")\n\n# Uten innrykk: kjøres én gang etter løkken\nprint(\"Ferdig!\")\n\n# += 1 øker en variabel med én\n# \\n lager et linjeskift inne i teksten\nprint(\"Hei\\nVelkommen\")\n# \\n først gir en tom linje før neste melding\nprint(\"\\nNeste melding\")</code></pre>",
+    "learn": "<pre class=\"pv-learn-code\"><code># for gjentar koden med fire mellomrom foran\nfor i in range(3):\n    print(i)\n\n# += 1 øker en variabel med én\n# \\n lager et linjeskift inne i teksten\nprint(\"Hei\\nVelkommen\")\n# \\n først gir en tom linje før neste melding\nprint(\"\\nNeste melding\")</code></pre>",
     "task": "La skilpaddene konkurrere i fem runder. Vis rundenummer og posisjoner i hver runde.",
     "steps": [
       "Erstatt koden for de tilfeldige stegene fra trinn 3 med en <code>for</code>-løkke som gjentas fem ganger. Behold startvariablene utenfor løkken.",
       "Øk <code>runde</code> med 1 først i hver runde.",
       "Skriv ut teksten «Runde» og verdien i <code>runde</code> på samme linje. Legg <code>\\n</code> først i teksten for å skille rundene.",
       "Trekk nye tilfeldige steg, oppdater begge posisjonene og skriv dem ut på formen <code>A: … B: …</code>.",
-      "Gi alle linjene som tilhører løkken fire mellomrom i innrykk. Kjør og sjekk at du får fem rundenumre."
+      "Bruk fire mellomrom foran alt som skal gjentas. Kjør og sjekk at du får fem rundenumre."
     ],
     "snippet": "for i in range(5):\n    runde += 1\n    print(\"\\nRunde\", runde)\n    steg_a = random.randint(1, 3)\n    steg_b = random.randint(1, 4)\n    posisjon_a += steg_a\n    posisjon_b += steg_b\n    print(\"A:\", posisjon_a, \"B:\", posisjon_b)",
     "example": "Runde 1\nA: 3 B: 2\n\nRunde 2\nA: 5 B: 6\n\nRunde 3\nA: 8 B: 7\n\nRunde 4\nA: 9 B: 11\n\nRunde 5\nA: 12 B: 13",
