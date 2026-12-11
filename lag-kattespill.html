@@ -1,0 +1,307 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lag kattespillet – Pythonverkstedet</title><style id="pv-unified-nav-2026">
+/* Felles navigasjon på samtlige Pythonverkstedet-sider. */
+#pv-shared-nav, #pv-shared-nav * {box-sizing:border-box}
+#pv-shared-nav {position:fixed!important;inset:0 auto 0 0!important;width:232px!important;z-index:9000!important;overflow-y:auto!important;background:#ffffff!important;color:#233954!important;border-right:1px solid #d9e3ef!important;box-shadow:2px 0 14px #193c6812!important;padding:16px 12px!important;text-align:left!important;font:14px/1.42 Arial,Helvetica,sans-serif!important}
+#pv-shared-nav .pv-brand{display:block;font-size:18px;font-weight:800;margin:5px 7px 17px;color:#213955}
+#pv-shared-nav .pv-shell{display:block;border:0;background:transparent;padding:0;margin:0}
+#pv-shared-nav .pv-shell>summary{display:none!important}
+#pv-shared-nav .pv-links{display:flex!important;flex-direction:column;gap:3px}
+#pv-shared-nav a{display:block!important;padding:10px 12px!important;margin:0!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#234e80!important;font-size:14px!important;line-height:1.4!important;font-weight:700!important;text-decoration:none!important;text-align:left!important;border-radius:9px!important}
+#pv-shared-nav a:hover,#pv-shared-nav a:focus-visible{background:#eaf2ff!important}
+#pv-shared-nav a[aria-current="location"],#pv-shared-nav a[aria-current="page"]{background:#dbe9ff!important;color:#16437b!important}
+#pv-shared-nav .pv-game-group{display:block!important;margin:4px 0 0!important;padding:7px 0 0!important;border:0!important;border-top:1px solid #e0e8f3!important;background:transparent!important}
+#pv-shared-nav .pv-game-group>summary{display:block!important;cursor:pointer!important;list-style:none!important;position:relative!important;padding:11px 12px!important;border:0!important;border-radius:9px!important;background:#e8f0ff!important;color:#214b85!important;font-size:14px!important;font-weight:800!important;line-height:1.4!important}
+#pv-shared-nav .pv-game-group>summary::-webkit-details-marker{display:none}
+#pv-shared-nav .pv-game-group>summary::after{content:"▾";float:right}
+#pv-shared-nav .pv-game-group[open]>summary::after{content:"▴"}
+#pv-shared-nav .pv-game-group>summary:hover{background:#dae8ff!important}
+#pv-shared-nav .pv-game-links{display:flex!important;flex-direction:column;gap:2px;padding:6px 0 0 9px!important;margin:0!important}
+#pv-shared-nav .pv-game-group:not([open])>.pv-game-links{display:none!important}
+#pv-shared-nav .pv-game-links>a{font-size:13px!important;padding:9px 10px!important;background:#f5f8fd!important;font-weight:650!important}
+#pv-shared-nav .pv-game-links>a[aria-current="page"]{background:#dbe9ff!important}
+body{padding-left:232px!important}
+@media(max-width:850px){
+ #pv-shared-nav{position:relative!important;inset:auto!important;width:100%!important;min-height:0!important;max-height:none!important;overflow:visible!important;border-right:0!important;border-bottom:1px solid #d9e3ef!important;box-shadow:none!important;padding:7px 12px!important}
+ #pv-shared-nav .pv-brand{display:none}
+ #pv-shared-nav .pv-shell>summary{display:block!important;cursor:pointer!important;padding:10px 12px!important;background:#e8f0ff!important;color:#214b85!important;font-weight:800!important;border-radius:9px!important;list-style:none!important}
+ #pv-shared-nav .pv-shell>summary::-webkit-details-marker{display:none}
+ #pv-shared-nav .pv-shell:not([open])>.pv-links{display:none!important}
+ #pv-shared-nav .pv-links{padding:7px 0 3px!important}
+ body{padding-left:0!important}
+}
+</style>
+<style id="pv-error-common-style">/* Lik, elevvennlig feilhjelp på alle sidene. */
+.pv-error-card{box-sizing:border-box;max-width:100%;text-align:left;background:#fff9f7;color:#26374f;border:1px solid #e8b7a8;border-left:5px solid #b45335;border-radius:12px;padding:14px 16px;margin:12px 0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5;box-shadow:0 2px 7px rgba(20,44,74,.06)}
+.pv-error-card *{box-sizing:border-box}
+.pv-error-kicker{font-weight:700;font-size:.87rem;color:#954129;letter-spacing:.02em}
+.pv-error-title{font-size:1.14rem;line-height:1.35;margin:6px 0 9px;color:#813622}
+.pv-error-line{font-weight:700;margin:7px 0 4px}
+.pv-error-source{background:#f3f0ed!important;color:#1d354d!important;border:1px solid #ddcec6;border-radius:7px;padding:9px 10px;white-space:pre-wrap;overflow:auto;font:14px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;max-width:100%}
+.pv-error-meaning,.pv-error-tip{margin:9px 0;font-size:.96rem}
+.pv-error-tip{background:#fff0dd;border-radius:8px;padding:10px 11px}
+.pv-error-jump{font:inherit!important;font-size:.9rem!important;display:inline-block;border:1px solid #244f82!important;background:#285b96!important;color:white!important;border-radius:8px!important;cursor:pointer;padding:8px 12px;margin:2px 0 10px}
+.pv-error-jump:focus-visible{outline:3px solid #9cc7f6;outline-offset:3px}
+.pv-error-original{background:transparent!important;border:0!important;padding:0!important;margin-top:5px;font-size:.9rem}
+.pv-error-original summary{cursor:pointer;color:#304f76;font-weight:600}
+.pv-error-raw{background:#eaf0f8!important;color:#203449!important;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:7px;max-height:200px;overflow:auto;font:12px/1.45 ui-monospace,Consolas,monospace}
+[hidden]{display:none!important}</style>
+<style id="pv-turtle-submenu">
+#pv-shared-nav .pv-turtle-group{display:flex;flex-direction:column;gap:2px;}
+#pv-shared-nav .pv-turtle-child{margin-left:12px!important;padding:8px 10px!important;font-size:13px!important;font-weight:650!important;background:#f5f8fd!important;}
+#pv-shared-nav .pv-turtle-child[aria-current="page"]{background:#dbe9ff!important;}
+</style><script id="pv-error-common-script">(function(){
+  "use strict";
+  // Én felles feilhjelp på alle åtte sidene. Ingen nettjeneste og ingen elevdata sendes videre.
+  function explain(raw, obj){
+    var r=String(raw || 'Ukjent feil');
+    var provided=obj || {};
+    var kind=String(provided.type || '').trim();
+    var line=Number(provided.line) || null;
+    var message=String(provided.message || '').trim();
+    // Prioriter linjen i elevens kode fremfor linjer inne i Python-motoren.
+    if(!line){
+      var student=[...r.matchAll(/File\s+["']<elevkode>["'],\s*line\s+(\d+)/g)];
+      var trace=[...r.matchAll(/File\s+["'](?:<exec>|<string>|<module>|<unknown>)["'],\s*line\s+(\d+)/g)];
+      var norsk=[...r.matchAll(/\bLinje\s+(\d+)\s*:/gi)];
+      var frames=student.length?student:(trace.length?trace:norsk);
+      if(frames.length)line=Number(frames[frames.length-1][1]);
+    }
+    if(!kind){var named=[...r.matchAll(/\b(IndentationError|TabError|SyntaxError|NameError|UnboundLocalError|TypeError|ValueError|ZeroDivisionError|IndexError|KeyError|AttributeError|ImportError|ModuleNotFoundError|EOFError|OverflowError|RecursionError|RuntimeError|PVLoopLimitError|TimeoutError|FileNotFoundError|StopIteration|AssertionError)\s*:\s*([^\n]*)/g)];
+      if(named.length){kind=named[named.length-1][1];message=message||named[named.length-1][2].trim()}}
+    if(!message)message=(r.trim().split('\n').filter(Boolean).slice(-1)[0] || 'Ukjent feil').trim();
+    var lower=(r+' '+message).toLowerCase();
+    var title='Koden trenger en liten rettelse';
+    var meaning='Programmet stoppet fordi det møtte noe det ikke kunne bruke slik koden er skrevet.';
+    var tip='Se på linjen som er markert. Sammenlign kommandoen med eksempelet i oppgaven og prøv igjen.';
+    var category=kind.toLowerCase();
+    if(/^(indentationerror|taberror)$/.test(category)||/innrykk|innrykket kode|four spaces|expected an indented block|unexpected indent/.test(lower)){
+      title='Se på innrykket';meaning='Python bruker mellomrom for å vise hvilke linjer som hører til en løkke, et vilkår eller en funksjon.';
+      tip='Etter en linje som slutter med kolon (:), skal neste linje vanligvis starte med fire mellomrom. Bruk samme innrykk på linjer som hører sammen.';
+    }else if(category==='syntaxerror'||/ugyldig python|forventet.*kolon|invalid syntax|never closed|unmatched|unterminated string/.test(lower)){
+      title='Sjekk skrivemåten';meaning='Python forstod ikke hvordan en del av koden var skrevet.';
+      tip=/never closed|unmatched|parentes/.test(lower)?'Se om alle parenteser har en avsluttende parentes, og om alle anførselstegn er lukket.':'Sjekk om du mangler kolon (:) etter if, for eller while, eller om du har glemt parenteser eller anførselstegn.';
+    }else if(category==='nameerror'||category==='unboundlocalerror'||/ukjent variabel/.test(lower)){
+      title='Python finner ikke navnet';var m=message.match(/name ['\"]([^'\"]+)['\"] is not defined/i)||message.match(/variabel\s+[«\"]([^»\"]+)[»\"]/i);
+      meaning='Python finner ikke variabelen eller funksjonen'+(m?' «'+m[1]+'»':'')+'.';
+      tip='Sjekk stavemåten, store og små bokstaver, og at variabelen er laget før du bruker den.';
+    }else if(category==='typeerror'){
+      title='Verdiene passer ikke sammen';meaning='Koden prøver å bruke en verdi på en måte som ikke passer, for eksempel legge sammen tekst og tall.';
+      tip='Undersøk hvilke verdier variablene inneholder. Trenger du int() for heltall, float() for desimaltall eller str() for tekst?';
+    }else if(category==='valueerror'){
+      title='Verdien kan ikke brukes';meaning='Python fikk en verdi i feil format, for eksempel tekst der det forventes et tall.';
+      tip='Sjekk input() og verdien som sendes til int() eller float(). Bruk et gyldig tall, eller håndter svaret som tekst.';
+    }else if(category==='zerodivisionerror'||/dele på null/.test(lower)){
+      title='Du kan ikke dele på null';meaning='Koden prøver å dele et tall med 0.';
+      tip='Sjekk tallet under brøkstreken (etter /). Pass på at det ikke blir 0.';
+    }else if(category==='indexerror'){
+      title='Du er utenfor listen';meaning='Koden forsøker å hente et element på en plass som ikke finnes i listen.';
+      tip='Husk at første element i en liste har indeks 0. Sjekk lengden med len().';
+    }else if(category==='keyerror'){
+      title='Nøkkelen finnes ikke';meaning='Koden finner ikke oppslaget du bruker i en ordbok (dictionary).';
+      tip='Sjekk stavemåten på nøkkelen og om den er lagt inn i ordboken.';
+    }else if(category==='attributeerror'){
+      title='Kommandoen finnes ikke her';meaning='Du prøvde å bruke en metode eller egenskap som objektet ikke har.';
+      tip='Sjekk at du har riktig objekt foran punktumet, og at metoden er stavet riktig.';
+    }else if(category==='modulenotfounderror'||category==='importerror'){
+      title='Fant ikke modulen';meaning='Python finner ikke biblioteket du forsøker å importere.';
+      tip='Sjekk stavemåten etter import. Noen Python-biblioteker er ikke tilgjengelige i nettleseren.';
+    }else if(category==='eoferror'||/testbokstav/.test(lower)){
+      title='Programmet trenger flere svar';meaning='Programmet ber om mer input() enn det finnes svar til.';
+      tip='Skriv inn flere testbokstaver, eller endre løkken slik at spillet kan avsluttes.';
+    }else if(category==='pvlooplimiterror'||category==='timeouterror'||/for lang tid|for mange gjentakelser|while-løkken er stoppet|løkke.*stoppet|uendelig løkke/.test(lower)){
+      title='Løkken ser ikke ut til å stoppe';meaning='Programmet gjentok koden svært mange ganger eller brukte for lang tid. Kjøringen ble avbrutt for å beskytte siden.';
+      tip='Sjekk at noe endres inne i løkken, for eksempel en teller eller et svar fra input(), slik at vilkåret etter hvert kan bli usant.';
+    }else if(category==='recursionerror'){
+      title='Funksjonen kaller seg selv for mange ganger';meaning='En funksjon fortsetter å kalle seg selv uten å stoppe.';
+      tip='Sjekk at funksjonen har en betingelse som avslutter de gjentatte kallene.';
+    }else if(/ukjent kommando/.test(lower)){
+      title='Ukjent Turtle-kommando';meaning='Turtle-verkstedet kjenner ikke igjen kommandoen du skrev.';
+      tip='Sjekk stavemåten. Prøv for eksempel forward(100), right(90), pencolor("red") eller pensize(3).';
+    }else if(/pencolor|ukjent farge|farge i anførselstegn/.test(lower)){
+      title='Sjekk fargen';meaning='Fargen mangler anførselstegn eller er ikke en kjent farge.';
+      tip='Skriv fargen som tekst, for eksempel pencolor("blue") eller spiller_farge = "orange".';
+    }else if(/heltall|mellom 1 og 50|fire innstillingene/.test(lower)){
+      title='Sjekk spillinnstillingene';meaning='En av verdiene i spillet er ikke skrevet slik spillmotoren forventer.';
+      tip='Bruk de oppgitte variabelnavnene. Skriv fart og poeng som heltall, og farger i anførselstegn.';
+    }else if(/kunne ikke laste|failed to fetch|python-motoren|networkerror|internett|loadpyodide/.test(lower)||category==='teknisk feil'){
+      title='Python-motoren fikk ikke startet';meaning='Nettleseren fikk et teknisk problem med å laste eller kjøre Python. Dette betyr ikke nødvendigvis at du har skrevet feil kode.';
+      tip='Sjekk internettforbindelsen og oppdater siden. Hvis det skjer igjen, vis meldingen til læreren.';
+    }else if(/trenger \d+ argument|må ha|forventet tall|bruk et tall/.test(lower)){
+      title='Sjekk verdiene i kommandoen';meaning='Kommandoen fikk for få, for mange eller feil typer verdier.';
+      tip='Se på eksempelet for kommandoen. Husk parenteser og tall eller tekst der kommandoen forventer det.';
+    }
+    return {line:line>0?line:null,title:title,meaning:meaning,tip:tip,raw:r};
+  }
+  function add(parent,tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;parent.appendChild(e);return e}
+  function clear(mount){if(!mount)return;mount.replaceChildren();mount.hidden=true}
+  function show(mount, err, editor, provided){
+    if(!mount)return;
+    var raw=typeof err==='string'?err:(err && (err.raw||err.stack||err.message))||String(err);
+    var details=explain(raw,provided);
+    if(provided && provided.line)details.line=Number(provided.line);
+    var lines=editor&&typeof editor.value==='string'?editor.value.split('\n'):null;
+    var valid=!!(lines && details.line>=1 && details.line<=lines.length);
+    mount.replaceChildren(); mount.hidden=false;
+    var box=add(mount,'section','pv-error-card');box.setAttribute('role','alert');
+    add(box,'div','pv-error-kicker','⚠️ Hjelp til å rette feilen');
+    add(box,'h3','pv-error-title',details.title);
+    if(valid){add(box,'p','pv-error-line','Se på linje '+details.line+':');add(box,'pre','pv-error-source',details.line+'  '+(lines[details.line-1] || '(tom linje)'));}
+    add(box,'p','pv-error-meaning','Hva betyr det? '+details.meaning);
+    add(box,'p','pv-error-tip','Prøv dette: '+details.tip);
+    if(valid){var btn=add(box,'button','pv-error-jump','Gå til linje '+details.line);btn.type='button';btn.addEventListener('click',function(){
+      var start=lines.slice(0,details.line-1).reduce((n,s)=>n+s.length+1,0);var end=start+lines[details.line-1].length;
+      editor.focus();editor.setSelectionRange(start,end);
+      var h=parseFloat(window.getComputedStyle(editor).lineHeight)||24;
+      editor.scrollTop=Math.max(0,(details.line-3)*h);
+    });}
+    var more=add(box,'details','pv-error-original');add(more,'summary','Vis den opprinnelige feilmeldingen');add(more,'pre','pv-error-raw',details.raw.slice(-5000));
+    return details;
+  }
+  window.PVErrors={show:show,clear:clear,explain:explain};
+})();</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3fa;color:#243047;font:15px/1.5 Arial,sans-serif}.cat-page{max-width:1450px;margin:auto;padding:24px 22px 40px}.intro{margin-bottom:18px}h1{font-size:1.8rem;color:#183d7a;margin:0 0 5px}h2{font-size:1.2rem;color:#234d87;margin:0 0 10px}h3{font-size:1.05rem;color:#234d87;margin:16px 0 7px}p{margin:7px 0 12px}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start;gap:16px}.panel{background:white;padding:18px;border-radius:14px;box-shadow:0 3px 15px #153e6515;margin-bottom:16px;min-width:0}.taskpanel{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}.editorwrap{display:flex;height:350px;min-height:220px;resize:vertical;overflow:hidden;border:1px solid #adc2d9;border-radius:8px;background:#f8fbff;align-items:stretch}.nums{flex:0 0 42px;padding:12px 8px;text-align:right;font:14px/22px monospace;white-space:pre;background:#e9f0f8;color:#60728b;overflow:hidden;user-select:none}textarea{flex:1;min-width:0;width:100%;height:100%;margin:0;padding:12px;border:0;resize:none;overflow:auto;white-space:pre;background:#f8fbff;color:#172e48;font:14px/22px monospace;tab-size:4}textarea:focus{outline:2px solid #91b7ea;outline-offset:-2px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button,.back{cursor:pointer;border:0;border-radius:8px;padding:10px 13px;background:#245487;color:#fff;font:bold 14px Arial,sans-serif;text-decoration:none;display:inline-block}button.primary{background:#247445}button.light{background:#e7effb;color:#234d87}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:3px solid #91b7ea;outline-offset:2px}select{width:100%;font:inherit;padding:10px;border:1px solid #adc2d9;border-radius:8px;background:white;color:#234d87}.muted{color:#53647b;font-size:13px}.before,.result,.sketch{padding:12px;background:#eff5fd;border-radius:9px;margin:10px 0}.before{border-left:4px solid #5784ba}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 monospace;padding:12px;border-radius:8px;background:#152438;color:#f2f7ff;margin:8px 0;tab-size:4}code{background:#edf2f8;padding:1px 3px;border-radius:4px}li{margin-bottom:8px}ol{padding-left:23px}details{margin:12px 0;padding:10px;border:1px solid #d9e4ef;border-radius:8px}summary{cursor:pointer;font-weight:bold;color:#234d87}.game{display:block;width:100%;height:auto;aspect-ratio:8/5;border:1px solid #9eb6ce;border-radius:9px;background:lightblue}.game:focus{outline:3px solid #5484ba}.resultmsg{font-weight:bold;font-size:1.25rem;text-align:center;padding:9px;margin:9px 0;border-radius:8px;background:#edf3fa}.resultmsg.win{background:#e2f4e8;color:#176235}.resultmsg.loss{background:#fbe8e8;color:#9d2530}.touch{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.touch button{touch-action:none;user-select:none;min-width:45px}.stepcount{float:right;font-size:13px;color:#22613d;background:#e6f3e9;padding:3px 8px;border-radius:10px}.output{max-height:180px;overflow:auto;min-height:45px}@media(max-width:1150px){.layout{grid-template-columns:1fr}.taskpanel{position:static;max-height:none}}@media(max-width:600px){.cat-page{padding:12px}.panel{padding:12px}.editorwrap{height:300px}}
+</style></head><body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html">🏠 Forside</a><a href="laer-python.html">📘 Lær Python</a><div class="pv-turtle-group"><a href="turtle.html">🐢 Lær Turtle</a><a class="pv-turtle-child" href="turtle-eventyr.html">↳ 🗺️ Turtle på eventyr</a></div><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html" aria-current="location">1 · 🐱 Kattespill</a><a href="skilpaddelop.html">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav><main class="cat-page"><div class="intro"><a class="back" href="kattespill.html">← Prøv det ferdige kattespillet</a><h1>🐱 Lag ditt eget kattespill</h1><p>Bygg spillet med Python, ett trinn om gangen. Nettsiden tegner katten og hindringene. Du bestemmer hvordan spillet fungerer!</p></div><div class="layout"><div><section class="panel"><h2>💻 Din Python-kode</h2><p class="muted">Skriv selv. Trinnbytte endrer ikke koden. Enter rykker inn etter kolon, Tab rykker inn og Shift + Tab går tilbake.</p><div class="editorwrap"><div class="nums" id="nums" aria-hidden="true"></div><textarea id="editor" aria-label="Din Python-kode" spellcheck="false" wrap="off"># Mitt kattespill</textarea></div><div class="actions"><button class="primary" id="run">▶ Kjør Python</button><button id="stop">■ Stopp</button><button class="light" id="save">↓ Lagre .py</button><button class="light" id="clear">↺ Tøm kodefeltet</button></div><p id="status" role="status">Klar til å skrive kode. Python lastes når du kjører.</p><div id="errors" hidden></div><p class="muted">Koden lagres automatisk i denne nettleseren. Last ned en .py-fil hvis du vil ta koden med deg. Spillets hjelpefunksjoner finnes på denne nettsiden.</p></section><section class="panel"><h2>🎮 Spillvindu: Kattespill</h2><canvas class="game" id="game" width="800" height="500" tabindex="0" aria-label="Spillvindu for kattespillet. Bruk piltastene til å styre katten."></canvas><p id="resultmsg" class="resultmsg" role="status" hidden></p><div class="touch" aria-label="Spillkontroller"><button data-key="venstre" aria-label="Venstre">←</button><button data-key="opp" aria-label="Opp">↑</button><button data-key="ned" aria-label="Ned">↓</button><button data-key="høyre" aria-label="Høyre">→</button></div><p class="muted">Klikk i spillvinduet og bruk piltastene, eller hold inne knappene. Kjør Python på nytt for å starte et nytt spill.</p></section><section class="panel"><h2>🖥 Utskrift fra Python</h2><pre id="output" class="output" aria-live="polite"></pre></section></div><section class="panel taskpanel"><span class="stepcount" id="count"></span><h2>📘 Lær mens du lager spillet</h2><label for="step">Velg trinn</label><select id="step"></select><h2 id="title" style="margin-top:14px"></h2><div class="before"><strong>Før du starter</strong><pre id="before"></pre><p class="muted">Eksempelet forklarer kommandoene. Bruk arbeidsinstruksjonene til å bygge videre på din kode.</p></div><h3>🎯 Ditt oppdrag</h3><p id="mission"></p><h3>🧭 Slik kan du gå frem</h3><ol id="todo"></ol><div class="sketch" id="sketchbox" hidden><strong>Slik skal innrykkene se ut</strong><pre id="sketch"></pre><p class="muted">Kodeskisse – ikke ferdig Python-kode.</p></div><div class="result"><strong>Eksempel på resultat</strong><p id="expected"></p></div><details id="solutionbox"><summary>🛟 Se løsningsforslaget til dette trinnet</summary><p class="muted">Hele programmet etter dette trinnet. Sammenlign med din egen kode.</p><pre id="solution"></pre></details><details id="extrabox" hidden><summary>⭐ Frivillig ekstrautfordring</summary><p id="extra"></p></details><div class="actions"><button id="prev" class="light">← Forrige</button><button id="next">Neste →</button></div></section></div></main>
+<script>
+const steps=[{"title": "Lag katten og velg farger", "before": "# Tekst skrives med anførselstegn\nfarge = \"green\"\n# Heltall skrives uten anførselstegn\nhastighet = 3", "mission": "Velg fargene til katten og bakgrunnen, og bestem farten.", "todo": ["Lag variabelen `spiller_farge` med verdien `\"orange\"`.", "Lag `bakgrunn_farge` med verdien `\"lightblue\"`.", "Lag `fart` med verdien 5 (uten anførselstegn).", "Trykk Kjør Python. Prøv andre farger, og kjør på nytt."], "result": "En oransje katt, blå bakgrunn, en mynt og røde hindringer. Katten kan ikke styres ennå.", "solution": "spiller_farge = \"orange\"\nbakgrunn_farge = \"lightblue\"\nfart = 5\n"}, {"title": "Styr katten med piltastene", "before": "# def lager en funksjon (en samling kommandoer)\n# Spillet kaller oppdater() automatisk mange ganger i sekundet.\n# tast(\"høyre\") er sann når høyre piltast holdes nede.\n# flytt(dx, dy) flytter katten dx bortover og dy nedover.\n# På skjermen er positiv y nedover og negativ y oppover.\n# Eksempel på en funksjon som flytter 2 ned:\ndef oppdater():\n    if tast(\"ned\"):\n        flytt(0, 2)", "mission": "Få katten til å bevege seg i alle fire retninger.", "todo": ["Behold variablene. Skriv `def oppdater():` nederst, uten innrykk.", "Inni funksjonen (4 mellomrom): bruk `if tast(\"venstre\"):`.", "Inni `if` (8 mellomrom): bruk `flytt()` med negativ `fart` som første verdi og 0 som andre verdi.", "Lag tre nye `if`-sjekker på samme nivå (4 mellomrom): `\"høyre\"`, `\"opp\"` og `\"ned\"`.", "Bruk `fart` for høyre, `-fart` for venstre; for opp og ned er første verdi 0 og andre verdi henholdsvis `-fart` og `fart`.", "Kjør Python og trykk på spillvinduet. Test alle fire piltastene."], "sketch": "def oppdater():\n    if ...:\n        # Flytt til venstre\n    if ...:\n        # Flytt til høyre\n    if ...:\n        # Flytt opp\n    if ...:\n        # Flytt ned", "result": "Katten beveger seg med piltastene og stopper ved kanten. Mynten gir ikke poeng ennå.", "solution": "spiller_farge = \"orange\"\nbakgrunn_farge = \"lightblue\"\nfart = 5\n\ndef oppdater():\n    if tast(\"venstre\"):\n        flytt(-fart, 0)\n    if tast(\"høyre\"):\n        flytt(fart, 0)\n    if tast(\"opp\"):\n        flytt(0, -fart)\n    if tast(\"ned\"):\n        flytt(0, fart)\n"}, {"title": "Samle mynter og få poeng", "before": "# += øker verdien som allerede ligger i variabelen\nantall = 2\nantall += 1  # antall er nå 3\n# global gjør at funksjonen kan endre en variabel utenfor den.\n# treffer_mynt() er sann når katten treffer mynten.\n# ny_mynt() flytter mynten til et tilfeldig sted.", "mission": "Få ett poeng hver gang katten treffer en mynt.", "todo": ["Lag `poeng = 0` sammen med variablene øverst, før funksjonen.", "Skriv `global poeng` som første linje inni `oppdater()` (4 mellomrom).", "Etter de fire tast-sjekkene, men fortsatt inni funksjonen (4 mellomrom): lag en `if` med `treffer_mynt()` som vilkår.", "Inni denne `if` (8 mellomrom): bruk `+=` til å øke `poeng` med 1.", "På neste linje med samme innrykk: bruk `ny_mynt()` slik at mynten flyttes. Poengsummen vises automatisk."], "sketch": "def oppdater():\n    global poeng\n    # Behold de fire tast-sjekkene\n    if ...:\n        # Øk poengsummen\n        # Flytt mynten", "result": "Poeng: 0 → 1 → 2. Mynten flytter seg når katten treffer den.", "solution": "spiller_farge = \"orange\"\nbakgrunn_farge = \"lightblue\"\nfart = 5\npoeng = 0\n\ndef oppdater():\n    global poeng\n    if tast(\"venstre\"):\n        flytt(-fart, 0)\n    if tast(\"høyre\"):\n        flytt(fart, 0)\n    if tast(\"opp\"):\n        flytt(0, -fart)\n    if tast(\"ned\"):\n        flytt(0, fart)\n\n    if treffer_mynt():\n        poeng += 1\n        ny_mynt()\n"}, {"title": "Unngå de røde hindringene", "before": "# -= trekker fra en verdi\nliv = 3\nliv -= 1  # liv er nå 2\n# treffer_hindring() er sann når katten får ny kontakt\n# med en rød hindring (ikke for hver bilderamme).", "mission": "Trekk ett poeng når katten treffer en rød hindring.", "todo": ["Behold koden fra trinn 3.", "Inni `oppdater()` (4 mellomrom), rett før `if`-sjekken for mynten: lag en ny `if` med `treffer_hindring()` som vilkår.", "Inni denne `if` (8 mellomrom): bruk `-=` for å trekke 1 fra `poeng`.", "Behold myntsjekken på samme innrykksnivå som hindringssjekken.", "Kjør og test at poeng øker ved mynt og synker ved ny kontakt med en hindring."], "sketch": "def oppdater():\n    global poeng\n    # Behold styringen\n    if ...:  # Hindring\n        # Trekk fra poeng\n    if ...:  # Mynt\n        # Øk poeng og flytt mynten", "result": "Poeng: 2 → 1 når katten treffer en hindring. Poeng kan foreløpig bli negative.", "solution": "spiller_farge = \"orange\"\nbakgrunn_farge = \"lightblue\"\nfart = 5\npoeng = 0\n\ndef oppdater():\n    global poeng\n    if tast(\"venstre\"):\n        flytt(-fart, 0)\n    if tast(\"høyre\"):\n        flytt(fart, 0)\n    if tast(\"opp\"):\n        flytt(0, -fart)\n    if tast(\"ned\"):\n        flytt(0, fart)\n\n    if treffer_hindring():\n        poeng -= 1\n\n    if treffer_mynt():\n        poeng += 1\n        ny_mynt()\n"}, {"title": "Vinn eller tap", "before": "# < betyr mindre enn, >= betyr større enn eller lik.\n# avslutt(\"melding\") stopper spillet og viser meldingen.\n# return avslutter funksjonen med én gang.\n# Eksempel på en kodeskisse (ikke ferdig spill):\n# if liv < 1:\n#     avslutt(\"Ingen liv igjen!\")\n#     return", "mission": "Vinn med minst 10 poeng. Tap hvis poengene blir negative.", "todo": ["Behold koden fra trinn 4.", "Inni hindringssjekken, rett etter at du trekker fra poeng (8 mellomrom): lag en ny `if` som sjekker om `poeng` er mindre enn 0.", "Inni den nye `if` (12 mellomrom): kall `avslutt(\"Du tapte!\")`. Skriv `return` på neste linje med samme innrykk, slik at katten ikke kan samle en mynt etter tap.", "Nederst i `oppdater()`, etter myntsjekken (4 mellomrom): lag en `if` som sjekker om `poeng` er større enn eller lik 10 (`>=`).", "Inni denne `if` (8 mellomrom): kall `avslutt(\"Du vant!\")`.", "Test både seier og tap."], "sketch": "def oppdater():\n    global poeng\n    # Behold styringen\n    if ...:  # Hindring\n        # Trekk fra poeng\n        if ...:  # Tap?\n            # Vis tap\n            return\n    if ...:  # Mynt\n        # Behold myntkoden\n    if ...:  # Seier?\n        # Vis seier", "result": "Du vant! ved 10 poeng eller mer. Du tapte! ved negative poeng.", "solution": "spiller_farge = \"orange\"\nbakgrunn_farge = \"lightblue\"\nfart = 5\npoeng = 0\n\ndef oppdater():\n    global poeng\n    if tast(\"venstre\"):\n        flytt(-fart, 0)\n    if tast(\"høyre\"):\n        flytt(fart, 0)\n    if tast(\"opp\"):\n        flytt(0, -fart)\n    if tast(\"ned\"):\n        flytt(0, fart)\n\n    if treffer_hindring():\n        poeng -= 1\n        if poeng < 0:\n            avslutt(\"Du tapte!\")\n            return\n\n    if treffer_mynt():\n        poeng += 1\n        ny_mynt()\n\n    if poeng >= 10:\n        avslutt(\"Du vant!\")\n"}, {"title": "Legg til tid og gjør spillet ditt eget", "before": "# spilletid er antall sekunder spillet skal vare.\n# tid_igjen() gir antall sekunder som er igjen.\n# <= betyr mindre enn eller lik.\n# Eksempel på en kodeskisse:\n# if tid_igjen() <= 0:\n#     avslutt(\"Tiden er ute!\")\n#     return", "mission": "Gi spilleren 60 sekunder til å samle 10 poeng.", "todo": ["Legg til `spilletid = 60` sammen med variablene øverst. Da vises tiden i spillvinduet.", "Rett etter `global poeng` (4 mellomrom): lag en `if` som sjekker om `tid_igjen()` er mindre enn eller lik 0.", "Inni `if` (8 mellomrom): bruk `avslutt(\"Tiden er ute!\")` og deretter `return`.", "Behold resten av koden. Test gjerne med `spilletid = 5` først. Sett verdien tilbake til 60 etterpå.", "Prøv å endre fart, farger eller antall poeng som kreves for seier."], "sketch": "def oppdater():\n    global poeng\n    if ...:  # Er tiden ute?\n        # Vis melding\n        return\n    # Behold resten av spillkoden", "result": "Tid: 60 s → 0 s. Tiden er ute! hvis du ikke har vunnet eller tapt før det.", "solution": "spiller_farge = \"orange\"\nbakgrunn_farge = \"lightblue\"\nfart = 5\npoeng = 0\nspilletid = 60\n\ndef oppdater():\n    global poeng\n    if tid_igjen() <= 0:\n        avslutt(\"Tiden er ute!\")\n        return\n\n    if tast(\"venstre\"):\n        flytt(-fart, 0)\n    if tast(\"høyre\"):\n        flytt(fart, 0)\n    if tast(\"opp\"):\n        flytt(0, -fart)\n    if tast(\"ned\"):\n        flytt(0, fart)\n\n    if treffer_hindring():\n        poeng -= 1\n        if poeng < 0:\n            avslutt(\"Du tapte!\")\n            return\n\n    if treffer_mynt():\n        poeng += 1\n        ny_mynt()\n\n    if poeng >= 10:\n        avslutt(\"Du vant!\")\n", "extra": "Prøv 2 poeng per mynt, 15 poeng for seier eller en annen fart og tidsgrense. Endre én ting om gangen og test."}];
+const workerSource="let py;\nlet busy=false;\nconst shim=\"import json as _json\\nimport math as _math\\nimport random as _random\\nspiller_farge = \\\"orange\\\"\\nbakgrunn_farge = \\\"lightblue\\\"\\nfart = 5\\npoeng = 0\\nspilletid = None\\n_ramme = {}\\n_resultat = None\\n_mynt_tatt = False\\n_kontakt = False\\n\\ndef tast(navn):\\n    return navn in _ramme[\\\"taster\\\"]\\n\\ndef flytt(dx, dy):\\n    _ramme[\\\"x\\\"] = max(0, min(760, _ramme[\\\"x\\\"] + dx))\\n    _ramme[\\\"y\\\"] = max(0, min(460, _ramme[\\\"y\\\"] + dy))\\n\\ndef treffer_mynt():\\n    return _math.hypot(_ramme[\\\"x\\\"] + 20 - _ramme[\\\"mx\\\"], _ramme[\\\"y\\\"] + 20 - _ramme[\\\"my\\\"]) < 33\\n\\ndef ny_mynt():\\n    global _mynt_tatt\\n    _ramme[\\\"mx\\\"] = _random.randint(20, 780)\\n    _ramme[\\\"my\\\"] = _random.randint(60, 480)\\n    _mynt_tatt = True\\n\\ndef treffer_hindring():\\n    global _kontakt\\n    x, y = _ramme[\\\"x\\\"], _ramme[\\\"y\\\"]\\n    treff = any(x < h[0] + 40 and x + 40 > h[0] and y < h[1] + 40 and y + 40 > h[1] for h in _ramme[\\\"hindringer\\\"])\\n    ny = treff and not _kontakt\\n    _kontakt = treff\\n    return ny\\n\\ndef tid_igjen():\\n    if spilletid is None:\\n        return 0\\n    return max(0, _math.ceil(spilletid - _ramme.get(\\\"sekunder\\\", 0)))\\n\\ndef avslutt(melding):\\n    global _resultat\\n    _resultat = str(melding)\\n\\ndef _innstillinger():\\n    if not isinstance(spiller_farge, str) or not isinstance(bakgrunn_farge, str):\\n        raise ValueError(\\\"Farger må være tekst i anførselstegn.\\\")\\n    if spilletid is not None and (not isinstance(spilletid, (int, float)) or not _math.isfinite(spilletid) or spilletid <= 0):\\n        raise ValueError(\\\"spilletid må være et positivt tall.\\\")\\n    return _json.dumps({\\\"spiller_farge\\\": spiller_farge, \\\"bakgrunn_farge\\\": bakgrunn_farge, \\\"poeng\\\": poeng, \\\"tid\\\": spilletid}, allow_nan=False)\\n\\ndef _steg(data):\\n    global _ramme, _mynt_tatt\\n    _ramme = _json.loads(data)\\n    _mynt_tatt = False\\n    if callable(globals().get(\\\"oppdater\\\")):\\n        oppdater()\\n    return _json.dumps({\\\"x\\\": _ramme[\\\"x\\\"], \\\"y\\\": _ramme[\\\"y\\\"], \\\"mx\\\": _ramme[\\\"mx\\\"], \\\"my\\\": _ramme[\\\"my\\\"], \\\"poeng\\\": poeng, \\\"tid\\\": tid_igjen() if spilletid is not None else None, \\\"resultat\\\": _resultat, \\\"mynt\\\": _mynt_tatt}, allow_nan=False)\\n\";\nfunction fail(e){postMessage({type:'error',message:String(e)});}\nonmessage=async ({data:m})=>{\n  if(busy)return;busy=true;\n  try{\n    if(m.type==='start'){\n      importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');\n      py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/',stdout:s=>postMessage({type:'print',text:s}),stderr:s=>postMessage({type:'print',text:s})});\n      py.runPython(shim);\n      py.globals.set('_elevkode',m.code);\n      py.runPython('exec(compile(_elevkode, \"<elevkode>\", \"exec\"))');\n      postMessage({type:'ready',settings:JSON.parse(py.runPython('_innstillinger()'))});\n    }else if(m.type==='tick'){\n      py.globals.set('_ramme_json',JSON.stringify(m.frame));\n      postMessage({type:'frame',frame:JSON.parse(py.runPython('_steg(_ramme_json)'))});\n    }\n  }catch(e){fail(e);}finally{busy=false;}\n};";
+const $=id=>document.getElementById(id);
+const canvas=$('game'), ctx=canvas.getContext('2d'), editor=$('editor'),status=$('status');
+const keys=new Set();
+let settings={spiller_farge:'orange',bakgrunn_farge:'lightblue'},player={x:100,y:100,size:40},coin={x:400,y:250,radius:13},score=0,timeLeft=null,obstacles=[];
+let worker=null,workerUrl=null,active=false,pending=false,watchdog=null,epoch=0,startTime=0,lastTick=0,stepIndex=0;
+function storageGet(k){try{return localStorage.getItem(k)}catch{return null}}
+function storageSet(k,v){try{localStorage.setItem(k,v)}catch{}}
+function resetScene(){player={x:100,y:100,size:40};coin={x:400,y:250,radius:13};score=0;timeLeft=null;obstacles=[{x:180,y:150,size:40,dx:2,dy:0},{x:350,y:300,size:40,dx:0,dy:2},{x:500,y:180,size:40,dx:-3,dy:0}];draw()}
+  function draw() {
+    ctx.fillStyle = settings.bakgrunn_farge;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+   // Tegn røde hindringer
+ctx.fillStyle = "red";
+
+obstacles.forEach(obstacle => {
+  ctx.fillRect(
+    obstacle.x,
+    obstacle.y,
+    obstacle.size,
+    obstacle.size
+  );
+});
+    
+// Kattens hode og ører
+const x = player.x;
+const y = player.y;
+const s = player.size;
+
+ctx.fillStyle = settings.spiller_farge;
+
+// Venstre øre
+ctx.beginPath();
+ctx.moveTo(x + 5, y + 15);
+ctx.lineTo(x + 5, y);
+ctx.lineTo(x + 19, y + 10);
+ctx.fill();
+
+// Høyre øre
+ctx.beginPath();
+ctx.moveTo(x + s - 5, y + 15);
+ctx.lineTo(x + s - 5, y);
+ctx.lineTo(x + s - 19, y + 10);
+ctx.fill();
+
+// Hodet
+ctx.beginPath();
+ctx.arc(x + s / 2, y + 23, 17, 0, Math.PI * 2);
+ctx.fill();
+
+// Øyne
+ctx.fillStyle = "white";
+ctx.beginPath();
+ctx.arc(x + 14, y + 20, 4, 0, Math.PI * 2);
+ctx.arc(x + 26, y + 20, 4, 0, Math.PI * 2);
+ctx.fill();
+
+ctx.fillStyle = "black";
+ctx.beginPath();
+ctx.arc(x + 14, y + 20, 2, 0, Math.PI * 2);
+ctx.arc(x + 26, y + 20, 2, 0, Math.PI * 2);
+ctx.fill();
+
+// Nese
+ctx.fillStyle = "pink";
+ctx.beginPath();
+ctx.arc(x + 20, y + 29, 3, 0, Math.PI * 2);
+ctx.fill();
+
+// Værhår
+ctx.strokeStyle = "black";
+ctx.lineWidth = 1;
+ctx.beginPath();
+ctx.moveTo(x + 15, y + 30);
+ctx.lineTo(x, y + 27);
+ctx.moveTo(x + 15, y + 33);
+ctx.lineTo(x, y + 36);
+ctx.moveTo(x + 25, y + 30);
+ctx.lineTo(x + 40, y + 27);
+ctx.moveTo(x + 25, y + 33);
+ctx.lineTo(x + 40, y + 36);
+ctx.stroke();
+
+
+   // Gullmynt med mørk kant
+ctx.fillStyle = "#FFD700";
+ctx.strokeStyle = "#B8860B";
+ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.arc(coin.x, coin.y, coin.radius, 0, Math.PI * 2);
+ctx.fill();
+ctx.stroke();
+
+// Lys glans på mynten
+ctx.fillStyle = "#FFF4A3";
+ctx.beginPath();
+ctx.arc(
+  coin.x - coin.radius * 0.3,
+  coin.y - coin.radius * 0.3,
+  coin.radius * 0.25,
+  0,
+  Math.PI * 2
+);
+ctx.fill();
+
+// Kronetegn i midten
+ctx.fillStyle = "#8B6508";
+ctx.font = "bold 13px Arial";
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+ctx.fillText("kr", coin.x, coin.y + 2);
+
+// Tilbakestill tekstjusteringen
+ctx.textAlign = "left";
+ctx.textBaseline = "alphabetic";
+
+    ctx.fillStyle = "#243047";
+    ctx.font = "bold 30px Arial";
+    ctx.fillStyle = score < 0 ? "#b42332" : "#243047";
+    ctx.fillText("Poeng: " + score, 20, 40);
+    if (timeLeft !== null) ctx.fillText("Tid: " + timeLeft + " s", canvas.width - 180, 40);
+  }
+
+
+function renderStep(i){stepIndex=Math.max(0,Math.min(steps.length-1,i));const s=steps[stepIndex];$('step').value=String(stepIndex);$('count').textContent=`Trinn ${stepIndex+1} av ${steps.length}`;for(const k of ['title','before','mission','solution'])$(k).textContent=s[k];$('expected').textContent=s.result;$('todo').replaceChildren();for(const text of s.todo){const li=document.createElement('li');text.split('`').forEach((part,j)=>{if(j%2){const c=document.createElement('code');c.textContent=part;li.append(c)}else li.append(document.createTextNode(part))});$('todo').append(li)}$('sketchbox').hidden=!s.sketch;$('sketch').textContent=s.sketch||'';$('extrabox').hidden=!s.extra;$('extra').textContent=s.extra||'';$('solutionbox').open=false;$('extrabox').open=false;$('prev').disabled=stepIndex===0;$('next').disabled=stepIndex===steps.length-1;storageSet('pv-cat-build-step',String(stepIndex))}
+steps.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${s.title}`;$('step').append(o)});$('step').onchange=()=>renderStep(Number($('step').value));$('prev').onclick=()=>renderStep(stepIndex-1);$('next').onclick=()=>renderStep(stepIndex+1);
+function syncEditor(){const count=editor.value.split('\n').length;const n=Math.max(count,Math.ceil(editor.clientHeight/22)+1);$('nums').textContent=Array.from({length:n},(_,i)=>i+1).join('\n');$('nums').scrollTop=editor.scrollTop;storageSet('pv-cat-build-code',editor.value)}
+editor.value=storageGet('pv-cat-build-code')??editor.value;editor.addEventListener('input',syncEditor);editor.addEventListener('scroll',()=>{$('nums').scrollTop=editor.scrollTop});new ResizeObserver(syncEditor).observe(editor);
+editor.addEventListener('keydown',e=>{const a=editor.selectionStart,b=editor.selectionEnd,line=editor.value.slice(0,a).split('\n').pop();if(e.key==='Enter'){e.preventDefault();const indent=line.match(/^ */)[0];editor.setRangeText('\n'+indent+(line.trimEnd().endsWith(':')?'    ':''),a,b,'end');syncEditor()}else if(e.key==='Tab'){e.preventDefault();if(e.shiftKey){const n=Math.min(4,line.match(/^ */)[0].length);const start=a-line.length;editor.setRangeText('',start,start+n,'preserve')}else editor.setRangeText('    ',a,b,'end');syncEditor()}});
+$('save').onclick=()=>{const u=URL.createObjectURL(new Blob([editor.value],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='mitt-kattespill.py';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('clear').onclick=()=>{if(confirm('Vil du tømme koden din?')){editor.value='# Mitt kattespill';syncEditor();editor.focus()}};
+function stop(message){epoch++;active=false;pending=false;keys.clear();clearTimeout(watchdog);if(worker)worker.terminate();if(workerUrl)URL.revokeObjectURL(workerUrl);worker=null;workerUrl=null;$('run').disabled=false;if(message)status.textContent=message;}
+function error(message){stop('Python stoppet. Se feilhjelpen.');PVErrors.show($('errors'),message,editor)}
+function arm(ms){clearTimeout(watchdog);watchdog=setTimeout(()=>error('TimeoutError: Python-motoren eller programmet brukte for lang tid.'),ms)}
+function start(){stop();PVErrors.clear($('errors'));$('resultmsg').hidden=true;$('output').textContent='';resetScene();settings={spiller_farge:'orange',bakgrunn_farge:'lightblue'};draw();$('run').disabled=true;status.textContent='Laster Python og starter spillet …';const my=epoch;try{workerUrl=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));worker=new Worker(workerUrl);worker.onerror=e=>{if(my===epoch)error(e.message||'Python-motoren kunne ikke lastes.')};worker.onmessage=({data:m})=>{if(my!==epoch)return;if(m.type==='print'){$('output').textContent=($('output').textContent+m.text+'\n').slice(-16000);return}clearTimeout(watchdog);if(m.type==='error'){error(m.message);return}if(m.type==='ready'){if(!CSS.supports('color',m.settings.spiller_farge)||!CSS.supports('color',m.settings.bakgrunn_farge)){error('Ukjent farge: bruk en gyldig farge i anførselstegn.');return}settings=m.settings;score=m.settings.poeng;timeLeft=m.settings.tid;startTime=performance.now();lastTick=0;active=true;pending=false;$('run').disabled=false;status.textContent='Spillet kjører!';draw();canvas.focus({preventScroll:true});return}if(m.type==='frame'){pending=false;const f=m.frame;player.x=f.x;player.y=f.y;coin.x=f.mx;coin.y=f.my;score=f.poeng;timeLeft=f.tid;draw();if(f.resultat!==null){const r=$('resultmsg');r.textContent=f.resultat+' • Poeng: '+score;r.className='resultmsg '+(/vant/i.test(f.resultat)?'win':/tapte/i.test(f.resultat)?'loss':'');r.hidden=false;stop(f.resultat)}}};worker.postMessage({type:'start',code:editor.value});arm(90000)}catch(e){error(String(e))}}
+function animate(t){if(active&&!pending&&t-lastTick>=33){lastTick=t;for(const h of obstacles){h.x+=h.dx*2;h.y+=h.dy*2;if(h.x<=0||h.x>=760){h.x=Math.max(0,Math.min(760,h.x));h.dx*=-1}if(h.y<=0||h.y>=460){h.y=Math.max(0,Math.min(460,h.y));h.dy*=-1}}pending=true;worker.postMessage({type:'tick',frame:{x:player.x,y:player.y,mx:coin.x,my:coin.y,hindringer:obstacles.map(h=>[h.x,h.y]),taster:[...keys],sekunder:Math.max(0,(t-startTime)/1000)}});arm(3000)}requestAnimationFrame(animate)}
+const keymap={ArrowLeft:'venstre',ArrowRight:'høyre',ArrowUp:'opp',ArrowDown:'ned'};
+document.addEventListener('keydown',e=>{if(active&&keymap[e.key]&&document.activeElement===canvas){keys.add(keymap[e.key]);e.preventDefault()}});document.addEventListener('keyup',e=>keys.delete(keymap[e.key]));canvas.addEventListener('blur',()=>keys.clear());window.addEventListener('blur',()=>keys.clear());document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys.delete(b.dataset.key));b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();keys.add(b.dataset.key)}});b.addEventListener('keyup',()=>keys.delete(b.dataset.key));b.addEventListener('blur',()=>keys.delete(b.dataset.key))});$('run').onclick=start;$('stop').onclick=()=>stop('Spillet er stoppet.');
+renderStep(Number(storageGet('pv-cat-build-step'))||0);syncEditor();resetScene();requestAnimationFrame(animate);
+</script></body></html>

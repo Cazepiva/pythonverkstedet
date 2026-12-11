@@ -699,8 +699,19 @@ body{padding-left:232px!important}
   @media (forced-colors:active) { .pv-editor-surface textarea {color:CanvasText !important; -webkit-text-fill-color:CanvasText !important; background:Canvas !important;} .pv-editor-syntax {visibility:hidden;} }
   #pv-python-editor-surface {height:340px; min-height:230px; resize:vertical;}
 </style>
+<style id="pv-editor-height-fix">
+.python-editor-wrap{position:relative;grid-template-rows:auto;align-items:start}
+#editor #line-numbers{position:absolute;top:0;bottom:0;left:0;width:3.2rem;height:auto;min-height:0;box-sizing:border-box;margin:0;border-radius:0;font:16px/1.5 monospace;padding:12px 8px 12px 0;overflow:hidden;}
+#pv-python-editor-surface{grid-column:2;min-width:0;height:340px;min-height:230px;max-height:none;resize:vertical;align-self:start}
+#pv-python-editor-surface #python-code,#pv-python-editor-surface #pv-editor-syntax{min-height:0!important;max-height:none!important;height:100%!important;line-height:24px!important;}
+</style>
+<style id="pv-turtle-submenu">
+#pv-shared-nav .pv-turtle-group{display:flex;flex-direction:column;gap:2px;}
+#pv-shared-nav .pv-turtle-child{margin-left:12px!important;padding:8px 10px!important;font-size:13px!important;font-weight:650!important;background:#f5f8fd!important;}
+#pv-shared-nav .pv-turtle-child[aria-current="page"]{background:#dbe9ff!important;}
+</style>
 </head>
-<body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html">🏠 Forside</a><a href="laer-python.html" aria-current="page">📘 Lær Python</a><a href="turtle.html">🐢 Lær Turtle</a><a href="turtle-eventyr.html">🗺️ Turtle på eventyr</a><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html">1 · 🐱 Kattespill</a><a href="skilpaddelop.html">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav>
+<body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html">🏠 Forside</a><a href="laer-python.html" aria-current="page">📘 Lær Python</a><div class="pv-turtle-group"><a href="turtle.html">🐢 Lær Turtle</a><a class="pv-turtle-child" href="turtle-eventyr.html">↳ 🗺️ Turtle på eventyr</a></div><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html">1 · 🐱 Kattespill</a><a href="skilpaddelop.html">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav>
 <header>
 <h1>🐍 Pythonverkstedet</h1>
 <p>Lær Python i ditt eget tempo – og bruk kunnskapen til å lage spill.</p>
@@ -2157,6 +2168,509 @@ body{padding-left:232px!important}
       "code": "avstand = 4\n# <= betyr mindre enn eller lik.\nif avstand <= 5:\n    print(\"Nær\")\n# else brukes når avstanden er større enn grensen.\nelse:\n    print(\"Langt unna\")"
     },
     "extra": "Prøv punkter som er lenger fra hverandre enn 5."
+  },
+  {
+    "topic": "Matte: geometri",
+    "title": "1. Rektangel med input",
+    "description": "Spør om lengde og bredde i cm. Vis areal og omkrets. Test med 8 og 5.",
+    "start": "",
+    "hint": "Bruk float(input(...)) for begge sidene.",
+    "solution": "lengde = float(input(\"Lengde i cm: \"))\nbredde = float(input(\"Bredde i cm: \"))\nareal = lengde * bredde\nomkrets = 2 * (lengde + bredde)\nprint(\"Areal:\", areal, \"cm²\")\nprint(\"Omkrets:\", omkrets, \"cm\")",
+    "expected": "Areal: 40.0 cm²\nOmkrets: 26.0 cm",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Bruk float(input(...)) for begge sidene.",
+      "Gang lengde med bredde og lagre i areal.",
+      "Regn omkrets = 2 * (lengde + bredde).",
+      "Skriv ut begge svarene med enhet."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# * betyr gange. / betyr deling.\nlengde = 7\nbredde = 3\n# Areal av rektangel: lengde ganger bredde.\nprint(lengde * bredde)\n# Omkrets: summen av alle fire sider.\nprint(2 * (lengde + bredde))"
+    },
+    "extra": "Test med desimaltall."
+  },
+  {
+    "topic": "Matte: geometri",
+    "title": "2. Rettvinklet trekant",
+    "description": "Spør om de to katetene og hypotenusen. Regn ut areal og omkrets. Test med 3, 4 og 5.",
+    "start": "",
+    "hint": "Bruk float(input(...)) for katet_1, katet_2 og hypotenus.",
+    "solution": "katet_1 = float(input(\"Katet 1: \"))\nkatet_2 = float(input(\"Katet 2: \"))\nhypotenus = float(input(\"Hypotenus: \"))\nareal = katet_1 * katet_2 / 2\nomkrets = katet_1 + katet_2 + hypotenus\nprint(\"Areal:\", areal, \"cm²\")\nprint(\"Omkrets:\", omkrets, \"cm\")",
+    "expected": "Areal: 6.0 cm²\nOmkrets: 12.0 cm",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Bruk float(input(...)) for katet_1, katet_2 og hypotenus.",
+      "Gang katetene og del på 2 for å finne arealet.",
+      "Legg sammen alle tre sidene for å finne omkretsen.",
+      "Skriv ut svarene."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# Areal av en rettvinklet trekant:\n# gang katetene og del på 2.\nprint(6 * 8 / 2)\n# Omkrets: legg sammen alle sidene.\nprint(6 + 8 + 10)"
+    },
+    "extra": "Test med 6, 8 og 10."
+  },
+  {
+    "topic": "Matte: geometri",
+    "title": "3. Finn hypotenusen",
+    "description": "Finn hypotenusen når katetene er 5 og 12 cm. Bruk Pytagoras.",
+    "start": "",
+    "hint": "Importer math.",
+    "solution": "import math\nkatet_1 = 5\nkatet_2 = 12\nhypotenus = math.sqrt(katet_1 ** 2 + katet_2 ** 2)\nprint(\"Hypotenus:\", hypotenus, \"cm\")",
+    "expected": "Hypotenus: 13.0 cm",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Importer math.",
+      "Lag variablene katet_1 og katet_2.",
+      "Opphøy begge i to med ** 2, summer og bruk math.sqrt().",
+      "Skriv ut hypotenusen."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "import math\n# ** 2 opphøyer i to.\n# sqrt() finner kvadratroten.\nprint(math.sqrt(3 ** 2 + 4 ** 2))"
+    },
+    "extra": "Regn også ut omkretsen."
+  },
+  {
+    "topic": "Matte: måling",
+    "title": "1. Volum av en boks",
+    "description": "En boks er 30 cm lang, 20 cm bred og 15 cm høy. Finn volumet i cm³ og liter.",
+    "start": "",
+    "hint": "Lag tre variabler for målene.",
+    "solution": "lengde = 30\nbredde = 20\nhoyde = 15\nvolum = lengde * bredde * hoyde\nprint(\"Volum:\", volum, \"cm³\")\nprint(\"Liter:\", volum / 1000)",
+    "expected": "Volum: 9000 cm³\nLiter: 9.0",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag tre variabler for målene.",
+      "Gang de tre målene.",
+      "Del volumet i cm³ på 1000 og skriv ut begge resultatene."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# Volum av en boks: lengde * bredde * høyde.\nvolum = 20 * 10 * 10\n# 1000 cm³ = 1 liter.\nprint(volum / 1000)"
+    },
+    "extra": "Bruk input() for målene."
+  },
+  {
+    "topic": "Matte: måling",
+    "title": "2. Fart og tid",
+    "description": "En syklist kjører 18 km på 45 minutter. Regn ut gjennomsnittsfarten i km/t.",
+    "start": "",
+    "hint": "Lag variablene strekning og minutter.",
+    "solution": "strekning = 18\nminutter = 45\ntimer = minutter / 60\nfart = strekning / timer\nprint(\"Fart:\", fart, \"km/t\")",
+    "expected": "Fart: 24.0 km/t",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag variablene strekning og minutter.",
+      "Del minutter på 60 for å få timer.",
+      "Del strekningen på timer. Skriv ut farten."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# 60 minutter = 1 time.\ntimer = 30 / 60\n# Fart = strekning / tid.\nprint(10 / timer)"
+    },
+    "extra": "Prøv 30 km på 90 minutter."
+  },
+  {
+    "topic": "Matte: måling",
+    "title": "3. Volum av en sylinder",
+    "description": "En sylinder har radius 3 cm og høyde 10 cm. Finn volumet, avrundet til to desimaler.",
+    "start": "",
+    "hint": "Importer math.",
+    "solution": "import math\nradius = 3\nhoyde = 10\ngrunnflate = math.pi * radius ** 2\nvolum = grunnflate * hoyde\nprint(\"Volum:\", round(volum, 2), \"cm³\")",
+    "expected": "Volum: 282.74 cm³",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Importer math.",
+      "Lag variablene radius og hoyde.",
+      "Bruk math.pi * radius ** 2 for grunnflaten.",
+      "Gang grunnflaten med høyden og rund av med round()."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "import math\n# Areal av en sirkel: pi * radius².\ngrunnflate = math.pi * 2 ** 2\n# Volum: grunnflate * høyde.\nprint(round(grunnflate * 5, 2))"
+    },
+    "extra": "Finn volumet når radius dobles."
+  },
+  {
+    "topic": "Matte: prosent",
+    "title": "1. Hvor mye sparer du?",
+    "description": "En jakke koster 1200 kr. Du får 30 % rabatt. Skriv ut hvor mye du sparer og ny pris.",
+    "start": "",
+    "hint": "Lag variablene pris og rabatt.",
+    "solution": "pris = 1200\nrabatt = 30\navslag = pris * rabatt / 100\nnypris = pris - avslag\nprint(\"Du sparer:\", avslag, \"kr\")\nprint(\"Ny pris:\", nypris, \"kr\")",
+    "expected": "Du sparer: 360.0 kr\nNy pris: 840.0 kr",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag variablene pris og rabatt.",
+      "Regn avslaget som pris * rabatt / 100.",
+      "Trekk avslaget fra prisen.",
+      "Skriv ut avslag og ny pris."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# Del prosenttallet på 100 for å få desimaltall.\npris = 500\nrabatt = 20\navslag = pris * rabatt / 100\n# Trekk avslaget fra den gamle prisen.\nprint(pris - avslag)"
+    },
+    "extra": "La brukeren velge pris og rabatt."
+  },
+  {
+    "topic": "Matte: prosent",
+    "title": "2. Prosentvis økning",
+    "description": "En pris stiger fra 400 kr til 460 kr. Finn prosentvis økning.",
+    "start": "",
+    "hint": "Lag variablene gammel og ny.",
+    "solution": "gammel = 400\nny = 460\nendring = (ny - gammel) / gammel * 100\nprint(\"Økning:\", endring, \"%\")",
+    "expected": "Økning: 15.0 %",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag variablene gammel og ny.",
+      "Regn differansen ny - gammel.",
+      "Del differansen på gammel og gang med 100.",
+      "Skriv ut prosenten."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# Prosentvis endring regnes av den gamle verdien.\ngammel = 100\nny = 125\nprint((ny - gammel) / gammel * 100)"
+    },
+    "extra": "Finn prosentvis endring fra 460 til 400."
+  },
+  {
+    "topic": "Matte: prosent",
+    "title": "3. Rabatt med vekstfaktor",
+    "description": "En vare koster 750 kr og settes ned 12 %. Regn ut ny pris med vekstfaktor.",
+    "start": "",
+    "hint": "Lag variablene pris og rabatt.",
+    "solution": "pris = 750\nrabatt = 12\nvekstfaktor = 1 - rabatt / 100\nnypris = pris * vekstfaktor\nprint(\"Ny pris:\", round(nypris, 2), \"kr\")",
+    "expected": "Ny pris: 660.0 kr",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag variablene pris og rabatt.",
+      "Finn vekstfaktor med 1 - rabatt / 100.",
+      "Gang prisen med vekstfaktoren.",
+      "Skriv ut ny pris."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# Ved nedgang trekker vi prosentandelen fra 1.\nvekstfaktor = 1 - 20 / 100\nprint(500 * vekstfaktor)"
+    },
+    "extra": "Bytt til prisøkning på 12 %."
+  },
+  {
+    "topic": "Matte: vekst og renter",
+    "title": "1. Sparing i fem år",
+    "description": "Sett 6000 kr i banken med 10 % årlig rente. Bruk while til å vise saldoen etter hvert av fem år.",
+    "start": "",
+    "hint": "Lag sparebelop = 6000, vekstfaktor = 1.10 og aar = 0.",
+    "solution": "sparebelop = 6000\nvekstfaktor = 1.10\naar = 0\nwhile aar < 5:\n    sparebelop = sparebelop * vekstfaktor\n    aar += 1\n    print(round(sparebelop, 2))",
+    "expected": "6600.0\n7260.0\n7986.0\n8784.6\n9663.06",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag sparebelop = 6000, vekstfaktor = 1.10 og aar = 0.",
+      "Lag while aar < 5:.",
+      "Inni løkken (4 mellomrom): gang sparebelop med vekstfaktor og øk aar med 1.",
+      "Skriv ut avrundet saldo inni løkken."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# while gjentar så lenge betingelsen er sann.\nsaldo = 100\naar = 0\nwhile aar < 2:\n    saldo = saldo * 1.05\n    aar += 1\n    print(round(saldo, 2))"
+    },
+    "extra": "Bruk en for-løkke i stedet."
+  },
+  {
+    "topic": "Matte: vekst og renter",
+    "title": "2. Har du råd til reisen?",
+    "description": "Du sparer 25 000 kr i 7 år med 5 % årlig rente. Reisen koster 35 000 kr. Regn ut saldo og sjekk om du har råd.",
+    "start": "",
+    "hint": "Lag variablene innskudd, rente og aar.",
+    "solution": "innskudd = 25000\nrente = 5\naar = 7\nvekstfaktor = 1 + rente / 100\nsaldo = innskudd * vekstfaktor ** aar\nif saldo >= 35000:\n    print(\"Du har råd!\")\nelse:\n    print(\"Du har ikke råd.\")\nprint(\"Saldo:\", round(saldo, 2), \"kr\")",
+    "expected": "Du har råd!\nSaldo: 35177.51 kr",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag variablene innskudd, rente og aar.",
+      "Finn vekstfaktor med 1 + rente / 100.",
+      "Regn saldo = innskudd * vekstfaktor ** aar.",
+      "Bruk if saldo >= 35000: og else for å vise om du har råd.",
+      "Skriv ut avrundet saldo utenfor if/else."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# Ved 5 % vekst er vekstfaktoren 1,05.\nbelop = 1000\nvekstfaktor = 1 + 5 / 100\n# ** betyr opphøyd i. Her: tre år med vekst.\nprint(round(belop * vekstfaktor ** 3, 2))"
+    },
+    "extra": "Test med 4 % rente."
+  },
+  {
+    "topic": "Matte: vekst og renter",
+    "title": "3. Hvor mange år må du spare?",
+    "description": "Du har 10 000 kr og får 5 % rente i året. Bruk while til å finne antall år før saldoen når minst 15 000 kr.",
+    "start": "",
+    "hint": "Lag saldo = 10000 og aar = 0.",
+    "solution": "saldo = 10000\naar = 0\nwhile saldo < 15000:\n    saldo *= 1.05\n    aar += 1\nprint(\"År:\", aar)\nprint(\"Saldo:\", round(saldo, 2), \"kr\")",
+    "expected": "År: 9\nSaldo: 15513.28 kr",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag saldo = 10000 og aar = 0.",
+      "Lag while saldo < 15000:.",
+      "Inni løkken: gang saldo med 1.05 og øk aar med 1.",
+      "Etter løkken: skriv ut antall år og saldo."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# Løkken stopper når saldo har nådd målet.\nsaldo = 100\naar = 0\nwhile saldo < 120:\n    saldo *= 1.1\n    aar += 1\nprint(aar)"
+    },
+    "extra": "Endre målet til 20 000 kr."
+  },
+  {
+    "topic": "Matte: personlig økonomi",
+    "title": "1. Nettolønn med ett trekk",
+    "description": "Bruttolønnen er 30 000 kr. I denne oppgaven er skatten 25 %. Regn ut skatt og nettolønn.",
+    "start": "",
+    "hint": "Lag bruttolonn og skatteprosent.",
+    "solution": "bruttolonn = 30000\nskatteprosent = 25\nskatt = bruttolonn * skatteprosent / 100\nnettolonn = bruttolonn - skatt\nprint(\"Skatt:\", skatt, \"kr\")\nprint(\"Nettolønn:\", nettolonn, \"kr\")",
+    "expected": "Skatt: 7500.0 kr\nNettolønn: 22500.0 kr",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag bruttolonn og skatteprosent.",
+      "Regn skatt = bruttolonn * skatteprosent / 100.",
+      "Trekk skatten fra bruttolønnen.",
+      "Skriv ut begge beløpene."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# Bruttolønn er lønn før trekk.\nbruttolonn = 20000\n# I denne forenklede modellen trekkes 20 % skatt.\nskatt = bruttolonn * 20 / 100\nnettolonn = bruttolonn - skatt\nprint(nettolonn)"
+    },
+    "extra": "Test med 28 % skatt."
+  },
+  {
+    "topic": "Matte: personlig økonomi",
+    "title": "2. Lønn med flere trekk",
+    "description": "Petrus tjener 45 000 kr. Trekk 1,5 % fagforening og 2 % pensjon fra bruttolønnen. I denne forenklede oppgaven regnes 25 % skatt av beløpet etter disse trekkene. Finn nettolønnen.",
+    "start": "",
+    "hint": "Lag bruttolonn = 45000.",
+    "solution": "bruttolonn = 45000\nfagforening = bruttolonn * 1.5 / 100\npensjon = bruttolonn * 2 / 100\ntrekkgrunnlag = bruttolonn - fagforening - pensjon\nskatt = trekkgrunnlag * 25 / 100\nnettolonn = trekkgrunnlag - skatt\nprint(\"Nettolønn:\", round(nettolonn, 2), \"kr\")",
+    "expected": "Nettolønn: 32568.75 kr",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag bruttolonn = 45000.",
+      "Regn fagforening og pensjon hver for seg av bruttolønnen.",
+      "Trekk begge fra bruttolønnen og kall resultatet trekkgrunnlag.",
+      "Regn skatt som 25 % av trekkgrunnlag.",
+      "Trekk skatten fra trekkgrunnlaget og skriv ut nettolønnen."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# I en forenklet modell trekkes to beløp\n# før skatten regnes ut.\ninntekt = 10000\ntrekkgrunnlag = inntekt - 200 - 100\nskatt = trekkgrunnlag * 0.20\nprint(trekkgrunnlag - skatt)"
+    },
+    "extra": "Gjør bruttolønn og prosenter til input()."
+  },
+  {
+    "topic": "Matte: personlig økonomi",
+    "title": "3. Månedsbudsjett",
+    "description": "Du har 4000 kr. Utgiftene er 1500 kr til mat, 600 kr til transport og 900 kr til fritid. Har du minst 800 kr igjen til sparing?",
+    "start": "",
+    "hint": "Lag variabler for inntekt og hver utgift.",
+    "solution": "inntekt = 4000\nmat = 1500\ntransport = 600\nfritid = 900\nrest = inntekt - (mat + transport + fritid)\nprint(\"Igjen:\", rest, \"kr\")\nif rest >= 800:\n    print(\"Sparemålet er nådd!\")\nelse:\n    print(\"Du må redusere utgiftene.\")",
+    "expected": "Igjen: 1000 kr\nSparemålet er nådd!",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag variabler for inntekt og hver utgift.",
+      "Trekk summen av utgiftene fra inntekten.",
+      "Skriv ut det du har igjen.",
+      "Bruk if og else til å sjekke om rest >= 800."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# >= betyr større enn eller lik.\nrest = 500\nif rest >= 400:\n    print(\"Nok penger\")\nelse:\n    print(\"For lite\")"
+    },
+    "extra": "Øk matutgiftene og test på nytt."
+  },
+  {
+    "topic": "Matte: statistikk og sannsynlighet",
+    "title": "1. Gjennomsnitt og variasjonsbredde",
+    "description": "Temperaturene er 4, 6, 8, 10 og 12 grader. Finn gjennomsnitt og variasjonsbredde.",
+    "start": "",
+    "hint": "Legg tallene i listen temperaturer.",
+    "solution": "temperaturer = [4, 6, 8, 10, 12]\ngjennomsnitt = sum(temperaturer) / len(temperaturer)\nvariasjonsbredde = max(temperaturer) - min(temperaturer)\nprint(\"Gjennomsnitt:\", gjennomsnitt)\nprint(\"Variasjonsbredde:\", variasjonsbredde)",
+    "expected": "Gjennomsnitt: 8.0\nVariasjonsbredde: 8",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Legg tallene i listen temperaturer.",
+      "Del sum(temperaturer) på len(temperaturer).",
+      "Trekk min(temperaturer) fra max(temperaturer).",
+      "Skriv ut begge svarene."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# En liste kan inneholde flere målinger.\ntall = [2, 4, 6]\n# sum() summerer, len() teller verdiene.\nprint(sum(tall) / len(tall))\n# min() og max() finner ytterverdiene.\nprint(min(tall), max(tall))"
+    },
+    "extra": "Legg inn en uvanlig høy temperatur."
+  },
+  {
+    "topic": "Matte: statistikk og sannsynlighet",
+    "title": "2. Median",
+    "description": "Finn medianen i tallene 12, 3, 7, 9 og 5.",
+    "start": "",
+    "hint": "Lag en liste med de fem tallene.",
+    "solution": "tall = [12, 3, 7, 9, 5]\nsortert = sorted(tall)\nmidten = len(sortert) // 2\nprint(\"Median:\", sortert[midten])",
+    "expected": "Median: 7",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag en liste med de fem tallene.",
+      "Bruk sorted(tall) for å lage en sortert liste.",
+      "Bruk len(tall) // 2 for å finne indeksen til det midterste tallet.",
+      "Skriv ut tallet på denne indeksen."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# sorted() sorterer tallene fra minst til størst.\ntall = sorted([8, 2, 5])\n# // er heltallsdivisjon. Indeks starter på 0.\nmidten = len(tall) // 2\nprint(tall[midten])"
+    },
+    "extra": "Hva må endres hvis listen har seks tall?"
+  },
+  {
+    "topic": "Matte: statistikk og sannsynlighet",
+    "title": "3. Simuler terningkast",
+    "description": "Kast en terning 600 ganger i Python. Tell antall seksere og finn prosentandelen. Resultatet vil variere.",
+    "start": "",
+    "hint": "Importer random. Lag seksere = 0.",
+    "solution": "import random\nseksere = 0\nfor kast in range(600):\n    terning = random.randint(1, 6)\n    if terning == 6:\n        seksere += 1\nprint(\"Seksere:\", seksere)\nprint(\"Prosent:\", round(seksere / 600 * 100, 2))",
+    "expected": "Tallet varierer. For eksempel:\nSeksere: 100\nProsent: 16.67",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Importer random. Lag seksere = 0.",
+      "Bruk for kast in range(600):.",
+      "Inni løkken: trekk et tall med random.randint(1, 6).",
+      "Inni if terning == 6: øk seksere med 1.",
+      "Etter løkken: skriv ut seksere og seksere / 600 * 100, avrundet."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "import random\n# randint(1, 6) velger et heltall fra 1 til 6.\nterning = random.randint(1, 6)\nif terning == 6:\n    print(\"Sekser!\")"
+    },
+    "extra": "Øk til 6000 kast."
+  },
+  {
+    "topic": "Matte: funksjoner og mønstre",
+    "title": "1. Verditabell",
+    "description": "Lag en verditabell for y = 3x + 2 når x er 0, 1, 2, 3 og 4.",
+    "start": "",
+    "hint": "Bruk for x in range(5):.",
+    "solution": "for x in range(5):\n    y = 3 * x + 2\n    print(x, y)",
+    "expected": "0 2\n1 5\n2 8\n3 11\n4 14",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Bruk for x in range(5):.",
+      "Inni løkken: regn y = 3 * x + 2.",
+      "Skriv ut x og y inni løkken."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# y = 2x + 1 skrives 2 * x + 1 i Python.\n# range(4) gir x = 0, 1, 2, 3.\nfor x in range(4):\n    y = 2 * x + 1\n    print(x, y)"
+    },
+    "extra": "Lag verditabell for y = x ** 2."
+  },
+  {
+    "topic": "Matte: funksjoner og mønstre",
+    "title": "2. Figurtall",
+    "description": "Figur nummer n består av n² prikker. Skriv ut figurnummer og antall prikker for figur 1 til 5.",
+    "start": "",
+    "hint": "Lag for n in range(1, 6):.",
+    "solution": "for n in range(1, 6):\n    prikker = n ** 2\n    print(n, prikker)",
+    "expected": "1 1\n2 4\n3 9\n4 16\n5 25",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Lag for n in range(1, 6):.",
+      "Inni løkken: regn prikker = n ** 2.",
+      "Skriv ut n og prikker."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# ** 2 betyr opphøyd i to.\nfor n in range(1, 4):\n    print(n, n ** 2)"
+    },
+    "extra": "Finn antall prikker i figur 20."
+  },
+  {
+    "topic": "Matte: funksjoner og mønstre",
+    "title": "3. Sammenlign to mobilabonnement",
+    "description": "A koster 99 kr pluss 10 kr per GB. B koster 149 kr pluss 5 kr per GB. Finn det første hele antallet GB der B er billigere enn A.",
+    "start": "",
+    "hint": "Start gb på 0.",
+    "solution": "gb = 0\nwhile 149 + 5 * gb >= 99 + 10 * gb:\n    gb += 1\nprint(\"GB:\", gb)\nprint(\"A:\", 99 + 10 * gb, \"kr\")\nprint(\"B:\", 149 + 5 * gb, \"kr\")",
+    "expected": "GB: 11\nA: 209 kr\nB: 204 kr",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Start gb på 0.",
+      "Bruk while 149 + 5 * gb >= 99 + 10 * gb:.",
+      "Øk gb med 1 inni løkken.",
+      "Etter løkken: skriv ut gb og de to prisene."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# Sammenlign to uttrykk. Øk x til det første er størst.\nx = 0\nwhile 3 * x <= 10 + x:\n    x += 1\nprint(x)"
+    },
+    "extra": "Finn når abonnementene koster nøyaktig det samme."
+  },
+  {
+    "topic": "Matte: kodeforståelse",
+    "title": "1. Les og forklar et program",
+    "description": "Les startkoden. Forklar med egne ord hva hver linje gjør. Forutsi utskriften når lengde er 9 og bredde er 4, før du kjører. Skriv forklaringen som #-kommentarer.",
+    "start": "lengde = int(input(\"Lengde: \"))\nbredde = int(input(\"Bredde: \"))\nareal = lengde * bredde\nprint(\"Areal:\", areal, \"cm²\")",
+    "hint": "Last inn startkoden.",
+    "solution": "# input spør om lengde. int gjør svaret til et heltall.\nlengde = int(input(\"Lengde: \"))\n# Det samme skjer for bredden.\nbredde = int(input(\"Bredde: \"))\n# Areal er lengde ganger bredde.\nareal = lengde * bredde\n# Skriver ut areal med enhet.\nprint(\"Areal:\", areal, \"cm²\")",
+    "expected": "Areal: 36 cm²",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Last inn startkoden.",
+      "Forklar hva int(input(...)) gjør.",
+      "Forklar hvordan areal regnes ut, og forutsi svaret.",
+      "Kjør med 9 og 4. Sammenlign med det du trodde."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# input() gir tekst. float() gjør tekst om til tall.\nlengde = float(input(\"Lengde: \"))\n# Variabelnavn skiller mellom store og små bokstaver.\nprint(lengde * 2)"
+    },
+    "extra": "Forklar hvorfor float() er nyttig her."
+  },
+  {
+    "topic": "Matte: kodeforståelse",
+    "title": "2. Finn to feil",
+    "description": "Programmet i startkoden inneholder to feil. Rett begge og forklar hva som var galt. Test med 6 og 2.5.",
+    "start": "lengde = float(input(\"Lengde: \"))\nbredde = input(\"Bredde: \")\nareal = Lengde * bredde\nomkrets = 2 * (lengde + bredde)\nprint(\"Areal:\", areal, \"cm²\")\nprint(\"Omkrets:\", omkrets, \"cm\")",
+    "hint": "Last inn startkoden og les den.",
+    "solution": "lengde = float(input(\"Lengde: \"))\n# float gjør bredde om fra tekst til tall.\nbredde = float(input(\"Bredde: \"))\n# lengde må skrives med liten l, som over.\nareal = lengde * bredde\nomkrets = 2 * (lengde + bredde)\nprint(\"Areal:\", areal, \"cm²\")\nprint(\"Omkrets:\", omkrets, \"cm\")",
+    "expected": "Areal: 15.0 cm²\nOmkrets: 17.0 cm",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Last inn startkoden og les den.",
+      "Se etter om begge svar fra input() blir gjort om til tall.",
+      "Sjekk om alle variabelnavn er skrevet likt.",
+      "Rett feilene, forklar dem med kommentarer og test programmet."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# input() gir tekst. float() gjør tekst om til tall.\nlengde = float(input(\"Lengde: \"))\n# Variabelnavn skiller mellom store og små bokstaver.\nprint(lengde * 2)"
+    },
+    "extra": "Test også med hele tall."
+  },
+  {
+    "topic": "Matte: kodeforståelse",
+    "title": "3. Forklar en spareløkke",
+    "description": "Les startkoden uten å kjøre. Hva betyr vekstfaktor? Hvor mange ganger gjentas løkken, og hva blir siste saldo? Skriv forklaringer som #-kommentarer og test etterpå.",
+    "start": "saldo = 2000\nvekstfaktor = 1.05\naar = 0\nwhile aar < 3:\n    saldo *= vekstfaktor\n    aar += 1\n    print(round(saldo, 2))",
+    "hint": "Last inn startkoden.",
+    "solution": "# Startbeløp og vekstfaktor for 5 % rente.\nsaldo = 2000\nvekstfaktor = 1.05\naar = 0\n# Løkken gjentas tre ganger, mens aar er 0, 1 og 2.\nwhile aar < 3:\n    # Legg til 5 % rente hvert år.\n    saldo *= vekstfaktor\n    aar += 1\n    # Skriv ut saldo etter hvert år.\n    print(round(saldo, 2))",
+    "expected": "2100.0\n2205.0\n2315.25",
+    "before": "Les kommentarene i kodeeksempelet før du starter.",
+    "steps": [
+      "Last inn startkoden.",
+      "Forklar hvorfor 1.05 betyr 5 % vekst.",
+      "Forklar while-betingelsen og hvorfor aar må økes.",
+      "Regn ut hva programmet skriver ut, og kjør for å sjekke."
+    ],
+    "mini": {
+      "explain": "Se hvordan regningen utføres i Python.",
+      "code": "# Telleren øker én gang per runde.\nrunde = 0\nwhile runde < 2:\n    runde += 1\n    print(runde)"
+    },
+    "extra": "Forklar forskjellen hvis print() flyttes ut av løkken."
   }
 ];
 
@@ -2303,6 +2817,62 @@ body{padding-left:232px!important}
     "intro": "I spill må vi finne hvor langt det er mellom to punkter. Først finner vi dx = x2 - x1 og dy = y2 - y1. Deretter regner vi math.sqrt(dx**2 + dy**2). Det er Pytagoras brukt på koordinater.",
     "example": "# Importer math for å bruke sqrt().\nimport math\n# dx er forskjellen i x-retning (x2 - x1).\ndx = 3\n# dy er forskjellen i y-retning (y2 - y1).\ndy = 4\n# Pytagoras gir avstanden mellom punktene.\navstand = math.sqrt(dx**2 + dy**2)\nprint(\"Avstand:\", avstand)",
     "tryText": "Bytt dx og dy til 6 og 8. Hva blir avstanden?"
+  },
+  {
+    "topic": "Matte: geometri",
+    "title": "Matematikk 5 – areal, omkrets og Pytagoras",
+    "intro": "Se kodeeksempelet. Kommentarene forklarer regningen og Python-kommandoene.",
+    "example": "# * betyr gange. / betyr deling.\nlengde = 7\nbredde = 3\n# Areal av rektangel: lengde ganger bredde.\nprint(lengde * bredde)\n# Omkrets: summen av alle fire sider.\nprint(2 * (lengde + bredde))",
+    "tryText": "Hva skjer med arealet hvis bredden dobles?"
+  },
+  {
+    "topic": "Matte: måling",
+    "title": "Matematikk 6 – volum og enheter",
+    "intro": "Se kodeeksempelet. Kommentarene forklarer regningen og Python-kommandoene.",
+    "example": "# Volum av en boks: lengde * bredde * høyde.\nvolum = 20 * 10 * 10\n# 1000 cm³ = 1 liter.\nprint(volum / 1000)",
+    "tryText": "Hvor mange liter er 5000 cm³?"
+  },
+  {
+    "topic": "Matte: prosent",
+    "title": "Matematikk 7 – prosent, rabatt og pris",
+    "intro": "Se kodeeksempelet. Kommentarene forklarer regningen og Python-kommandoene.",
+    "example": "# Del prosenttallet på 100 for å få desimaltall.\npris = 500\nrabatt = 20\navslag = pris * rabatt / 100\n# Trekk avslaget fra den gamle prisen.\nprint(pris - avslag)",
+    "tryText": "Hva blir prisen med 50 prosent rabatt?"
+  },
+  {
+    "topic": "Matte: vekst og renter",
+    "title": "Matematikk 8 – vekstfaktor, sparing og renter",
+    "intro": "Se kodeeksempelet. Kommentarene forklarer regningen og Python-kommandoene.",
+    "example": "# Ved 5 % vekst er vekstfaktoren 1,05.\nbelop = 1000\nvekstfaktor = 1 + 5 / 100\n# ** betyr opphøyd i. Her: tre år med vekst.\nprint(round(belop * vekstfaktor ** 3, 2))",
+    "tryText": "Hvorfor er vekstfaktoren større enn 1?"
+  },
+  {
+    "topic": "Matte: personlig økonomi",
+    "title": "Matematikk 9 – lønn, budsjett og sparing",
+    "intro": "Se kodeeksempelet. Kommentarene forklarer regningen og Python-kommandoene.",
+    "example": "# Bruttolønn er lønn før trekk.\nbruttolonn = 20000\n# I denne forenklede modellen trekkes 20 % skatt.\nskatt = bruttolonn * 20 / 100\nnettolonn = bruttolonn - skatt\nprint(nettolonn)",
+    "tryText": "Hva er forskjellen på brutto- og nettolønn?"
+  },
+  {
+    "topic": "Matte: statistikk og sannsynlighet",
+    "title": "Matematikk 10 – statistikk og sannsynlighet",
+    "intro": "Se kodeeksempelet. Kommentarene forklarer regningen og Python-kommandoene.",
+    "example": "# En liste kan inneholde flere målinger.\ntall = [2, 4, 6]\n# sum() summerer, len() teller verdiene.\nprint(sum(tall) / len(tall))\n# min() og max() finner ytterverdiene.\nprint(min(tall), max(tall))",
+    "tryText": "Hva skjer med gjennomsnittet hvis du legger til 12?"
+  },
+  {
+    "topic": "Matte: funksjoner og mønstre",
+    "title": "Matematikk 11 – funksjoner, verditabeller og mønstre",
+    "intro": "Se kodeeksempelet. Kommentarene forklarer regningen og Python-kommandoene.",
+    "example": "# y = 2x + 1 skrives 2 * x + 1 i Python.\n# range(4) gir x = 0, 1, 2, 3.\nfor x in range(4):\n    y = 2 * x + 1\n    print(x, y)",
+    "tryText": "Hva skjer når du endrer 2 til 3?"
+  },
+  {
+    "topic": "Matte: kodeforståelse",
+    "title": "Matematikk 12 – les, forklar og rett kode",
+    "intro": "Se kodeeksempelet. Kommentarene forklarer regningen og Python-kommandoene.",
+    "example": "# input() gir tekst. float() gjør tekst om til tall.\nlengde = float(input(\"Lengde: \"))\n# Variabelnavn skiller mellom store og små bokstaver.\nprint(lengde * 2)",
+    "tryText": "Hva skjer hvis du fjerner float()?"
   }
 ];
   const introGoals = {
@@ -2331,11 +2901,16 @@ body{padding-left:232px!important}
     const topicIndex = topicTasks.indexOf(task);
     task.level = task.topic === "Kom i gang" ? 1 : topicIndex === 0 ? 1 : topicIndex === 1 ? 2 : 3;
   });
+  const basicTopics = document.createElement("optgroup");
+  basicTopics.label = "Python og spill";
+  const mathTopics = document.createElement("optgroup");
+  mathTopics.label = "Matematikk – ungdomstrinnet";
+  topicSelect.append(basicTopics, mathTopics);
   lessons.forEach(lesson => {
     const option = document.createElement("option");
     option.value = lesson.topic;
     option.textContent = lesson.title;
-    topicSelect.append(option);
+    (lesson.topic.startsWith("Matte:") ? mathTopics : basicTopics).append(option);
   });
 
   function currentTasks() {
@@ -3433,9 +4008,17 @@ _pv_error_json
 
   function refresh() {
     backdrop.innerHTML = syntaxHtml(editor.value);
+    backdrop.style.setProperty("width", editor.clientWidth + "px", "important");
+    backdrop.style.setProperty("height", editor.clientHeight + "px", "important");
+    const numbers = document.getElementById("line-numbers");
+    if (numbers) {
+      numbers.style.paddingBottom = (12 + editor.offsetHeight - editor.clientHeight) + "px";
+      numbers.scrollTop = editor.scrollTop;
+    }
     backdrop.scrollTop = editor.scrollTop;
     backdrop.scrollLeft = editor.scrollLeft;
   }
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(refresh).observe(editor);
   editor.addEventListener("input", refresh);
   editor.addEventListener("scroll", refresh);
   editor.addEventListener("change", refresh);

@@ -281,8 +281,13 @@ main { max-width:1560px; width:100%; }
   @media (forced-colors:active) { .pv-editor-surface textarea {color:CanvasText !important; -webkit-text-fill-color:CanvasText !important; background:Canvas !important;} .pv-editor-syntax {visibility:hidden;} }
   #pv-turtle-editor-surface { height:360px; min-height:360px; resize:vertical; border:1px solid #cbd5e5; border-radius:10px;}
 </style>
+<style id="pv-turtle-submenu">
+#pv-shared-nav .pv-turtle-group{display:flex;flex-direction:column;gap:2px;}
+#pv-shared-nav .pv-turtle-child{margin-left:12px!important;padding:8px 10px!important;font-size:13px!important;font-weight:650!important;background:#f5f8fd!important;}
+#pv-shared-nav .pv-turtle-child[aria-current="page"]{background:#dbe9ff!important;}
+</style>
 </head>
-<body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html">🏠 Forside</a><a href="laer-python.html">📘 Lær Python</a><a href="turtle.html" aria-current="page">🐢 Lær Turtle</a><a href="turtle-eventyr.html">🗺️ Turtle på eventyr</a><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html">1 · 🐱 Kattespill</a><a href="skilpaddelop.html">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav>
+<body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html">🏠 Forside</a><a href="laer-python.html">📘 Lær Python</a><div class="pv-turtle-group"><a href="turtle.html" aria-current="page">🐢 Lær Turtle</a><a class="pv-turtle-child" href="turtle-eventyr.html">↳ 🗺️ Turtle på eventyr</a></div><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html">1 · 🐱 Kattespill</a><a href="skilpaddelop.html">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav>
 <main>
 <h1>🐢 Turtle-verkstedet</h1>
 <p>Lær Python ved å tegne med en skilpadde! Se hvordan figurene blir til, og eksperimenter med farger og koordinater.</p>

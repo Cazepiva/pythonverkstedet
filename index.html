@@ -434,8 +434,13 @@ body{padding-left:232px!important}
 .pv-syntax-comment { color:#407c45; }
 .pv-syntax-number { color:#8053a1; }
 </style>
+<style id="pv-turtle-submenu">
+#pv-shared-nav .pv-turtle-group{display:flex;flex-direction:column;gap:2px;}
+#pv-shared-nav .pv-turtle-child{margin-left:12px!important;padding:8px 10px!important;font-size:13px!important;font-weight:650!important;background:#f5f8fd!important;}
+#pv-shared-nav .pv-turtle-child[aria-current="page"]{background:#dbe9ff!important;}
+</style>
 </head>
-<body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html" aria-current="page">🏠 Forside</a><a href="laer-python.html">📘 Lær Python</a><a href="turtle.html">🐢 Lær Turtle</a><a href="turtle-eventyr.html">🗺️ Turtle på eventyr</a><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html">1 · 🐱 Kattespill</a><a href="skilpaddelop.html">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav>
+<body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html" aria-current="page">🏠 Forside</a><a href="laer-python.html">📘 Lær Python</a><div class="pv-turtle-group"><a href="turtle.html">🐢 Lær Turtle</a><a class="pv-turtle-child" href="turtle-eventyr.html">↳ 🗺️ Turtle på eventyr</a></div><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html">1 · 🐱 Kattespill</a><a href="skilpaddelop.html">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav>
   <header>
     <h1>🐍 Pythonverkstedet</h1>
     <p>Lær Python i ditt eget tempo – og bruk kunnskapen til å lage spill.</p>
@@ -507,6 +512,7 @@ body{padding-left:232px!important}
 <section class="pv-contact-about" aria-labelledby="pv-contact-heading">
   <h2 id="pv-contact-heading">Om Pythonverkstedet</h2>
   <p>Pythonverkstedet er laget for å gjøre det enklere og morsommere å lære programmering. Her kan elever utforske Python gjennom oppgaver, Turtle og spill de lager selv.</p>
+  <p><strong>Utviklet av Cathrine Bakke Hanssen.</strong></p>
   <h3>Har du oppdaget en feil eller har et forslag?</h3>
   <p>Vi setter pris på tilbakemeldinger som kan gjøre Pythonverkstedet bedre. Fortell gjerne hvilken side eller oppgave det gjelder, og hva som skjedde.</p>
   <a class="pv-contact-action" href="mailto:pythonverkstedet@gmail.com?subject=Tilbakemelding%20til%20Pythonverkstedet">✉ Send tilbakemelding</a>

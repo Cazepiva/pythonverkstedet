@@ -218,12 +218,16 @@ body{padding-left:232px!important}
     return details;
   }
   window.PVErrors={show:show,clear:clear,explain:explain};
-})();</script></head>
-<body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html">🏠 Forside</a><a href="laer-python.html">📘 Lær Python</a><a href="turtle.html">🐢 Lær Turtle</a><a href="turtle-eventyr.html">🗺️ Turtle på eventyr</a><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html" aria-current="page">1 · 🐱 Kattespill</a><a href="skilpaddelop.html">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav>
+})();</script><style id="pv-turtle-submenu">
+#pv-shared-nav .pv-turtle-group{display:flex;flex-direction:column;gap:2px;}
+#pv-shared-nav .pv-turtle-child{margin-left:12px!important;padding:8px 10px!important;font-size:13px!important;font-weight:650!important;background:#f5f8fd!important;}
+#pv-shared-nav .pv-turtle-child[aria-current="page"]{background:#dbe9ff!important;}
+</style><style>.cat-next{display:inline-block;padding:12px 17px;background:#247445;color:white;border-radius:9px;text-decoration:none;font-weight:bold}.cat-next:hover{background:#185a33}.cat-next:focus-visible{outline:3px solid #91b7ea;outline-offset:3px}</style></head>
+<body><nav id="pv-shared-nav" aria-label="Felles meny for Pythonverkstedet"><div class="pv-brand">🐍 Pythonverkstedet</div><details class="pv-shell" open><summary>☰ Meny – Pythonverkstedet</summary><div class="pv-links"><a href="index.html">🏠 Forside</a><a href="laer-python.html">📘 Lær Python</a><div class="pv-turtle-group"><a href="turtle.html">🐢 Lær Turtle</a><a class="pv-turtle-child" href="turtle-eventyr.html">↳ 🗺️ Turtle på eventyr</a></div><details class="pv-game-group" open><summary>🎮 Spill · fra lett til vanskelig</summary><div class="pv-game-links"><a href="kattespill.html" aria-current="page">1 · 🐱 Kattespill</a><a href="skilpaddelop.html">2 · 🐢 Skilpaddeløpet</a><a href="hangman.html">3 · ✏️ Hangman</a><a href="fiskespill.html">4 · 🐟 Fiskespillet</a></div></details></div></details></nav>
 
 <header>
   <h1>🐱 Mitt kattespill</h1>
-  <p>Endre koden og lag din egen spillvariant!</p>
+  <p>Prøv det ferdige spillet, og bygg deretter ditt eget med Python.</p>
 </header>
 
 <main>
@@ -231,11 +235,11 @@ body{padding-left:232px!important}
     <h2>🎮 Spill</h2>
     <p>Bruk piltastene for å samle mynter. Røde hindringer trekker 1 poeng. Treffer katten en rød hindring når du har 0 poeng, får du −1 poeng og spillet er over!</p>
     <canvas id="game" width="800" height="500"></canvas>
-    <p id="status">Spillet er klart!</p><div id="pv-error-cat" hidden></div>
+    <p id="status">Spillet er klart!</p><p><a class="cat-next" href="lag-kattespill.html">🐱 Lag ditt eget kattespill →</a></p><p class="hint">Bygg spillet selv, trinn for trinn, med ekte Python-kode.</p><div id="pv-error-cat" hidden></div>
   </section>
 
   <section>
-    <h2>💻 Min Python-kode</h2>
+    <h2>💻 Prøv å endre spillinnstillingene</h2>
     <p class="hint">
       Prøv å endre speed fra 5 til 10.
       Trykk deretter «Kjør mitt spill».
@@ -428,7 +432,12 @@ bakgrunn_farge = "lightblue"</textarea>
     again.textContent = "🎮 Spill igjen";
     again.style.cssText = "padding: 15px 30px; font-size: 19px; background: #244a91; color: white; border: 0; border-radius: 12px; cursor: pointer;";
     again.addEventListener("click", startGame);
-    box.append(symbol, heading, description, again);
+    const build = document.createElement("a");
+    build.href = "lag-kattespill.html";
+    build.className = "cat-next";
+    build.textContent = "🐱 Lag ditt eget kattespill →";
+    build.style.marginTop = "12px";
+    box.append(symbol, heading, description, again, build);
     overlay.appendChild(box);
     document.body.appendChild(overlay);
   }
