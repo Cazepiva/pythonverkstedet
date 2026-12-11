@@ -1,16 +1,3 @@
-PYTHONVERKSTEDET – KATTESPILL OG FELLES MENY
+Skattejakten – oppdatering av Pythonverkstedet
 
-Oppdateringspakken inneholder alle åtte eksisterende HTML-sider og den nye lag-kattespill.html.
-Pakk ut og legg HTML-filene i samme mappe i GitHub som de eksisterende sidene.
-Behold alle andre filer, bilder og ressurser på GitHub. Ikke slett repoet.
-
-Hvis du allerede har publisert den forrige oppdateringen (88 Python-oppgaver), trenger du bare:
-- kattespill.html (demospillet med ny knapp)
-- lag-kattespill.html (ny byggeside)
-- turtle-eventyr.html (ny meny)
-- fiskespill.html (ny meny)
-
-De seks løsningsforslagene til kattespillet er testet i vanlig Python med spillets hjelpefunksjoner.
-Nettlesergrensesnittet er testet i Chromium med simulert Python-worker og lokal lagring.
-Pyodide kan ikke lastes fra CDN i testmiljøet. Test Kjør Python på publisert nettsted.
-Den eksporterte elevkoden bruker hjelpefunksjoner fra byggesiden og er ikke et frittstående spill uten disse.
+Last opp de ti HTML-filene med samme filnavn til GitHub. Behold eksisterende bilder og ressurser. Skattejakt.html er ny (filnavn: skattejakt.html). De ni andre HTML-filene har bare fått en menylenke og oppdatert nummerering, og forsiden har også fått en snarvei. Utgangspunkt: forrige komplette oppdatering i denne samtalen.
