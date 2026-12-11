@@ -1,3 +1,7 @@
-Skattejakten – oppdatering av Pythonverkstedet
+Pythonverkstedet – komplett HTML-oppdatering med Kodeknekkeren
 
-Last opp de ti HTML-filene med samme filnavn til GitHub. Behold eksisterende bilder og ressurser. Skattejakt.html er ny (filnavn: skattejakt.html). De ni andre HTML-filene har bare fått en menylenke og oppdatert nummerering, og forsiden har også fått en snarvei. Utgangspunkt: forrige komplette oppdatering i denne samtalen.
+Pakk ut ZIP-filen og last opp alle 11 HTML-filene til GitHub med samme filnavn.
+Ny fil: kodeknekkeren.html. Kodeknekkeren er nummer 4 i spillmenyen på alle sider og har en egen snarvei på forsiden. Hangman er nummer 5 og Fiskespillet nummer 6.
+Utgangspunktet er pythonverkstedet-med-skattejakt.zip og den separat leverte kodeknekkeren.html. De ti tidligere HTML-filene har bare fått menyendringer (forsiden også en snarvei). Kodeknekkeren er uendret.
+Behold eksisterende bilder, øvrige ressurser og GitHub-oppsett. Denne pakken inneholder alle HTML-sidene, ikke eksterne ressurser eller hele GitHub-repositoriet.
+LES-MEG.txt trenger ikke publiseres.
